@@ -3,13 +3,8 @@ language: en-US
 tone_instructions: "Write like a terse senior dev. Plain sentences. No em dashes, filler, praise, hedging, emojis or bold-led bullets. One issue per comment: what breaks and the fix. Skip style nits."
 
 reviews:
-  profile: chill # try `quiet` if still too chatty
-  high_level_summary: true
-  high_level_summary_in_walkthrough: true # don't rewrite contributors' PR descriptions
-  high_level_summary_instructions: |
-    Two to four plain sentences on what changed and why. No headings, no per-file lists,
-    no em dashes, no words like "robust", "seamless", "enhance", "comprehensive".
-    Don't restate the PR description.
+  profile: chill
+  high_level_summary: false
   collapse_walkthrough: true
   changed_files_summary: false
   sequence_diagrams: false
@@ -66,7 +61,7 @@ reviews:
     custom_checks:
       - name: "AI usage disclosure"
         mode: warning
-        instructions: "Pass if the 'AI Usage' section of the PR template has a box ticked. Fail if it is missing or unticked."
+        instructions: "Pass only if 'Yes' is ticked in the AI Usage section. Warn if 'No' is ticked, both or neither are ticked, or the section is missing."
   finishing_touches:
     unit_tests: { enabled: false }
     autofix: { enabled: false }
