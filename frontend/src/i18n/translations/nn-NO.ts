@@ -290,7 +290,7 @@ export default {
   "upload.notify.generic-error": "Det oppstod en feil under fullføring av delinga din.",
   "upload.notify.count-failed": "{count} filer klarte ikkje å lastast opp. Prøver på nytt.",
   "upload.notify.duplicate-skipped": "Hoppa over duplisert fil: {name}",
-  "upload.shared.title": "Add shared files?",
+  "upload.shared.title": "Legge til delte filer?",
   "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
   "upload.shared.add": "Add",
   "upload.shared.notify.failed": "The shared files could not be received.",
