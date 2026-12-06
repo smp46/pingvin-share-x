@@ -14,6 +14,12 @@
 * **s3:** key files by ids instead of names ([8259720](https://github.com/smp46/pingvin-share-x/commit/825972051dd5356255dc049209d606bf131d9a8f))
 * **shares:** only reverse-share owned anon shares can be edited ([42c83c9](https://github.com/smp46/pingvin-share-x/commit/42c83c9f43916cddc247a75d0db8002cc503c689))
 
+## [2.2.1](https://github.com/smp46/pingvin-share-x/compare/v2.2.0...v2.2.1) (2026-12-06)
+
+### Bug Fixes
+
+* **middleware:** prevent non-admin users accessing /admin navigation ([#303](https://github.com/smp46/pingvin-share-x/issues/303)) ([04ce596](https://github.com/smp46/pingvin-share-x/commit/04ce596a0a386f78e2aab0775b3339cc78c96049))
+
 ## [2.2.0](https://github.com/smp46/pingvin-share-x/compare/v2.1.0...v2.2.0) (2026-11-25)
 
 ### Features
