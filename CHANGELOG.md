@@ -1,3 +1,9 @@
+## [2.2.1](https://github.com/smp46/pingvin-share-x/compare/v2.2.0...v2.2.1) (2026-12-06)
+
+### Bug Fixes
+
+* **middleware:** prevent non-admin users accessing /admin navigation ([#303](https://github.com/smp46/pingvin-share-x/issues/303)) ([04ce596](https://github.com/smp46/pingvin-share-x/commit/04ce596a0a386f78e2aab0775b3339cc78c96049))
+
 ## [2.2.0](https://github.com/smp46/pingvin-share-x/compare/v2.1.0...v2.2.0) (2026-11-25)
 
 ### Features
