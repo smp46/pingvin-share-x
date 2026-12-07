@@ -39,7 +39,7 @@ For installation specific configuration, you can use environment variables. The 
 
 #### Database
 
-SQLite is used by default. To use PostgreSQL, set `DATABASE_URL` to a PostgreSQL URL, for example `postgresql://user:password@host:5432/pingvin-share`. Existing data is not moved to the new database.
+SQLite is used by default. To use PostgreSQL, set `DATABASE_URL` to a PostgreSQL URL, for example `postgresql://user:password@host:5432/pingvin-share`. Existing data is not moved to the new database. Running several instances of Pingvin Share X against the same database is not supported.
 
 Without Docker, also run `npx prisma generate --schema prisma/postgresql/schema.prisma` after `npm install`, and start the backend with `npx prisma migrate deploy --schema prisma/postgresql/schema.prisma && npx prisma db seed && node dist/src/main`.
 
