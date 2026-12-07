@@ -12,6 +12,7 @@ import {
 import { inspect } from "util";
 import { ConfigService } from "../config/config.service";
 import { FileService } from "../file/file.service";
+import { User } from "@prisma/client";
 import { CreateUserDTO } from "./dto/createUser.dto";
 import { UpdateUserDto } from "./dto/updateUser.dto";
 
@@ -54,25 +55,14 @@ export class UserSevice {
       hash = await argon.hash(dto.password);
     }
 
+    let user: User;
     try {
-      return await this.prisma.$transaction(async (tx) => {
-        const user = await tx.user.create({
-          data: {
-            ...dto,
-            displayName: dto.displayName?.trim() || null,
-            password: hash,
-          },
-        });
-
-        if (randomPassword) {
-          await this.emailService.sendInviteEmail(
-            dto.email,
-            randomPassword,
-            user.displayName || user.username,
-          );
-        }
-
-        return user;
+      user = await this.prisma.user.create({
+        data: {
+          ...dto,
+          displayName: dto.displayName?.trim() || null,
+          password: hash,
+        },
       });
     } catch (e) {
       if (e instanceof PrismaClientKnownRequestError) {
@@ -85,7 +75,25 @@ export class UserSevice {
           );
         }
       }
+      throw e;
     }
+
+    if (randomPassword) {
+      // Send the e-mail outside of a transaction, so a slow mail server does
+      // not keep one open, and remove the user again if it cannot be sent
+      try {
+        await this.emailService.sendInviteEmail(
+          dto.email,
+          randomPassword,
+          user.displayName || user.username,
+        );
+      } catch (e) {
+        await this.prisma.user.delete({ where: { id: user.id } });
+        throw e;
+      }
+    }
+
+    return user;
   }
 
   async update(id: string, user: UpdateUserDto) {
