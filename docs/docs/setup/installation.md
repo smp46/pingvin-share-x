@@ -74,5 +74,11 @@ Pingvin Share X can also be deployed via the following platforms:
 One-click managed Pingvin Share X.<br />
 DISCLAIMER: A portion of each subscription goes to the Pingvin Share X project.
 
+#### Simafri
+
+[![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-pingvin-share-x/)
+
+Step-by-step guide to run Pingvin Share X on a managed VPS.
+
 If you run a platform or know of a platform which supports deployments of Pingvin, please open a PR and it can be added here.
 
