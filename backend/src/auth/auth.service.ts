@@ -90,8 +90,10 @@ export class AuthService {
     try {
       if (isAdmin === undefined && (await this.prisma.user.count()) === 0) {
         // The first user becomes admin. SQLite serialises transactions,
-        // PostgreSQL does not: only the sign-up holding this lock may be the
-        // first user, concurrent ones are not and do not wait for it.
+        // PostgreSQL does not: only the sign-up holding this lock may become
+        // admin, concurrent ones do not and do not wait for it. The holder
+        // checks for an admin rather than for users, as concurrent sign-ups
+        // may already have committed.
         user = await this.prisma.$transaction(
           async (tx) => {
             const locked =
@@ -100,7 +102,11 @@ export class AuthService {
                 await tx.$queryRaw<{ locked: boolean }[]>`
                 SELECT pg_try_advisory_xact_lock(hashtext('pingvin-share:sign-up')) AS locked`
               )[0].locked;
-            return createUser(tx, locked && (await tx.user.count()) === 0);
+            return createUser(
+              tx,
+              locked &&
+                (await tx.user.count({ where: { isAdmin: true } })) === 0,
+            );
           },
           // Concurrent sign-ups on an empty database all take this path
           { maxWait: 10_000 },
@@ -132,7 +138,14 @@ export class AuthService {
           user.displayName || user.username,
         );
       } catch (e) {
-        await this.prisma.user.delete({ where: { id: user.id } });
+        // Unless a resend has replaced this link in the meantime
+        await this.prisma.user.deleteMany({
+          where: {
+            id: user.id,
+            isActivated: false,
+            activationToken: user.activationToken,
+          },
+        });
         throw e;
       }
       return { verificationRequired: true };
@@ -349,11 +362,23 @@ export class AuthService {
       },
     });
 
-    await this.emailService.sendVerificationEmail(
-      user.email,
-      activationToken,
-      user.displayName || user.username,
-    );
+    try {
+      await this.emailService.sendVerificationEmail(
+        user.email,
+        activationToken,
+        user.displayName || user.username,
+      );
+    } catch (e) {
+      // Keep the previous link usable if the new one could not be sent
+      await this.prisma.user.updateMany({
+        where: { id: user.id, activationToken },
+        data: {
+          activationToken: user.activationToken,
+          activationTokenExpiresAt: user.activationTokenExpiresAt,
+        },
+      });
+      throw e;
+    }
   }
 
   async updatePassword(user: User, newPassword: string, oldPassword?: string) {
