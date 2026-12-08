@@ -88,7 +88,10 @@ export class UserSevice {
           user.displayName || user.username,
         );
       } catch (e) {
-        await this.prisma.user.delete({ where: { id: user.id } });
+        // Unless the account changed in the meantime, e.g. by an admin
+        await this.prisma.user.deleteMany({
+          where: { id: user.id, updatedAt: user.updatedAt },
+        });
         throw e;
       }
     }
