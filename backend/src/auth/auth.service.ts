@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   forwardRef,
   Inject,
@@ -90,10 +91,9 @@ export class AuthService {
     try {
       if (isAdmin === undefined && (await this.prisma.user.count()) === 0) {
         // The first user becomes admin. SQLite serialises transactions,
-        // PostgreSQL does not: only the sign-up holding this lock may become
-        // admin, concurrent ones do not and do not wait for it. The holder
-        // checks for an admin rather than for users, as concurrent sign-ups
-        // may already have committed.
+        // PostgreSQL does not: only the sign-up holding this lock may create
+        // the first user. Concurrent ones are asked to retry rather than
+        // wait, so they cannot take its place if it fails.
         user = await this.prisma.$transaction(
           async (tx) => {
             const locked =
@@ -102,10 +102,12 @@ export class AuthService {
                 await tx.$queryRaw<{ locked: boolean }[]>`
                 SELECT pg_try_advisory_xact_lock(hashtext('pingvin-share:sign-up')) AS locked`
               )[0].locked;
+            if (!locked) {
+              throw new ConflictException(this.i18n.t("auth.signUpInProgress"));
+            }
             return createUser(
               tx,
-              locked &&
-                (await tx.user.count({ where: { isAdmin: true } })) === 0,
+              (await tx.user.count({ where: { isAdmin: true } })) === 0,
             );
           },
           // Concurrent sign-ups on an empty database all take this path
@@ -138,13 +140,9 @@ export class AuthService {
           user.displayName || user.username,
         );
       } catch (e) {
-        // Unless a resend has replaced this link in the meantime
+        // Unless the account changed in the meantime, e.g. through a resend
         await this.prisma.user.deleteMany({
-          where: {
-            id: user.id,
-            isActivated: false,
-            activationToken: user.activationToken,
-          },
+          where: { id: user.id, updatedAt: user.updatedAt },
         });
         throw e;
       }
@@ -351,34 +349,26 @@ export class AuthService {
       throw new BadRequestException(this.i18n.t("auth.userAlreadyActivated"));
     }
 
-    const activationToken = crypto.randomUUID();
-    const activationTokenExpiresAt = moment().add(1, "day").toDate();
-
-    await this.prisma.user.update({
-      where: { id: user.id },
+    // Resend the current link while it is valid, so a failed send does not
+    // invalidate it. Only replace it if no concurrent request did already.
+    const activationToken =
+      user.activationToken && user.activationTokenExpiresAt > new Date()
+        ? user.activationToken
+        : crypto.randomUUID();
+    const { count } = await this.prisma.user.updateMany({
+      where: { id: user.id, activationToken: user.activationToken },
       data: {
         activationToken,
-        activationTokenExpiresAt,
+        activationTokenExpiresAt: moment().add(1, "day").toDate(),
       },
     });
+    if (count === 0) return;
 
-    try {
-      await this.emailService.sendVerificationEmail(
-        user.email,
-        activationToken,
-        user.displayName || user.username,
-      );
-    } catch (e) {
-      // Keep the previous link usable if the new one could not be sent
-      await this.prisma.user.updateMany({
-        where: { id: user.id, activationToken },
-        data: {
-          activationToken: user.activationToken,
-          activationTokenExpiresAt: user.activationTokenExpiresAt,
-        },
-      });
-      throw e;
-    }
+    await this.emailService.sendVerificationEmail(
+      user.email,
+      activationToken,
+      user.displayName || user.username,
+    );
   }
 
   async updatePassword(user: User, newPassword: string, oldPassword?: string) {
