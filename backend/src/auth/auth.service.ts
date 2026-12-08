@@ -105,10 +105,7 @@ export class AuthService {
             if (!locked) {
               throw new ConflictException(this.i18n.t("auth.signUpInProgress"));
             }
-            return createUser(
-              tx,
-              (await tx.user.count({ where: { isAdmin: true } })) === 0,
-            );
+            return createUser(tx, (await tx.user.count()) === 0);
           },
           // Concurrent sign-ups on an empty database all take this path
           { maxWait: 10_000 },
@@ -350,19 +347,26 @@ export class AuthService {
     }
 
     // Resend the current link while it is valid, so a failed send does not
-    // invalidate it. Only replace it if no concurrent request did already.
-    const activationToken =
-      user.activationToken && user.activationTokenExpiresAt > new Date()
-        ? user.activationToken
-        : crypto.randomUUID();
-    const { count } = await this.prisma.user.updateMany({
-      where: { id: user.id, activationToken: user.activationToken },
-      data: {
-        activationToken,
-        activationTokenExpiresAt: moment().add(1, "day").toDate(),
-      },
-    });
-    if (count === 0) return;
+    // invalidate it, and only replace an expired one
+    let activationToken = user.activationToken;
+    if (!activationToken || user.activationTokenExpiresAt <= new Date()) {
+      activationToken = crypto.randomUUID();
+      const { count } = await this.prisma.user.updateMany({
+        where: { id: user.id, activationToken: user.activationToken },
+        data: {
+          activationToken,
+          activationTokenExpiresAt: moment().add(1, "day").toDate(),
+        },
+      });
+      if (count === 0) {
+        // A concurrent request replaced it first: send that link instead
+        const current = await this.prisma.user.findUnique({
+          where: { id: user.id },
+        });
+        if (!current || current.isActivated) return;
+        activationToken = current.activationToken;
+      }
+    }
 
     await this.emailService.sendVerificationEmail(
       user.email,
