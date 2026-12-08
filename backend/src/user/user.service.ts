@@ -80,20 +80,13 @@ export class UserSevice {
 
     if (randomPassword) {
       // Send the e-mail outside of a transaction, so a slow mail server does
-      // not keep one open, and remove the user again if it cannot be sent
-      try {
-        await this.emailService.sendInviteEmail(
-          dto.email,
-          randomPassword,
-          user.displayName || user.username,
-        );
-      } catch (e) {
-        // Unless the account changed in the meantime, e.g. by an admin
-        await this.prisma.user.deleteMany({
-          where: { id: user.id, updatedAt: user.updatedAt },
-        });
-        throw e;
-      }
+      // not keep one open. If sending fails, the user is kept and the error is
+      // reported: the invitation may have arrived anyway, so the admin decides
+      await this.emailService.sendInviteEmail(
+        dto.email,
+        randomPassword,
+        user.displayName || user.username,
+      );
     }
 
     return user;
