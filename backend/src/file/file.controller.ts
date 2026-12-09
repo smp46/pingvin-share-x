@@ -226,7 +226,7 @@ export class FileController {
     }
 
     if (!isDownload) {
-      headers["Cache-Control"] = "private, max-age=3600";
+      headers["Cache-Control"] = "private, max-age=300";
     }
 
     res.set(headers);
