@@ -25,21 +25,35 @@ const useAdminNavLinks = () => {
   ]);
 
   useEffect(() => {
+    let cancelled = false;
     configService
       .isNewReleaseAvailable()
       .then((isNewReleaseAvailable) => {
-        if (isNewReleaseAvailable) {
-          setLinks([
-            ...links,
+        if (cancelled || !isNewReleaseAvailable) return;
+        setLinks((prev) => {
+          if (
+            prev.some(
+              (link) =>
+                link.route ===
+                "https://github.com/smp46/pingvin-share-x/releases/latest",
+            )
+          ) {
+            return prev;
+          }
+          return [
+            ...prev,
             {
               title: t("admin.button.update"),
               icon: TbRefresh,
               route: "https://github.com/smp46/pingvin-share-x/releases/latest",
             },
-          ]);
-        }
+          ];
+        });
       })
-      .catch();
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return links;
