@@ -24,7 +24,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    auto_incremental_review: true
+    auto_incremental_review: false
     ignore_title_keywords: ["WIP", "update translations via Crowdin"]
   path_filters:
     - "!**/package-lock.json"
