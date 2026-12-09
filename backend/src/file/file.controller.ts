@@ -174,7 +174,7 @@ export class FileController {
         );
       }
       if (!isDownload) {
-        res.setHeader("Cache-Control", "private, max-age=240");
+        res.setHeader("Cache-Control", "no-store");
       }
       res.status(302).setHeader("Location", url);
       return;
