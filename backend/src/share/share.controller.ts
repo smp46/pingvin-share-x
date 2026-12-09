@@ -169,8 +169,13 @@ export class ShareController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
     @Body() body: SharePasswordDto,
+    @GetUser() user: User,
   ) {
-    const token = await this.shareService.getShareToken(id, body.password);
+    const token = await this.shareService.getShareToken(
+      id,
+      body.password,
+      user,
+    );
 
     this.clearShareTokenCookies(request, response);
     response.cookie(`share_${id}_token`, token, {
