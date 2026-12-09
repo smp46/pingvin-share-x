@@ -46,23 +46,45 @@ const Admin = () => {
             {managementOptions.map((item) => {
               return (
                 <Col xs={6} key={item.route}>
-                  <Paper
-                    withBorder
-                    component={Link}
-                    href={item.route}
-                    key={item.title}
-                    className={classes.item}
-                  >
-                    <item.icon
-                      color={
-                        theme.colors[theme.primaryColor][
-                          theme.colorScheme === "dark" ? 3 : 7
-                        ]
-                      }
-                      size={35}
-                    />
-                    <Text mt={7}>{item.title}</Text>
-                  </Paper>
+                  {item.external ? (
+                    <Paper
+                      withBorder
+                      component="a"
+                      href={item.route}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      key={item.title}
+                      className={classes.item}
+                    >
+                      <item.icon
+                        color={
+                          theme.colors[theme.primaryColor][
+                            theme.colorScheme === "dark" ? 3 : 7
+                          ]
+                        }
+                        size={35}
+                      />
+                      <Text mt={7}>{item.title}</Text>
+                    </Paper>
+                  ) : (
+                    <Paper
+                      withBorder
+                      component={Link}
+                      href={item.route}
+                      key={item.title}
+                      className={classes.item}
+                    >
+                      <item.icon
+                        color={
+                          theme.colors[theme.primaryColor][
+                            theme.colorScheme === "dark" ? 3 : 7
+                          ]
+                        }
+                        size={35}
+                      />
+                      <Text mt={7}>{item.title}</Text>
+                    </Paper>
+                  )}
                 </Col>
               );
             })}
