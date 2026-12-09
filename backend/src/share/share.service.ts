@@ -706,6 +706,38 @@ export class ShareService {
     });
   }
 
+  async isUserRecipient(
+    share: {
+      id: string;
+      userRecipients: { userId: string }[];
+      recipients: { email: string }[];
+    },
+    user?: User,
+  ): Promise<boolean> {
+    if (!user) return false;
+    if (!this.config.get("share.enableUserRecipients")) return false;
+
+    // Already linked as a recipient of this share.
+    const isLinked = share.userRecipients.some((r) => r.userId === user.id);
+    if (isLinked) return true;
+
+    // Otherwise, if the user's (account-verified) email matches one of the
+    // share's recipients, grant access and link them
+    const userEmail = user.email?.toLowerCase();
+    const isEmailRecipient =
+      !!userEmail &&
+      share.recipients.some((r) => r.email.toLowerCase() === userEmail);
+    if (isEmailRecipient) {
+      await this.prisma.shareUserRecipient.upsert({
+        where: { userId_shareId: { userId: user.id, shareId: share.id } },
+        create: { userId: user.id, shareId: share.id },
+        update: {},
+      });
+      return true;
+    }
+    return false;
+  }
+
   async getShareToken(shareId: string, password: string) {
     const share = await this.prisma.share.findFirst({
       where: { id: shareId },
