@@ -738,15 +738,19 @@ export class ShareService {
     return false;
   }
 
-  async getShareToken(shareId: string, password: string) {
+  async getShareToken(shareId: string, password: string, user?: User) {
     const share = await this.prisma.share.findFirst({
       where: { id: shareId },
       include: {
         security: true,
+        userRecipients: { select: { userId: true } },
+        recipients: { select: { email: true } },
       },
     });
 
-    if (share?.security?.password) {
+    const isRecipient = share ? await this.isUserRecipient(share, user) : false;
+
+    if (share?.security?.password && !isRecipient) {
       if (!password) {
         throw new ForbiddenException(
           this.i18n.t("file.passwordProtected"),

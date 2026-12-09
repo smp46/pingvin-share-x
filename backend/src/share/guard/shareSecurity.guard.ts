@@ -84,13 +84,11 @@ export class ShareSecurityGuard extends JwtGuard {
       throw new NotFoundException(this.i18n.t("share.notFound"));
     }
 
-    // If user sharing is enabled, check if the authenticated user is a recipient
-    if (await this.isRecipient(share, user)) {
-      return true;
-    }
+    const isRecipient = await this.isRecipient(share, user);
 
     // If share is restricted to named recipients, block everyone else (excluding the creator)
     if (
+      !isRecipient &&
       share.security?.restrictToRecipients &&
       (!user || share.creatorId !== user.id)
     ) {
@@ -100,7 +98,7 @@ export class ShareSecurityGuard extends JwtGuard {
       );
     }
 
-    if (share.security?.password && !shareToken)
+    if (!isRecipient && share.security?.password && !shareToken)
       throw new ForbiddenException(
         this.i18n.t("file.passwordProtected"),
         "share_password_required",
@@ -114,6 +112,7 @@ export class ShareSecurityGuard extends JwtGuard {
 
     // Only the creator and reverse share creator can access the reverse share if it's not public
     if (
+      !isRecipient &&
       share.reverseShare &&
       !share.reverseShare.publicAccess &&
       share.creatorId !== user?.id &&
