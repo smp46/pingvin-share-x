@@ -376,6 +376,7 @@ const Header = () => {
             onClick={toggle}
             className={classes.burger}
             size="sm"
+            aria-label={t("navbar.toggle-menu")}
           />
         </Container>
       </MantineHeader>

@@ -12,6 +12,7 @@ export default {
   "navbar.avatar.account": "My account",
   "navbar.avatar.admin": "Administration",
   "navbar.avatar.signout": "Sign out",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
