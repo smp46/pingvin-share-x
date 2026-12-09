@@ -24,16 +24,24 @@ const useShareViewMode = (enabled: boolean): [ShareViewMode, () => void] => {
   const router = useRouter();
   const [viewMode, setViewMode] = useState<ShareViewMode>("list");
 
-  // "list" is the default, so it is represented by the absence of the param.
-  const syncUrl = (mode: ShareViewMode) => {
-    const fromUrl = getQueryString(router.query.view);
-    if (mode === "gallery" ? fromUrl === "gallery" : fromUrl === undefined)
-      return;
+  const setUrlView = (mode: ShareViewMode) => {
     const { view: _view, ...rest } = router.query;
     router.replace(
       {
         pathname: router.pathname,
-        query: mode === "gallery" ? { ...rest, view: mode } : rest,
+        query: { ...rest, view: mode },
+      },
+      undefined,
+      { shallow: true },
+    );
+  };
+
+  const removeUrlView = () => {
+    const { view: _view, ...rest } = router.query;
+    router.replace(
+      {
+        pathname: router.pathname,
+        query: rest,
       },
       undefined,
       { shallow: true },
@@ -53,14 +61,18 @@ const useShareViewMode = (enabled: boolean): [ShareViewMode, () => void] => {
     const fromCookie = getCookie(COOKIE_NAME);
     const resolved = resolveViewMode(enabled, fromUrl, fromCookie);
     setViewMode(resolved);
-    syncUrl(resolved);
+    if (resolved === "gallery" && fromUrl !== "gallery") {
+      setUrlView("gallery");
+    } else if (resolved === "list" && fromUrl === "gallery") {
+      removeUrlView();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady, router.query.view, enabled]);
 
   const toggle = () => {
     const next: ShareViewMode = viewMode === "list" ? "gallery" : "list";
     saveCookie(next);
-    syncUrl(next);
+    setUrlView(next);
   };
 
   return [viewMode, toggle];
