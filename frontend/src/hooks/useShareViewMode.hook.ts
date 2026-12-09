@@ -25,7 +25,10 @@ const useShareViewMode = (enabled: boolean): [ShareViewMode, () => void] => {
   const [viewMode, setViewMode] = useState<ShareViewMode>("list");
 
   // "list" is the default, so it is represented by the absence of the param.
-  const syncState = (mode: ShareViewMode) => {
+  const syncUrl = (mode: ShareViewMode) => {
+    const fromUrl = getQueryString(router.query.view);
+    if (mode === "gallery" ? fromUrl === "gallery" : fromUrl === undefined)
+      return;
     const { view: _view, ...rest } = router.query;
     router.replace(
       {
@@ -35,7 +38,9 @@ const useShareViewMode = (enabled: boolean): [ShareViewMode, () => void] => {
       undefined,
       { shallow: true },
     );
+  };
 
+  const saveCookie = (mode: ShareViewMode) => {
     setCookie(COOKIE_NAME, mode, {
       sameSite: "lax",
       expires: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
@@ -48,13 +53,14 @@ const useShareViewMode = (enabled: boolean): [ShareViewMode, () => void] => {
     const fromCookie = getCookie(COOKIE_NAME);
     const resolved = resolveViewMode(enabled, fromUrl, fromCookie);
     setViewMode(resolved);
-    syncState(resolved);
+    syncUrl(resolved);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady, router.query.view, enabled]);
 
   const toggle = () => {
     const next: ShareViewMode = viewMode === "list" ? "gallery" : "list";
-    syncState(next);
+    saveCookie(next);
+    syncUrl(next);
   };
 
   return [viewMode, toggle];
