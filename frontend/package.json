@@ -1,6 +1,6 @@
 {
   "name": "pingvin-share-frontend",
-  "version": "2.2.0",
+  "version": "2.3.0-beta.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -64,7 +64,6 @@
     "eslint-config-next": "~15.5.28",
     "eslint-config-prettier": "^9.1.0",
     "prettier": "^3.3.3",
-    "tar": "^7.4.3",
     "typescript": "^5.6.2"
   }
 }

@@ -28,6 +28,12 @@ export function getDefaultConfig(): Config[] {
       type: "string",
     },
     {
+      key: "appearance.enableGalleryViewToggle",
+      value: "false",
+      defaultValue: "false",
+      type: "boolean",
+    },
+    {
       key: "share.enableUserRecipients",
       value: "false",
       defaultValue: "false",

@@ -1,5 +1,7 @@
 import {
   BadRequestException,
+  HttpException,
+  HttpStatus,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
@@ -69,6 +71,7 @@ export class S3FileService {
     const share = await this.prisma.share.findUnique({
       where: { id: shareId },
       include: {
+        files: true,
         creator: true,
         reverseShare: { include: { creator: true } },
       },
@@ -110,6 +113,22 @@ export class S3FileService {
         );
       }
 
+      if (share) {
+        const fileSizeSum = share.files.reduce(
+          (n, { size }) => n + parseInt(size),
+          0,
+        );
+        if (
+          fileSizeSum + multipartUpload.uploadedBytes + buffer.byteLength >
+          this.effectiveLimit(share)
+        ) {
+          throw new HttpException(
+            this.i18n.t("file.maxSizeExceeded"),
+            HttpStatus.PAYLOAD_TOO_LARGE,
+          );
+        }
+      }
+
       const quotaOwner = share?.reverseShare
         ? share.reverseShare.creator
         : share?.creator;
@@ -131,7 +150,7 @@ export class S3FileService {
         if (projectedUsage > quotaLimit) {
           const exceededBytes = projectedUsage - quotaLimit;
           const exceededSize = byteToHumanSizeString(exceededBytes);
-          throw new BadRequestException(
+          throw new HttpException(
             share?.reverseShare
               ? this.i18n.t("file.reverseShareQuotaExceeded", {
                   args: { exceededSize },
@@ -139,6 +158,7 @@ export class S3FileService {
               : this.i18n.t("file.storageQuotaExceeded", {
                   args: { exceededSize },
                 }),
+            HttpStatus.PAYLOAD_TOO_LARGE,
           );
         }
       }
@@ -199,6 +219,7 @@ export class S3FileService {
         delete this.multipartUploads[file.id];
       }
       this.logger.error(error);
+      if (error instanceof HttpException) throw error;
       throw new Error(this.i18n.t("file.s3UploadFailed"));
     }
 
@@ -506,6 +527,85 @@ export class S3FileService {
     }
   }
 
+  private async deleteObjectQuietly(key: string): Promise<void> {
+    try {
+      await this.getS3Instance().send(
+        new DeleteObjectCommand({
+          Bucket: this.config.get("s3.bucketName"),
+          Key: key,
+        }),
+      );
+    } catch (error) {
+      this.logger.error(error);
+    }
+  }
+
+  private effectiveLimit(share: {
+    reverseShare?: { maxShareSize?: string | null } | null;
+    creator?: { shareSizeLimit?: string | null } | null;
+  }): number {
+    let limit = parseInt(this.config.get("share.maxSize"));
+    if (share.reverseShare?.maxShareSize) {
+      limit = parseInt(share.reverseShare.maxShareSize);
+    } else if (share.creator?.shareSizeLimit) {
+      limit = parseInt(share.creator.shareSizeLimit);
+    }
+    return limit;
+  }
+
+  private async assertWithinLimits(shareId: string, fileSize: number) {
+    const share = await this.prisma.share.findUnique({
+      where: { id: shareId },
+      include: {
+        files: true,
+        creator: true,
+        reverseShare: { include: { creator: true } },
+      },
+    });
+    if (!share) {
+      throw new NotFoundException(this.i18n.t("file.notFound"));
+    }
+
+    const fileSizeSum = share.files.reduce((n, f) => n + parseInt(f.size), 0);
+    const limit = this.effectiveLimit(share);
+    if (fileSizeSum + fileSize > limit) {
+      throw new HttpException(
+        this.i18n.t("file.maxSizeExceeded"),
+        HttpStatus.PAYLOAD_TOO_LARGE,
+      );
+    }
+
+    const quotaOwner = share.reverseShare
+      ? share.reverseShare.creator
+      : share.creator;
+    const quotaOwnerId = share.reverseShare
+      ? share.reverseShare.creatorId
+      : share.creatorId;
+
+    if (quotaOwnerId && quotaOwner?.storageQuotaLimit) {
+      const quotaLimit = parseInt(quotaOwner.storageQuotaLimit);
+      const activeStorageUsage = await getUserActiveStorageUsage(
+        this.prisma,
+        quotaOwnerId,
+      );
+      const projectedUsage = activeStorageUsage + fileSize;
+      if (projectedUsage > quotaLimit) {
+        const exceededBytes = projectedUsage - quotaLimit;
+        const exceededSize = byteToHumanSizeString(exceededBytes);
+        throw new HttpException(
+          share.reverseShare
+            ? this.i18n.t("file.reverseShareQuotaExceeded", {
+                args: { exceededSize },
+              })
+            : this.i18n.t("file.storageQuotaExceeded", {
+                args: { exceededSize },
+              }),
+          HttpStatus.PAYLOAD_TOO_LARGE,
+        );
+      }
+    }
+  }
+
   async completePreSignedUpload(
     shareId: string,
     fileId: string,
@@ -552,19 +652,38 @@ export class S3FileService {
         where: { id: fileId },
       });
 
-      if (!existingFile) {
-        await this.prisma.file.create({
-          data: {
-            id: fileId,
-            name: fileName,
-            size: fileSize.toString(),
-            share: { connect: { id: shareId } },
-          },
-        });
+      if (existingFile) {
+        if (
+          existingFile.shareId === shareId &&
+          parseInt(existingFile.size) === fileSize
+        ) {
+          return { id: fileId, name: fileName };
+        }
+        await this.deleteObjectQuietly(key);
+        if (existingFile.shareId === shareId) {
+          await this.prisma.file.delete({ where: { id: fileId } });
+        }
+        throw new BadRequestException(this.i18n.t("file.s3UploadFailed"));
       }
+
+      try {
+        await this.assertWithinLimits(shareId, fileSize);
+      } catch (limitError) {
+        await this.deleteObjectQuietly(key);
+        throw limitError;
+      }
+      await this.prisma.file.create({
+        data: {
+          id: fileId,
+          name: fileName,
+          size: fileSize.toString(),
+          share: { connect: { id: shareId } },
+        },
+      });
 
       return { id: fileId, name: fileName };
     } catch (error) {
+      if (error instanceof HttpException) throw error;
       this.logger.error(
         "Error creating database record after S3 upload completion:",
         error,
@@ -633,6 +752,7 @@ export class S3FileService {
         fileRecord.name,
         isDownload ? undefined : { type: "inline" },
       ),
+      ResponseCacheControl: isDownload ? undefined : "private, max-age=300",
     });
 
     return await getSignedUrl(s3Instance, getObjectCommand, { expiresIn: 300 });

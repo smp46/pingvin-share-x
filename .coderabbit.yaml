@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Write like a terse senior dev. Plain sentences. No em dashes, filler, praise, hedging, emojis or bold-led bullets. One issue per comment: what breaks and the fix. Skip style nits."
+
+reviews:
+  profile: chill
+  high_level_summary: false
+  collapse_walkthrough: true
+  changed_files_summary: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  poem: false
+  in_progress_fortune: false
+  enable_prompt_for_ai_agents: false
+  review_details: false
+  assess_linked_issues: true
+  fail_commit_status: false
+  slop_detection:
+    enabled: true
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: false
+    ignore_title_keywords: ["WIP", "update translations via Crowdin"]
+  path_filters:
+    - "!**/package-lock.json"
+    - "!CHANGELOG.md"
+  path_instructions:
+    - path: "backend/src/**"
+      instructions: "NestJS API. Prioritise auth/guard gaps, share ownership checks, path traversal in file handling, and unvalidated DTO input."
+    - path: "backend/prisma/**"
+      instructions: "Flag migrations that drop or rewrite data and changes that break existing installs on upgrade."
+    - path: "frontend/src/**"
+      instructions: "Flag user-facing strings not using translation keys and admin-only UI reachable by non-admins."
+    - path: "frontend/src/i18n/translations/**"
+      instructions: "Non-English files come from Crowdin. Only flag broken placeholders or missing keys, never wording."
+    - path: "docs/**"
+      instructions: "Only flag factual errors, e.g. config options or env vars that don't match the code."
+  tools:
+    eslint: { enabled: true }
+    gitleaks: { enabled: true }
+    prismaLint: { enabled: true }
+    actionlint: { enabled: true }
+    hadolint: { enabled: true }
+    shellcheck: { enabled: true }
+    languagetool: { enabled: false }
+    markdownlint: { enabled: false }
+    biome: { enabled: false }
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Conventional Commits: type(scope): description"
+    description:
+      mode: "off"
+    issue_assessment:
+      mode: "off"
+    custom_checks:
+      - name: "AI usage disclosure"
+        mode: warning
+        instructions: "Pass only if 'Yes' is ticked in the AI Usage section. Warn if 'No' is ticked, both or neither are ticked, or the section is missing."
+  finishing_touches:
+    unit_tests: { enabled: false }
+    autofix: { enabled: false }
+    fix_ci: { enabled: false }
+    resolve_merge_conflict: { enabled: false }
+    simplify: { enabled: false }
+
+chat:
+  auto_reply: false
+  art: false
+
+knowledge_base:
+  web_search: { enabled: true }
+  learnings: { scope: local }
+  jira: { usage: disabled }
+  linear: { usage: disabled }
+  mcp: { usage: disabled }
+
+issue_enrichment:
+  auto_enrich: { enabled: false }
+  planning:
+    enabled: false
+    auto_planning: { enabled: false }
+  labeling: { auto_apply_labels: false }
