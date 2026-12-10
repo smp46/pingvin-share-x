@@ -35,6 +35,7 @@ import CustomUrlInput from "../../share/CustomUrlInput";
 import PasswordFieldWithGenerateButton from "../../field/PasswordFieldWithGenerateButton";
 import { PasswordGeneratorConfig } from "../../../types/password.type";
 import { generatePassword } from "../../../utils/crypto.util";
+import recentRecipients from "../../../utils/recentRecipients.util";
 
 const showCreateUploadModal = (
   modals: ModalsContextProps,
@@ -127,6 +128,7 @@ const CreateUploadModalBody = ({
 
   const [showNotSignedInAlert, setShowNotSignedInAlert] = useState(true);
   const [emailSearch, setEmailSearch] = useState("");
+  const [savedRecipients] = useState(() => recentRecipients.get());
   const [accordionValue, setAccordionValue] = useState<string | null>(
     options.preFillPasswordEnabled ? "security" : null,
   );
@@ -227,6 +229,8 @@ const CreateUploadModalBody = ({
         );
         return;
       }
+
+      recentRecipients.add(values.recipients);
 
       uploadCallback(
         {
@@ -391,7 +395,12 @@ const CreateUploadModalBody = ({
                 </Accordion.Control>
                 <Accordion.Panel>
                   <MultiSelect
-                    data={form.values.recipients}
+                    data={[
+                      ...form.values.recipients,
+                      ...savedRecipients.filter(
+                        (r) => !form.values.recipients.includes(r),
+                      ),
+                    ]}
                     placeholder={t("upload.modal.accordion.email.placeholder")}
                     searchable
                     creatable
