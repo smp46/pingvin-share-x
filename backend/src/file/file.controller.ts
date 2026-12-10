@@ -128,13 +128,16 @@ export class FileController {
     @Param("shareId") shareId: string,
     @Query("recipient") recipientId?: string,
   ) {
+    // Only trust the file size once the archive has been fully written,
+    // otherwise a partial size could be sent while the zip is still building.
+    const zipReady = await this.fileService.isZipReady(shareId);
     const zipStream = await this.fileService.getZip(shareId);
 
     // Local storage serves a pre-built archive.zip, so its size is known.
     // Sending it lets browsers show download progress.
     const zipPath = (zipStream as { path?: unknown }).path;
     const length =
-      typeof zipPath === "string"
+      zipReady && typeof zipPath === "string"
         ? await stat(zipPath)
             .then((s) => s.size)
             .catch(() => undefined)
