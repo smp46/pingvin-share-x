@@ -15,6 +15,7 @@ import {
 import { SkipThrottle, Throttle } from "@nestjs/throttler";
 import * as contentDisposition from "content-disposition";
 import { Request, Response } from "express";
+import { stat } from "fs/promises";
 import { CreateShareGuard } from "src/share/guard/createShare.guard";
 import { StrictShareOwnerGuard } from "src/share/guard/strictShareOwner.guard";
 import { IdValidation } from "src/share/guard/shareIdValidation.guard";
@@ -129,6 +130,16 @@ export class FileController {
   ) {
     const zipStream = await this.fileService.getZip(shareId);
 
+    // Local storage serves a pre-built archive.zip, so its size is known.
+    // Sending it lets browsers show download progress.
+    const zipPath = (zipStream as { path?: unknown }).path;
+    const length =
+      typeof zipPath === "string"
+        ? await stat(zipPath)
+            .then((s) => s.size)
+            .catch(() => undefined)
+        : undefined;
+
     res.set({
       "Content-Type": "application/zip",
       "Content-Disposition": contentDisposition(`${shareId}.zip`),
@@ -140,7 +151,7 @@ export class FileController {
       getValidRecipientId(recipientId),
     );
 
-    return new StreamableFile(zipStream);
+    return new StreamableFile(zipStream, { length });
   }
 
   @Throttle({
