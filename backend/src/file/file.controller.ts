@@ -275,11 +275,15 @@ export class FileController {
 
     res.set(headers);
 
-    // A full download, or a resumed one whose range reaches the last byte,
-    // counts as completed. Ranges that stop earlier are partial fetches.
-    const reachesEnd = !file.range || file.range.end >= totalSize - 1;
+    // Only a response that carries the whole file counts as a completed
+    // download. A range request only proves that this part was sent (e.g.
+    // the tail of a resumed download), not that the earlier bytes were ever
+    // fetched, so it never notifies unless it covers the entire file.
+    const isWholeFile =
+      !file.range ||
+      (file.range.start === 0 && file.range.end >= totalSize - 1);
     let body = file.file;
-    if (isDownload && reachesEnd) {
+    if (isDownload && isWholeFile) {
       // Only notify when exactly the announced number of bytes was sent.
       const expectedBytes = Number(headers["Content-Length"]);
       body = trackDownload(res, body, expectedBytes, () => {
