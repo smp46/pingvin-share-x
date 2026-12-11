@@ -15,6 +15,7 @@ import {
 import { SkipThrottle, Throttle } from "@nestjs/throttler";
 import * as contentDisposition from "content-disposition";
 import { Request, Response } from "express";
+import { Readable } from "stream";
 import { CreateShareGuard } from "src/share/guard/createShare.guard";
 import { StrictShareOwnerGuard } from "src/share/guard/strictShareOwner.guard";
 import { IdValidation } from "src/share/guard/shareIdValidation.guard";
@@ -27,6 +28,27 @@ const VALID_ID_REGEX = /^[a-zA-Z0-9-]*={0,2}$/;
 function getValidRecipientId(recipientId?: string): string | undefined {
   if (!recipientId) return undefined;
   return VALID_ID_REGEX.test(recipientId) ? recipientId : undefined;
+}
+
+/**
+ * Runs `callback` only after the whole response has been written.
+ * Express emits "finish" once the last byte is handed to the network and
+ * "close" without "finish" when the client aborts. A read error on the
+ * source stream can still end the response cleanly, so it is tracked
+ * separately and suppresses the callback. HEAD requests send no body and
+ * are ignored.
+ */
+function onDownloadComplete(
+  res: Response,
+  source: Readable | undefined,
+  callback: () => void,
+) {
+  if (res.req.method !== "GET") return;
+  let failed = false;
+  source?.once("error", () => (failed = true));
+  res.once("finish", () => {
+    if (!failed) callback();
+  });
 }
 
 @Controller("shares/:shareId/files")
@@ -134,11 +156,13 @@ export class FileController {
       "Content-Disposition": contentDisposition(`${shareId}.zip`),
     });
 
-    void this.fileService.notifyRecipientDownload(
-      shareId,
-      `${shareId}.zip`,
-      getValidRecipientId(recipientId),
-    );
+    onDownloadComplete(res, zipStream, () => {
+      void this.fileService.notifyRecipientDownload(
+        shareId,
+        `${shareId}.zip`,
+        getValidRecipientId(recipientId),
+      );
+    });
 
     return new StreamableFile(zipStream);
   }
@@ -234,12 +258,17 @@ export class FileController {
 
     res.set(headers);
 
-    if (isDownload && !file.range) {
-      void this.fileService.notifyRecipientDownload(
-        shareId,
-        file.metaData.name,
-        getValidRecipientId(recipientId),
-      );
+    // A full download, or a resumed one whose range reaches the last byte,
+    // counts as completed. Ranges that stop earlier are partial fetches.
+    const reachesEnd = !file.range || file.range.end >= totalSize - 1;
+    if (isDownload && reachesEnd) {
+      onDownloadComplete(res, file.file, () => {
+        void this.fileService.notifyRecipientDownload(
+          shareId,
+          file.metaData.name,
+          getValidRecipientId(recipientId),
+        );
+      });
     }
 
     return new StreamableFile(file.file);
