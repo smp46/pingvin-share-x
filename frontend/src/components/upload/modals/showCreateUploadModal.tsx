@@ -41,6 +41,7 @@ const showCreateUploadModal = (
   modals: ModalsContextProps,
   options: {
     isUserSignedIn: boolean;
+    userId?: string;
     isReverseShare: boolean;
     appUrl: string;
     defaultAppUrl: string;
@@ -108,6 +109,7 @@ const CreateUploadModalBody = ({
   uploadCallback: (createShare: CreateShare, files: FileUpload[]) => void;
   options: {
     isUserSignedIn: boolean;
+    userId?: string;
     isReverseShare: boolean;
     appUrl: string;
     defaultAppUrl: string;
@@ -128,7 +130,9 @@ const CreateUploadModalBody = ({
 
   const [showNotSignedInAlert, setShowNotSignedInAlert] = useState(true);
   const [emailSearch, setEmailSearch] = useState("");
-  const [savedRecipients] = useState(() => recentRecipients.get());
+  const [savedRecipients] = useState(() =>
+    recentRecipients.get(options.userId),
+  );
   const [accordionValue, setAccordionValue] = useState<string | null>(
     options.preFillPasswordEnabled ? "security" : null,
   );
@@ -230,7 +234,7 @@ const CreateUploadModalBody = ({
         return;
       }
 
-      recentRecipients.add(values.recipients);
+      recentRecipients.add(options.userId, values.recipients);
 
       uploadCallback(
         {
@@ -522,6 +526,7 @@ const SimplifiedCreateUploadModalModal = ({
   uploadCallback: (createShare: CreateShare, files: FileUpload[]) => void;
   options: {
     isUserSignedIn: boolean;
+    userId?: string;
     isReverseShare: boolean;
     allowUnauthenticatedShares: boolean;
     enableEmailRecepients: boolean;
