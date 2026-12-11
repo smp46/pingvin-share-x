@@ -15,7 +15,7 @@ import {
 import { SkipThrottle, Throttle } from "@nestjs/throttler";
 import * as contentDisposition from "content-disposition";
 import { Request, Response } from "express";
-import { Readable } from "stream";
+import { pipeline, Readable, Transform } from "stream";
 import { CreateShareGuard } from "src/share/guard/createShare.guard";
 import { StrictShareOwnerGuard } from "src/share/guard/strictShareOwner.guard";
 import { IdValidation } from "src/share/guard/shareIdValidation.guard";
@@ -31,24 +31,41 @@ function getValidRecipientId(recipientId?: string): string | undefined {
 }
 
 /**
- * Runs `callback` only after the whole response has been written.
- * Express emits "finish" once the last byte is handed to the network and
- * "close" without "finish" when the client aborts. A read error on the
- * source stream can still end the response cleanly, so it is tracked
- * separately and suppresses the callback. HEAD requests send no body and
- * are ignored.
+ * Serves `source` through a byte counter and runs `callback` only after the
+ * whole response has been written. Express emits "finish" once the last byte
+ * is handed to the network and "close" without "finish" when the client
+ * aborts. A read error, or a source that ends before `expectedBytes` (e.g. a
+ * truncated file), can still end the response cleanly, so both suppress the
+ * callback. HEAD requests send no body and are ignored.
+ *
+ * Returns the stream to serve instead of `source`.
  */
-function onDownloadComplete(
+function trackDownload(
   res: Response,
   source: Readable | undefined,
+  expectedBytes: number | undefined,
   callback: () => void,
-) {
-  if (res.req.method !== "GET") return;
+): Readable | undefined {
+  if (!source || res.req.method !== "GET") return source;
+
+  let bytesSent = 0;
   let failed = false;
-  source?.once("error", () => (failed = true));
-  res.once("finish", () => {
-    if (!failed) callback();
+  const counter = new Transform({
+    transform(chunk: Buffer, _encoding, done) {
+      bytesSent += chunk.length;
+      done(null, chunk);
+    },
   });
+  pipeline(source, counter, (err) => {
+    if (err) failed = true;
+  });
+
+  res.once("finish", () => {
+    const complete = expectedBytes === undefined || bytesSent === expectedBytes;
+    if (!failed && complete) callback();
+  });
+
+  return counter;
 }
 
 @Controller("shares/:shareId/files")
@@ -149,14 +166,14 @@ export class FileController {
     @Param("shareId") shareId: string,
     @Query("recipient") recipientId?: string,
   ) {
-    const zipStream = await this.fileService.getZip(shareId);
+    let zipStream = await this.fileService.getZip(shareId);
 
     res.set({
       "Content-Type": "application/zip",
       "Content-Disposition": contentDisposition(`${shareId}.zip`),
     });
 
-    onDownloadComplete(res, zipStream, () => {
+    zipStream = trackDownload(res, zipStream, undefined, () => {
       void this.fileService.notifyRecipientDownload(
         shareId,
         `${shareId}.zip`,
@@ -261,8 +278,11 @@ export class FileController {
     // A full download, or a resumed one whose range reaches the last byte,
     // counts as completed. Ranges that stop earlier are partial fetches.
     const reachesEnd = !file.range || file.range.end >= totalSize - 1;
+    let body = file.file;
     if (isDownload && reachesEnd) {
-      onDownloadComplete(res, file.file, () => {
+      // Only notify when exactly the announced number of bytes was sent.
+      const expectedBytes = Number(headers["Content-Length"]);
+      body = trackDownload(res, body, expectedBytes, () => {
         void this.fileService.notifyRecipientDownload(
           shareId,
           file.metaData.name,
@@ -271,7 +291,7 @@ export class FileController {
       });
     }
 
-    return new StreamableFile(file.file);
+    return new StreamableFile(body);
   }
 
   @Delete(":fileId")
