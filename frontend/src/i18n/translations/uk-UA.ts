@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Мій аккаунт",
   "navbar.avatar.admin": "Адміністрування",
   "navbar.avatar.signout": "Вийти",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Управління користувачами",
   "admin.button.shares": "Управління поширенням",
   "admin.button.config": "Конфігурація",
+  "admin.button.update": "Update",
   "admin.version": "Версія",
   // END /admin
 
