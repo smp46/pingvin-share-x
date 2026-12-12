@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Minu konto",
   "navbar.avatar.admin": "Administreerimine",
   "navbar.avatar.signout": "Logi välja",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Kasutajate haldamine",
   "admin.button.shares": "Jagamiste haldamine",
   "admin.button.config": "Seaded",
+  "admin.button.update": "Update",
   "admin.version": "Versioon",
   // END /admin
 
