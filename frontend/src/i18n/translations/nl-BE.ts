@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Mijn account",
   "navbar.avatar.admin": "Beheer",
   "navbar.avatar.signout": "Afmelden",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Gebruikers beheer",
   "admin.button.shares": "Delen beheer",
   "admin.button.config": "Configuratie",
+  "admin.button.update": "Update",
   "admin.version": "Versie",
   // END /admin
 
