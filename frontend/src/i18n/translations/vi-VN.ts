@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Tài khoản",
   "navbar.avatar.admin": "Quản trị viên",
   "navbar.avatar.signout": "Đăng xuất",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Quản lý người dùng",
   "admin.button.shares": "Quản lý chia sẻ",
   "admin.button.config": "Cấu hình",
+  "admin.button.update": "Update",
   "admin.version": "Phiên bản",
   // END /admin
 
