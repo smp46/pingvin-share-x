@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "حساب من",
   "navbar.avatar.admin": "مدیریت",
   "navbar.avatar.signout": "خروج",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "مدیریت کاربران",
   "admin.button.shares": "مدیریت اشتراک‌ها",
   "admin.button.config": "پیکربندی",
+  "admin.button.update": "Update",
   "admin.version": "نسخه",
   // END /admin
 
