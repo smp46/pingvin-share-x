@@ -377,6 +377,7 @@ const createReverseShare = async (
   sendEmailNotification: boolean,
   simplified: boolean,
   publicAccess: boolean,
+  easyUpload: boolean,
   token?: string,
 ) => {
   return (
@@ -387,6 +388,7 @@ const createReverseShare = async (
       sendEmailNotification,
       simplified,
       publicAccess,
+      easyUpload,
       token,
     })
   ).data;

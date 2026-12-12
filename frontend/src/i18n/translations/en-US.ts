@@ -250,6 +250,10 @@ export default {
   "account.reverseShares.modal.simplified.description":
     "Simplify uploads for the person sharing files with you. They can only customize the share name and description.",
 
+  "account.reverseShares.modal.easy-upload": "Easy upload",
+  "account.reverseShares.modal.easy-upload.description":
+    "Guides people through sending you files. Uploading starts as soon as they choose files, and they don't see a share link.",
+
   "account.reverseShares.modal.public-access": "Public access",
   "account.reverseShares.modal.public-access.description":
     "Make shares created with this reverse share public. If disabled, only you and the share creator can view them.",
@@ -257,6 +261,8 @@ export default {
   "account.reverseShares.modal.max-use.label": "Max uses",
   "account.reverseShares.modal.max-use.description":
     "The maximum number of times this URL can be used.",
+  "account.reverseShares.modal.max-use.description.easy-upload":
+    "Each time someone adds files, it counts as one use. The max share size applies to each use.",
   "account.reverseShare.never-expires": "This reverse share will never expire.",
   "account.reverseShare.expires-on":
     "This reverse share will expire on {expiration}.",
