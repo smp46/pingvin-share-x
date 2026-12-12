@@ -16,6 +16,7 @@ import { SkipThrottle, Throttle } from "@nestjs/throttler";
 import * as contentDisposition from "content-disposition";
 import { Request, Response } from "express";
 import { stat } from "fs/promises";
+import { pipeline, Readable, Transform } from "stream";
 import { CreateShareGuard } from "src/share/guard/createShare.guard";
 import { StrictShareOwnerGuard } from "src/share/guard/strictShareOwner.guard";
 import { IdValidation } from "src/share/guard/shareIdValidation.guard";
@@ -28,6 +29,44 @@ const VALID_ID_REGEX = /^[a-zA-Z0-9-]*={0,2}$/;
 function getValidRecipientId(recipientId?: string): string | undefined {
   if (!recipientId) return undefined;
   return VALID_ID_REGEX.test(recipientId) ? recipientId : undefined;
+}
+
+/**
+ * Serves `source` through a byte counter and runs `callback` only after the
+ * whole response has been written. Express emits "finish" once the last byte
+ * is handed to the network and "close" without "finish" when the client
+ * aborts. A read error, or a source that ends before `expectedBytes` (e.g. a
+ * truncated file), can still end the response cleanly, so both suppress the
+ * callback. HEAD requests send no body and are ignored.
+ *
+ * Returns the stream to serve instead of `source`.
+ */
+function trackDownload(
+  res: Response,
+  source: Readable | undefined,
+  expectedBytes: number | undefined,
+  callback: () => void,
+): Readable | undefined {
+  if (!source || res.req.method !== "GET") return source;
+
+  let bytesSent = 0;
+  let failed = false;
+  const counter = new Transform({
+    transform(chunk: Buffer, _encoding, done) {
+      bytesSent += chunk.length;
+      done(null, chunk);
+    },
+  });
+  pipeline(source, counter, (err) => {
+    if (err) failed = true;
+  });
+
+  res.once("finish", () => {
+    const complete = expectedBytes === undefined || bytesSent === expectedBytes;
+    if (!failed && complete) callback();
+  });
+
+  return counter;
 }
 
 @Controller("shares/:shareId/files")
@@ -131,7 +170,7 @@ export class FileController {
     // Only trust the file size once the archive has been fully written,
     // otherwise a partial size could be sent while the zip is still building.
     const zipReady = await this.fileService.isZipReady(shareId);
-    const zipStream = await this.fileService.getZip(shareId);
+    let zipStream = await this.fileService.getZip(shareId);
 
     // Local storage serves a pre-built archive.zip, so its size is known.
     // Sending it lets browsers show download progress.
@@ -148,11 +187,14 @@ export class FileController {
       "Content-Disposition": contentDisposition(`${shareId}.zip`),
     });
 
-    void this.fileService.notifyRecipientDownload(
-      shareId,
-      `${shareId}.zip`,
-      getValidRecipientId(recipientId),
-    );
+    // When the size is known, only notify if exactly that many bytes were sent.
+    zipStream = trackDownload(res, zipStream, length, () => {
+      void this.fileService.notifyRecipientDownload(
+        shareId,
+        `${shareId}.zip`,
+        getValidRecipientId(recipientId),
+      );
+    });
 
     return new StreamableFile(zipStream, { length });
   }
@@ -248,15 +290,27 @@ export class FileController {
 
     res.set(headers);
 
-    if (isDownload && !file.range) {
-      void this.fileService.notifyRecipientDownload(
-        shareId,
-        file.metaData.name,
-        getValidRecipientId(recipientId),
-      );
+    // Only a response that carries the whole file counts as a completed
+    // download. A range request only proves that this part was sent (e.g.
+    // the tail of a resumed download), not that the earlier bytes were ever
+    // fetched, so it never notifies unless it covers the entire file.
+    const isWholeFile =
+      !file.range ||
+      (file.range.start === 0 && file.range.end >= totalSize - 1);
+    let body = file.file;
+    if (isDownload && isWholeFile) {
+      // Only notify when exactly the announced number of bytes was sent.
+      const expectedBytes = Number(headers["Content-Length"]);
+      body = trackDownload(res, body, expectedBytes, () => {
+        void this.fileService.notifyRecipientDownload(
+          shareId,
+          file.metaData.name,
+          getValidRecipientId(recipientId),
+        );
+      });
     }
 
-    return new StreamableFile(file.file);
+    return new StreamableFile(body);
   }
 
   @Delete(":fileId")
