@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "帳號設定",
   "navbar.avatar.admin": "管理",
   "navbar.avatar.signout": "登出",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "使用者管理",
   "admin.button.shares": "檔案管理",
   "admin.button.config": "配置管理",
+  "admin.button.update": "Update",
   "admin.version": "版本",
   // END /admin
 
