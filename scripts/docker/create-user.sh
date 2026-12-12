@@ -14,7 +14,7 @@ fi
 # Check if a user with PUID exists; if not, create it
 if ! id -u pingvin-share > /dev/null 2>&1; then
     if ! getent passwd "$PUID" > /dev/null 2>&1; then
-        adduser -u "$PUID" -G pingvin-share-group pingvin-share > /dev/null 2>&1
+        adduser -D -u "$PUID" -G pingvin-share-group pingvin-share > /dev/null 2>&1
     else
         # If a user with the PUID already exists, use that user
         existing_user=$(getent passwd "$PUID" | cut -d: -f1)
