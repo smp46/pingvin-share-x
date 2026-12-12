@@ -413,6 +413,19 @@ export default {
   "upload.button.folder.append": "Append folder",
   "upload.button.add": "Add to upload",
 
+  // EasyUploadStatus.tsx
+  "upload.easy.dropzone.title": "Choose files to send",
+  "upload.easy.dropzone.title.more": "Send more files",
+  "upload.easy.uploading.title": "Sending your files",
+  "upload.easy.uploading.description":
+    "Keep this page open until your files are sent.",
+  "upload.easy.sent.title": "Your files were sent",
+  "upload.easy.sent.description":
+    "{count, plural, =1 {# file was sent.} other {# files were sent.}} You can close this page or add more.",
+  "upload.easy.finished.title": "Thank you, your files were sent",
+  "upload.easy.finished.description":
+    "{count, plural, =1 {# file was sent.} other {# files were sent.}} You can close this page.",
+
   // FileList.tsx
   "upload.filelist.name": "Name",
   "upload.filelist.size": "Size",
