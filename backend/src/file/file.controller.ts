@@ -132,6 +132,9 @@ export class FileController {
     res.set({
       "Content-Type": "application/zip",
       "Content-Disposition": contentDisposition(`${shareId}.zip`),
+      // Ask nginx-based proxies not to buffer the download, so progress
+      // reaches the client directly instead of waiting in the proxy.
+      "X-Accel-Buffering": "no",
     });
 
     void this.fileService.notifyRecipientDownload(
@@ -230,6 +233,10 @@ export class FileController {
 
     if (!isDownload) {
       headers["Cache-Control"] = "private, max-age=300";
+    } else {
+      // Ask nginx-based proxies not to buffer the download, so progress
+      // reaches the client directly instead of waiting in the proxy.
+      headers["X-Accel-Buffering"] = "no";
     }
 
     res.set(headers);
