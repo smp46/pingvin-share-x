@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Minha conta",
   "navbar.avatar.admin": "Administração",
   "navbar.avatar.signout": "Terminar sessão",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Gerenciamento de usuários",
   "admin.button.shares": "Gerenciamento de compartilhamentos",
   "admin.button.config": "Configuração",
+  "admin.button.update": "Update",
   "admin.version": "Versão",
   // END /admin
 
