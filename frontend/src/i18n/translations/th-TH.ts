@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "บัญชีของฉัน",
   "navbar.avatar.admin": "แผงควบคุมระบบ",
   "navbar.avatar.signout": "ออกจากระบบ",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "การจัดการผู้ใช้",
   "admin.button.shares": "การจัดการการแชร์",
   "admin.button.config": "การตั้งค่า",
+  "admin.button.update": "Update",
   "admin.version": "เวอร์ชัน",
   // END /admin
 
