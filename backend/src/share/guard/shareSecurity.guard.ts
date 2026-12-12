@@ -40,28 +40,7 @@ export class ShareSecurityGuard extends JwtGuard {
     },
     user?: User,
   ): Promise<boolean> {
-    if (!user) return false;
-    if (!this.configService.get("share.enableUserRecipients")) return false;
-
-    // Already linked as a recipient of this share.
-    const isLinked = share.userRecipients.some((r) => r.userId === user.id);
-    if (isLinked) return true;
-
-    // Otherwise, if the user's (account-verified) email matches one of the
-    // share's recipients, grant access and link them
-    const userEmail = user.email?.toLowerCase();
-    const isEmailRecipient =
-      !!userEmail &&
-      share.recipients.some((r) => r.email.toLowerCase() === userEmail);
-    if (isEmailRecipient) {
-      await this.prisma.shareUserRecipient.upsert({
-        where: { userId_shareId: { userId: user.id, shareId: share.id } },
-        create: { userId: user.id, shareId: share.id },
-        update: {},
-      });
-      return true;
-    }
-    return false;
+    return this.shareService.isUserRecipient(share, user);
   }
 
   async canActivate(context: ExecutionContext) {
@@ -105,13 +84,11 @@ export class ShareSecurityGuard extends JwtGuard {
       throw new NotFoundException(this.i18n.t("share.notFound"));
     }
 
-    // If user sharing is enabled, check if the authenticated user is a recipient
-    if (await this.isRecipient(share, user)) {
-      return true;
-    }
+    const isRecipient = await this.isRecipient(share, user);
 
     // If share is restricted to named recipients, block everyone else (excluding the creator)
     if (
+      !isRecipient &&
       share.security?.restrictToRecipients &&
       (!user || share.creatorId !== user.id)
     ) {
@@ -121,7 +98,7 @@ export class ShareSecurityGuard extends JwtGuard {
       );
     }
 
-    if (share.security?.password && !shareToken)
+    if (!isRecipient && share.security?.password && !shareToken)
       throw new ForbiddenException(
         this.i18n.t("file.passwordProtected"),
         "share_password_required",
@@ -135,6 +112,7 @@ export class ShareSecurityGuard extends JwtGuard {
 
     // Only the creator and reverse share creator can access the reverse share if it's not public
     if (
+      !isRecipient &&
       share.reverseShare &&
       !share.reverseShare.publicAccess &&
       share.creatorId !== user?.id &&
