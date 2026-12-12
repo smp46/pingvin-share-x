@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Fiókom",
   "navbar.avatar.admin": "Admin ügyek",
   "navbar.avatar.signout": "Kijelentkezés",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Felhasználókezelés",
   "admin.button.shares": "Megosztáskezelés",
   "admin.button.config": "Konfiguráció",
+  "admin.button.update": "Update",
   "admin.version": "Verzió",
   // END /admin
 
