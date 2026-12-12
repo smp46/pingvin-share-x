@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Мој налог",
   "navbar.avatar.admin": "Администрација",
   "navbar.avatar.signout": "Одјави се",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Управљање корисницима",
   "admin.button.shares": "Управљање дељењем",
   "admin.button.config": "Конфигурација",
+  "admin.button.update": "Update",
   "admin.version": "Верзија",
   // END /admin
 
