@@ -190,6 +190,7 @@ const Upload = ({
       modals,
       {
         isUserSignedIn: user ? true : false,
+        userId: user?.id,
         isReverseShare,
         appUrl: config.get("general.appUrl"),
         defaultAppUrl: config.get("general.appUrl", true),
