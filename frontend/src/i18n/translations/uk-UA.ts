@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Мій аккаунт",
   "navbar.avatar.admin": "Адміністрування",
   "navbar.avatar.signout": "Вийти",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Управління користувачами",
   "admin.button.shares": "Управління поширенням",
   "admin.button.config": "Конфігурація",
+  "admin.button.update": "Update",
   "admin.version": "Версія",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Сталася помилка під час завершення вашого завантаження.",
   "upload.notify.count-failed": "Не вдалося завантажити файли {count}. Повтор спроби.",
   "upload.notify.duplicate-skipped": "Пропущено дублікат файлу: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Недійсне посилання на завантаження",
   "upload.reverse-share.error.invalid.description": "Зворотне завантаження вже закінчилося або недійсне.",
   "upload.error.not-allowed.title": "Створення завантажень заборонено",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Завантажити",
   "upload.modal.link.error.invalid": "Ім'я користувача повинно складатися тільки з букв, цифр, підкреслень і дефісів",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Круговий індикатор",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Круговий індикатор із відсотками",
   "admin.config.appearance.upload-progress-style.percentage-time": "Відсотки та час, що залишився",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL-адреса програми",
   "admin.config.general.app-url.description": "Адреса, на якій доступний Pingvin Share",
   "admin.config.security.secure-cookies": "Безпечні cookies",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Логотип для темної теми",
   "admin.config.appearance.logo-dark.description": "Завантажте окремий логотип для темної теми. Зображення має бути у форматі PNG зі співвідношенням сторін 1:1.",
   "admin.config.appearance.logo.placeholder": "Виберіть зображення",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Власна політика паролів",
   "admin.config.security.custom-password-policy.description": "Чи вмикати налаштування власної політики паролів. Якщо вимкнено, використовується стандартна політика з мінімум 8 символів.",
   "admin.config.security.min-length": "Мінімальна довжина",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Відключити",
   "common.button.share": "Поділитися",
   "common.button.generate": "Згенерувати",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Готово",
   "common.text.link": "Посилання",
   "common.text.navigate-to-link": "Відкрити посилання",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Перенаправлення...",
   "common.button.go-back": "Назад",
   "common.button.go-home": "Перейти додому",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Ваше посилання скопійовано в буфер обміну",
   "common.notify.copied-link": "Ваше посилання скопійовано в буфер обміну",
   "common.success": "Успішно",

@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "マイアカウント",
   "navbar.avatar.admin": "管理画面",
   "navbar.avatar.signout": "ログアウト",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "ユーザー管理",
   "admin.button.shares": "共有管理",
   "admin.button.config": "設定",
+  "admin.button.update": "Update",
   "admin.version": "バージョン",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "共有の最終処理でエラーが発生しました。",
   "upload.notify.count-failed": "{count} ファイルがアップロードに失敗しました。再度お試しください。",
   "upload.notify.duplicate-skipped": "重複ファイルをスキップしました: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "無効なファイルリクエストリンク",
   "upload.reverse-share.error.invalid.description": "このファイルリクエストは期限が切れているか無効です。",
   "upload.error.not-allowed.title": "共有の作成は許可されていません",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "共有を作成",
   "upload.modal.link.error.invalid": "文字、数字、アンダースコア、ハイフンのみ使用できます",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "サークルインジケーター",
   "admin.config.appearance.upload-progress-style.circle-percentage": "パーセンテージ付きサークル",
   "admin.config.appearance.upload-progress-style.percentage-time": "パーセンテージと残り時間",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "アプリのURL",
   "admin.config.general.app-url.description": "Pingvin Shareで利用できるURL",
   "admin.config.security.secure-cookies": "セキュアクッキー",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "ダークモード用ロゴ",
   "admin.config.appearance.logo-dark.description": "ダークモード用の個別のロゴをアップロードします。画像は PNG 形式で、縦横比 1:1 である必要があります。",
   "admin.config.appearance.logo.placeholder": "画像を選択",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "カスタムパスワードポリシー",
   "admin.config.security.custom-password-policy.description": "パスワードポリシーのカスタマイズを有効にするかどうか。無効にした場合、デフォルトの 8 文字以上のポリシーが使用されます。",
   "admin.config.security.min-length": "最小文字数",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "無効",
   "common.button.share": "共有",
   "common.button.generate": "生成",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "完了",
   "common.text.link": "リンク",
   "common.text.navigate-to-link": "リンクを開く",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "リダイレクトしています...",
   "common.button.go-back": "戻る",
   "common.button.go-home": "ホームに戻る",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "リンクをクリップボードにコピーしました",
   "common.notify.copied-link": "リンクをクリップボードにコピーしました",
   "common.success": "成功",

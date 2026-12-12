@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAP-Server-URL ist nicht definiert",
   "bindFailed": "Fehler beim Binden an den Standardbenutzer",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Fehler beim Binden an den Standardbenutzer: {error}",
+  "emptyPassword": "Authentifizierung für Benutzername {username} fehlgeschlagen. Leeres Passwort.",
+  "invalidUsernamePattern": "Benutzername {username} stimmt nicht mit dem Benutzernamen-Muster überein. Authentifizierung fehlgeschlagen.",
+  "tooManyUsersFound": "Authentifizierung für Benutzername {username} fehlgeschlagen. Zu viele Benutzer mit Abfrage {searchQuery} gefunden",
+  "noUserFound": "Authentifizierung für Benutzername {username} fehlgeschlagen. Kein Benutzer mit Abfrage {searchQuery} gefunden",
+  "tryingToAuthenticate": "Versuche {username} gegen LDAP-Benutzer {dn} zu authentifizieren",
+  "invalidCredentials": "Fehler beim Authentifizieren von {username} gegen {dn}. Ungültige Anmeldedaten.",
+  "userBindFailure": "Fehler bei Benutzerbindung: {error}",
+  "connectError": "Verbindungsfehler: {error}"
 }

@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Oma tIli",
   "navbar.avatar.admin": "Ylläpito",
   "navbar.avatar.signout": "Kirjaudu ulos",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Käyttäjien Hallinta",
   "admin.button.shares": "Jakojen hallinta",
   "admin.button.config": "Asetukset",
+  "admin.button.update": "Update",
   "admin.version": "Versio",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Kohdattiin odottamaton virhe jaon luomisessa.",
   "upload.notify.count-failed": "{count} tiedostoa ei voitu ladata. Yritetään uudelleen.",
   "upload.notify.duplicate-skipped": "Ohitettiin kaksoiskappale: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Virheellinen käänteisen jaon linkki",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Jakojen luominen ei ole sallittua",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Luo Jako",
   "upload.modal.link.error.invalid": "Voi sisältää vain kirjaimia, numeroita, alaviivoja ja väliviivoja",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Ympyräilmaisin",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Ympyrä prosentilla",
   "admin.config.appearance.upload-progress-style.percentage-time": "Prosentti ja jäljellä oleva aika",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "Sovelluksen URL",
   "admin.config.general.app-url.description": "Millä URL-osoitteella Pingvin Share on saatavilla",
   "admin.config.security.secure-cookies": "Suojatut evästeet",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Tumman tilan logo",
   "admin.config.appearance.logo-dark.description": "Lataa erillinen logo tummalle tilalle. Kuvan on oltava PNG ja sen kuvasuhteen tulisi olla 1:1.",
   "admin.config.appearance.logo.placeholder": "Valitse kuva",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Mukautettu salasanakäytäntö",
   "admin.config.security.custom-password-policy.description": "Otetaanko salasanakäytännön mukauttaminen käyttöön. Jos poistettu käytöstä, käytetään oletussalasanakäytäntöä (vähintään 8 merkkiä).",
   "admin.config.security.min-length": "Vähimmäispituus",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Poista käytöstä",
   "common.button.share": "Jako",
   "common.button.generate": "Luo",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Valmis",
   "common.text.link": "Linkki",
   "common.text.navigate-to-link": "Vieraile linkissä",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Uudelleen ohjataan...",
   "common.button.go-back": "Takaisin",
   "common.button.go-home": "Palaa kotinäkymään",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Linkki kopioitiin leikepöydälle",
   "common.notify.copied-link": "Linkki kopioitiin leikepöydälle",
   "common.success": "Suoritettu",

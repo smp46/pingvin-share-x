@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Fiókom",
   "navbar.avatar.admin": "Admin ügyek",
   "navbar.avatar.signout": "Kijelentkezés",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Felhasználókezelés",
   "admin.button.shares": "Megosztáskezelés",
   "admin.button.config": "Konfiguráció",
+  "admin.button.update": "Update",
   "admin.version": "Verzió",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Hiba lépett fel a megosztás befejezése közben.",
   "upload.notify.count-failed": "{count} darab fájlt nem sikerült feltölteni. Próbálja ismét.",
   "upload.notify.duplicate-skipped": "Ismétlődő fájl kihagyva: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Érvénytelen fordított megosztási link",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Megosztás létrehozása nem engedélyezett",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Megosztás létrehozása",
   "upload.modal.link.error.invalid": "Csak betű, szám, aláhúzás és kötőjel karaktereket tartalmazhat",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Kör alakú indikátor",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Kör százalékértékkel",
   "admin.config.appearance.upload-progress-style.percentage-time": "Százalék és hátralévő idő",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "Alkalmazás URL hivatkozás",
   "admin.config.general.app-url.description": "A Pingvin Share megosztáskezelőre mutató hivatkozás",
   "admin.config.security.secure-cookies": "Biztonságos sütik",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logo sötét módban",
   "admin.config.appearance.logo-dark.description": "Sötét módhoz kapcsolódóan külön logo feltöltése. A képnek PNG formátumúnak és 1:1 arányúnak kell lennie.",
   "admin.config.appearance.logo.placeholder": "Kép kiválasztása",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Egyéni jelszóházirend",
   "admin.config.security.custom-password-policy.description": "Egyéni jelszóházirend engedélyezése. Ha le van tiltva, az alapértelmezett, legalább 8 karakteres jelszóházirend lép érvénybe.",
   "admin.config.security.min-length": "Minimális hossz",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Letiltás",
   "common.button.share": "Megosztás",
   "common.button.generate": "Létrehozás",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Kész",
   "common.text.link": "Hivatkozás",
   "common.text.navigate-to-link": "Link megnyitása",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Átirányítás...",
   "common.button.go-back": "Vissza",
   "common.button.go-home": "Kezdőlap",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "A hivatkozást a Vágólapra másoltuk",
   "common.notify.copied-link": "A hivatkozást a Vágólapra másoltuk",
   "common.success": "Siker",

@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Tài khoản",
   "navbar.avatar.admin": "Quản trị viên",
   "navbar.avatar.signout": "Đăng xuất",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Quản lý người dùng",
   "admin.button.shares": "Quản lý chia sẻ",
   "admin.button.config": "Cấu hình",
+  "admin.button.update": "Update",
   "admin.version": "Phiên bản",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Đã xảy ra lỗi trong khi hoàn tất lượt chia sẻ của bạn.",
   "upload.notify.count-failed": "{count} tệp tải lên thất bại. Đang thử lại.",
   "upload.notify.duplicate-skipped": "Đã bỏ qua tệp trùng lặp: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Liên kết chia sẻ ngược không hợp lệ",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Không được phép tạo chia sẻ",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Tạo chia sẻ",
   "upload.modal.link.error.invalid": "Chỉ được phép sử dụng chữ, số, dấu gạch dưới và dấu gạch ngang",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Chỉ báo hình tròn",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Hình tròn có phần trăm",
   "admin.config.appearance.upload-progress-style.percentage-time": "Phần trăm và thời gian còn lại",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL ứng dụng",
   "admin.config.general.app-url.description": "URL mà Pingvin Share có thể truy cập",
   "admin.config.security.secure-cookies": "Cookie bảo mật",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logo chế độ tối",
   "admin.config.appearance.logo-dark.description": "Tải lên logo riêng cho chế độ tối. Hình ảnh phải là định dạng PNG và có tỷ lệ 1:1.",
   "admin.config.appearance.logo.placeholder": "Chọn ảnh",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Chính sách mật khẩu tùy chỉnh",
   "admin.config.security.custom-password-policy.description": "Có bật tùy chỉnh chính sách mật khẩu hay không. Nếu tắt, chính sách mật khẩu mặc định tối thiểu 8 ký tự sẽ được sử dụng.",
   "admin.config.security.min-length": "Độ dài tối thiểu",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Tắt",
   "common.button.share": "Chia sẻ",
   "common.button.generate": "Tạo",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Xong",
   "common.text.link": "Liên kết",
   "common.text.navigate-to-link": "Truy cập liên kết",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Đang chuyển hướng...",
   "common.button.go-back": "Quay lại",
   "common.button.go-home": "Về trang chủ",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Đã sao chép liên kết vào bộ nhớ",
   "common.notify.copied-link": "Đã sao chép liên kết vào bộ nhớ",
   "common.success": "Thành công",

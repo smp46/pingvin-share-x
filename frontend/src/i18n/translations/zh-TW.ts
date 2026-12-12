@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "帳號設定",
   "navbar.avatar.admin": "管理",
   "navbar.avatar.signout": "登出",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "使用者管理",
   "admin.button.shares": "檔案管理",
   "admin.button.config": "配置管理",
+  "admin.button.update": "Update",
   "admin.version": "版本",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "建立分享的過程中發生了錯誤",
   "upload.notify.count-failed": "{count} 檔案上傳失敗，請重試",
   "upload.notify.duplicate-skipped": "已略過重複檔案：{name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "無效的回傳分享連結",
   "upload.reverse-share.error.invalid.description": "此回傳分享連結已過期/失效。",
   "upload.error.not-allowed.title": "不允許建立分享",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "建立分享",
   "upload.modal.link.error.invalid": "只能包括字母，數字，下劃線(_)，和橫線(-)",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "圓形指示器",
   "admin.config.appearance.upload-progress-style.circle-percentage": "含百分比的圓形",
   "admin.config.appearance.upload-progress-style.percentage-time": "百分比與剩餘時間",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "App 網址",
   "admin.config.general.app-url.description": "Pingvin Share 的 URL",
   "admin.config.security.secure-cookies": "安全 cookies",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "深色模式 Logo",
   "admin.config.appearance.logo-dark.description": "請為深色模式上傳獨立的 Logo。圖片必須為 PNG 格式，且比例需為 1:1。",
   "admin.config.appearance.logo.placeholder": "選擇圖片",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "自訂密碼原則",
   "admin.config.security.custom-password-policy.description": "是否啟用自訂密碼原則。若停用，將使用預設的至少 8 個字元的密碼原則。",
   "admin.config.security.min-length": "最小長度",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "關閉",
   "common.button.share": "分享",
   "common.button.generate": "自動產生",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "完成",
   "common.text.link": "連結",
   "common.text.navigate-to-link": "瀏覽連結",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "正在跳轉中...",
   "common.button.go-back": "返回",
   "common.button.go-home": "返回首頁",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "已複製到剪貼簿",
   "common.notify.copied-link": "已複製到剪貼簿",
   "common.success": "成功",

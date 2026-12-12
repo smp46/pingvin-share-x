@@ -20,7 +20,7 @@
   "log_role_missing": "User roles {roles} do not include {role}",
   "log_username_missing": "Can not get username from ID Token {idToken}",
   "log_http_error": "HTTP {status}",
-  "log_endpoints_invalid": "Missing or invalid authorization_endpoint or token_endpoint",
+  "log_endpoints_invalid": "缺少或无效的 authorization_endpoint 或 token_endpoint",
   "log_discovery_failed": "Failed to fetch OIDC configuration from {uri}: {error}",
   "log_issuer_missing": "discovery document has no issuer",
   "log_jwks_uri_missing": "discovery document has no jwks_uri to verify a {alg} token",

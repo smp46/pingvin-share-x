@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "El meu compte",
   "navbar.avatar.admin": "Administració",
   "navbar.avatar.signout": "Tancar sessió",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Gestió d'usuaris",
   "admin.button.shares": "Gestió de comparticions",
   "admin.button.config": "Configuració",
+  "admin.button.update": "Update",
   "admin.version": "Versió",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "S'ha produït un error en finalitzar la compartició.",
   "upload.notify.count-failed": "{count} fitxers han fallat en pujar. S'està reintentant.",
   "upload.notify.duplicate-skipped": "S'ha omès el fitxer duplicat: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Enllaç de compartició inversa no vàlid",
   "upload.reverse-share.error.invalid.description": "Aquest enllaç no té usos restants o no és vàlid.",
   "upload.error.not-allowed.title": "Creació de comparticions no permesa",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Crear compartició",
   "upload.modal.link.error.invalid": "Només pot contenir lletres, números, guions baixos i guions",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Indicador circular",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Cercle amb percentatge",
   "admin.config.appearance.upload-progress-style.percentage-time": "Percentatge i temps restant",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL de l'aplicació",
   "admin.config.general.app-url.description": "En quina URL està disponible Pingvin Share",
   "admin.config.security.secure-cookies": "Galetes segures",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logotip del mode fosc",
   "admin.config.appearance.logo-dark.description": "Pugeu un logotip independent per al mode fosc. La imatge ha de ser un PNG i ha de tenir el format 1:1.",
   "admin.config.appearance.logo.placeholder": "Trieu una imatge",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Política de contrasenyes personalitzada",
   "admin.config.security.custom-password-policy.description": "Si s'ha d'habilitar la personalització de la política de contrasenyes. Si està desactivat, s'utilitza la política per defecte d'un mínim de 8 caràcters.",
   "admin.config.security.min-length": "Longitud mínima",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Desactivar",
   "common.button.share": "Compartir",
   "common.button.generate": "Generar",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Fet",
   "common.text.link": "Enllaç",
   "common.text.navigate-to-link": "Visitar enllaç",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "S'està redirigint...",
   "common.button.go-back": "Torna enrere",
   "common.button.go-home": "Torna a l'inici",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "L'enllaç s'ha copiat al porta-retalls",
   "common.notify.copied-link": "L'enllaç s'ha copiat al porta-retalls",
   "common.success": "Èxit",

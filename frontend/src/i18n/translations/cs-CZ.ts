@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Můj účet",
   "navbar.avatar.admin": "Administrace",
   "navbar.avatar.signout": "Odhlásit se",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Správa uživatelů",
   "admin.button.shares": "Správa sdílení",
   "admin.button.config": "Nastavení",
+  "admin.button.update": "Update",
   "admin.version": "Verze",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Při dokončování vašeho sdílení došlo k chybě.",
   "upload.notify.count-failed": "{count} souborů se nepodařilo nahrát. Zkouším to znovu.",
   "upload.notify.duplicate-skipped": "Přeskočen duplicitní soubor: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Neplatný odkaz na opačné sdílení",
   "upload.reverse-share.error.invalid.description": "Toto opačné sdílení vypršelo nebo je neplatné.",
   "upload.error.not-allowed.title": "Vytváření sdílení není povoleno",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Vytvořit sdílení",
   "upload.modal.link.error.invalid": "Může obsahovat pouze písmena, číslice, podtržítka a pomlčky",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Kruhový indikátor",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Kruh s procenty",
   "admin.config.appearance.upload-progress-style.percentage-time": "Procenta a zbývající čas",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL aplikace",
   "admin.config.general.app-url.description": "Na kterém URL je Pingvin Share k dispozici",
   "admin.config.security.secure-cookies": "Bezpečné cookies",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logo pro tmavý režim",
   "admin.config.appearance.logo-dark.description": "Nahrajte samostatné logo pro tmavý režim. Obrázek musí být formátu PNG s poměrem stran 1:1.",
   "admin.config.appearance.logo.placeholder": "Vybrat obrázek",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Vlastní zásady hesel",
   "admin.config.security.custom-password-policy.description": "Zda povolit přizpůsobení zásad hesel. Pokud je zakázáno, použijí se výchozí zásady s minimální délkou 8 znaků.",
   "admin.config.security.min-length": "Minimální délka",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Zakázat",
   "common.button.share": "Sdílet",
   "common.button.generate": "Generovat",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Hotovo",
   "common.text.link": "Odkaz",
   "common.text.navigate-to-link": "Navštívit odkaz",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Přesměrování...",
   "common.button.go-back": "Vrátit se zpět",
   "common.button.go-home": "Jít domů",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Váš odkaz byl zkopírován do schránky",
   "common.notify.copied-link": "Váš odkaz byl zkopírován do schránky",
   "common.success": "Úspěch",

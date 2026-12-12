@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Minu konto",
   "navbar.avatar.admin": "Administreerimine",
   "navbar.avatar.signout": "Logi välja",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Kasutajate haldamine",
   "admin.button.shares": "Jagamiste haldamine",
   "admin.button.config": "Seaded",
+  "admin.button.update": "Update",
   "admin.version": "Versioon",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Jagamise lõpetamisel tekkis viga.",
   "upload.notify.count-failed": "{count} faili ei õnnestunud üles laadida. Proovime uuesti.",
   "upload.notify.duplicate-skipped": "Vahele jäetud duplikaatfail: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Vigane tagasijagamise link",
   "upload.reverse-share.error.invalid.description": "See tagasijagamine on aegunud või vigane.",
   "upload.error.not-allowed.title": "Jagamise loomine pole lubatud",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Loo jagamine",
   "upload.modal.link.error.invalid": "Võib sisaldada ainult tähti, numbreid, alakriipse ja kriipse",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Ringindikaator",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Ring protsendiga",
   "admin.config.appearance.upload-progress-style.percentage-time": "Protsent ja järelejäänud aeg",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "Rakenduse URL",
   "admin.config.general.app-url.description": "URL, mille kaudu Pingvin Share on kättesaadav",
   "admin.config.security.secure-cookies": "Turvalised küpsised",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Tumeda režiimi logo",
   "admin.config.appearance.logo-dark.description": "Laadi üles eraldi logo tumeda režiimi jaoks. Pilt peab olema PNG-vormingus ja kuvasuhtega 1:1.",
   "admin.config.appearance.logo.placeholder": "Vali pilt",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Kohandatud paroolireeglid",
   "admin.config.security.custom-password-policy.description": "Kas lubada paroolireeglite kohandamine. Kui keelatud, kasutatakse vaikimisi vähemalt 8 tähemärgi nõuet.",
   "admin.config.security.min-length": "Minimaalne pikkus",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Lülita välja",
   "common.button.share": "Jaga",
   "common.button.generate": "Genereeri",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Valmis",
   "common.text.link": "Ühenda",
   "common.text.navigate-to-link": "Külastage linki",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Ümbersuunamine...",
   "common.button.go-back": "Mine tagasi",
   "common.button.go-home": "Mine avalehele",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Sinu link kopeeriti lõikelauale",
   "common.notify.copied-link": "Sinu link kopeeriti lõikelauale",
   "common.success": "Õnnestus",

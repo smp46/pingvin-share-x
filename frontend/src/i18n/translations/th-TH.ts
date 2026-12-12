@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "บัญชีของฉัน",
   "navbar.avatar.admin": "แผงควบคุมระบบ",
   "navbar.avatar.signout": "ออกจากระบบ",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "การจัดการผู้ใช้",
   "admin.button.shares": "การจัดการการแชร์",
   "admin.button.config": "การตั้งค่า",
+  "admin.button.update": "Update",
   "admin.version": "เวอร์ชัน",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "เกิดข้อผิดพลาดขณะที่กำลังจัดการการแชร์ของคุณ",
   "upload.notify.count-failed": "มีไฟล์จำนวน {count} ไฟล์ที่ไม่สามารถอัปโหลดได้ กำลังลองอีกครั้ง",
   "upload.notify.duplicate-skipped": "ข้ามไฟล์ที่ซ้ำกัน: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "ลิงก์รีเวิร์สแชร์ไม่ถูกต้อง",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "ไม่อนุญาตให้สร้างการแชร์",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "สร้างการแชร์",
   "upload.modal.link.error.invalid": "สามารถใช้ได้เฉพาะตัวอักษร ตัวเลข ขีดล่าง และขีดเส้น",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "ตัวบ่งชี้แบบวงกลม",
   "admin.config.appearance.upload-progress-style.circle-percentage": "วงกลมพร้อมเปอร์เซ็นต์",
   "admin.config.appearance.upload-progress-style.percentage-time": "เปอร์เซ็นต์และเวลาที่เหลือ",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL ของแอพ",
   "admin.config.general.app-url.description": "URL ที่สามารถเข้าถึงแอพพลิเคชัน Pingvin Share ได้",
   "admin.config.security.secure-cookies": "คุกกี้ที่ปลอดภัย (Secure cookies)",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "โลโก้โหมดมืด",
   "admin.config.appearance.logo-dark.description": "อัปโหลดโลโก้แยกต่างหากสำหรับโหมดมืด รูปภาพต้องเป็นไฟล์ PNG และควรมีสัดส่วน 1:1",
   "admin.config.appearance.logo.placeholder": "คลิกที่นี่หรือลากไฟล์มา",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "นโยบายรหัสผ่านที่กำหนดเอง",
   "admin.config.security.custom-password-policy.description": "เปิดใช้งานการปรับแต่งนโยบายรหัสผ่านหรือไม่ หากปิดใช้งาน จะใช้นโยบายรหัสผ่านเริ่มต้นอย่างน้อย 8 อักขระ",
   "admin.config.security.min-length": "ความยาวขั้นต่ำ",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "ปิดการใช้งาน",
   "common.button.share": "แชร์",
   "common.button.generate": "สุ่ม",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "เสร็จสิ้น",
   "common.text.link": "ลิงค์",
   "common.text.navigate-to-link": "เยี่ยมชมลิงก์",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "กำลังเปลี่ยนเส้นทาง...",
   "common.button.go-back": "ย้อนกลับ",
   "common.button.go-home": "กลับสู่หน้าหลัก",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "คัดลอกไปยังคลิปบอร์ดแล้ว",
   "common.notify.copied-link": "คัดลอกไปยังคลิปบอร์ดแล้ว",
   "common.success": "สำเร็จ",

@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Minha conta",
   "navbar.avatar.admin": "Administração",
   "navbar.avatar.signout": "Terminar sessão",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Gerenciamento de usuários",
   "admin.button.shares": "Gerenciamento de compartilhamentos",
   "admin.button.config": "Configuração",
+  "admin.button.update": "Update",
   "admin.version": "Versão",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Ocorreu um erro ao terminar seu compartilhamento.",
   "upload.notify.count-failed": "Falha ao enviar {count} arquivos. Tentando novamente.",
   "upload.notify.duplicate-skipped": "Arquivo duplicado ignorado: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Link de compartilhamento reverso inválido",
   "upload.reverse-share.error.invalid.description": "Este compartilhamento reverso expirou ou é inválido.",
   "upload.error.not-allowed.title": "Criação de compartilhamento não permitida",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Criar Compartilhamento",
   "upload.modal.link.error.invalid": "Pode conter apenas letras, números, sublinhados e hífens",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Indicador circular",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Círculo com porcentagem",
   "admin.config.appearance.upload-progress-style.percentage-time": "Porcentagem e tempo restante",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL do Aplicativo",
   "admin.config.general.app-url.description": "Em qual URL o Pingvin Share está disponível",
   "admin.config.security.secure-cookies": "Cookies seguros",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logotipo do modo escuro",
   "admin.config.appearance.logo-dark.description": "Carregue um logotipo separado para o modo escuro. A imagem deve ser um PNG e ter proporção 1:1.",
   "admin.config.appearance.logo.placeholder": "Escolhe uma imagem",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Política de senha personalizada",
   "admin.config.security.custom-password-policy.description": "Se deve habilitar a personalização da política de senhas. Se desativado, a política de senhas padrão de no mínimo 8 caracteres será usada.",
   "admin.config.security.min-length": "Comprimento mínimo",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Desativar",
   "common.button.share": "Compartilhamento",
   "common.button.generate": "Gerar",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Concluído",
   "common.text.link": "Vincular",
   "common.text.navigate-to-link": "Visitar Link",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Redirecionando...",
   "common.button.go-back": "Voltar",
   "common.button.go-home": "Voltar para o Início",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "O seu link foi copiado para a área de transferência",
   "common.notify.copied-link": "O seu link foi copiado para a área de transferência",
   "common.success": "Sucesso",

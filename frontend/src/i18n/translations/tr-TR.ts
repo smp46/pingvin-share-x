@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Hesabım",
   "navbar.avatar.admin": "Yönetim",
   "navbar.avatar.signout": "Çıkış Yap",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Kullanıcı Yönetimi",
   "admin.button.shares": "Paylaşım Yönetimi",
   "admin.button.config": "Yapılandırma",
+  "admin.button.update": "Update",
   "admin.version": "Sürüm",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Paylaşımınız tamamlanırken bir hata oluştu.",
   "upload.notify.count-failed": "{count} dosya yüklenemedi. Tekrar deneniyor.",
   "upload.notify.duplicate-skipped": "Yinelenen dosya atlandı: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Geçersiz karşı paylaşım bağlantısı",
   "upload.reverse-share.error.invalid.description": "Bu karşı paylaşımın süresi dolmuş veya geçersiz.",
   "upload.error.not-allowed.title": "Paylaşım oluşturmaya izin verilmiyor",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Paylaşım Oluştur",
   "upload.modal.link.error.invalid": "Sadece harf, rakam, alt çizgi ve tire içerebilir",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Dairesel gösterge",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Yüzdeli daire",
   "admin.config.appearance.upload-progress-style.percentage-time": "Yüzde ve kalan süre",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "Uygulama URL'si",
   "admin.config.general.app-url.description": "Pingvin Share'in erişilebilir olduğu URL",
   "admin.config.security.secure-cookies": "Güvenli çerezler",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Karanlık mod logosu",
   "admin.config.appearance.logo-dark.description": "Karanlık mod için ayrı bir logo yükleyin. Görsel PNG olmalı ve 1:1 oranında olmalıdır.",
   "admin.config.appearance.logo.placeholder": "Resim seç",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Özel şifre politikası",
   "admin.config.security.custom-password-policy.description": "Şifre politikasının özelleştirilmesini etkinleştirip etkinleştirmemek. Devre dışı bırakılırsa, varsayılan 8 karakterlik minimum şifre politikası kullanılır.",
   "admin.config.security.min-length": "Minimum uzunluk",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Devre Dışı Bırak",
   "common.button.share": "Paylaş",
   "common.button.generate": "Oluştur",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Bitti",
   "common.text.link": "Bağlantı",
   "common.text.navigate-to-link": "Bağlantıya git",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Yönlendiriliyor...",
   "common.button.go-back": "Geri dön",
   "common.button.go-home": "Anasayfaya git",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Bağlantınız panoya kopyalandı",
   "common.notify.copied-link": "Bağlantınız panoya kopyalandı",
   "common.success": "Başarılı",

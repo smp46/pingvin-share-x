@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "حسابي",
   "navbar.avatar.admin": "الإدارة",
   "navbar.avatar.signout": "تسجيل الخروج",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "إدارة المستخدم",
   "admin.button.shares": "إدارة المشاركة",
   "admin.button.config": "الإعدادات",
+  "admin.button.update": "Update",
   "admin.version": "الإصدار",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "حدث خطأ أثناء إنهاء مشاركتك.",
   "upload.notify.count-failed": "فشل رفع {count} ملفات. تجري المحاولة مجددًا.",
   "upload.notify.duplicate-skipped": "تم تخطي الملف المكرر: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "رابط مشاركة عكسية غير صالح",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "غير مسموح بإنشاء المشاركة",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "إنشاء مشاركة",
   "upload.modal.link.error.invalid": "يمكن أن يحتوي فقط على الأحرف والأرقام والشرطات السفلية والواصلات",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "مؤشر دائري",
   "admin.config.appearance.upload-progress-style.circle-percentage": "دائرة مع نسبة مئوية",
   "admin.config.appearance.upload-progress-style.percentage-time": "النسبة المئوية والوقت المتبقي",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "رابط التطبيق",
   "admin.config.general.app-url.description": "الرابط الذي تكون مشاركة Pingvin صالحة عليه",
   "admin.config.security.secure-cookies": "ملفات تعريف ارتباط آمنة",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "شعار الوضع الداكن",
   "admin.config.appearance.logo-dark.description": "ارفع شعارًا منفصلاً للوضع الداكن. يجب أن تكون الصورة بتنسيق PNG وبنسبة 1:1.",
   "admin.config.appearance.logo.placeholder": "اختر صورة",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "سياسة كلمة مرور مخصصة",
   "admin.config.security.custom-password-policy.description": "ما إذا كان سيتم تمكين تخصيص سياسة كلمة المرور. في حالة التعطيل، يتم استخدام سياسة كلمة المرور الافتراضية بحد أدنى 8 أحرف.",
   "admin.config.security.min-length": "الحد الأدنى للطول",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "إيقاف",
   "common.button.share": "مشاركة",
   "common.button.generate": "توليد",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "تم",
   "common.text.link": "الرابط",
   "common.text.navigate-to-link": "زيارة الرابط",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "جارٍ إعادة التوجيه...",
   "common.button.go-back": "العودة",
   "common.button.go-home": "العودة للصفحة الرئيسية",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "تم نسخ الرابط إلى الحافظة",
   "common.notify.copied-link": "تم نسخ الرابط إلى الحافظة",
   "common.success": "تم",

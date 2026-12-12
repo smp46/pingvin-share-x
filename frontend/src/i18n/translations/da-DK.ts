@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Min bruger",
   "navbar.avatar.admin": "Administration",
   "navbar.avatar.signout": "Log ud",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Brugeradministration",
   "admin.button.shares": "Delingshåndtering",
   "admin.button.config": "Konfiguration",
+  "admin.button.update": "Update",
   "admin.version": "Version",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Der opstod en fejl under afslutningen af din deling.",
   "upload.notify.count-failed": "{count} filer fejlede ved upload. Prøver igen.",
   "upload.notify.duplicate-skipped": "Sprang over duplikeret fil: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Ugyldigt omvendt delingslink",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Oprettelse af deling er ikke tilladt",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Opret Deling",
   "upload.modal.link.error.invalid": "Må kun indeholde bogstaver, tal, understregninger og bindestreger",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Cirkelindikator",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Cirkel med procent",
   "admin.config.appearance.upload-progress-style.percentage-time": "Procent og resterende tid",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "App-URL",
   "admin.config.general.app-url.description": "På hvilken URL Pingvin Share er tilgængelig",
   "admin.config.security.secure-cookies": "Sikre cookies",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Mørk tilstand logo",
   "admin.config.appearance.logo-dark.description": "Upload et separat logo til mørk tilstand. Billedet skal være en PNG og have formatet 1:1.",
   "admin.config.appearance.logo.placeholder": "Vælg billede",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Tilpasset adgangskodepolitik",
   "admin.config.security.custom-password-policy.description": "Hvorvidt tilpasning af adgangskodepolitikken skal aktiveres. Hvis deaktiveret, bruges standardpolitikken med minimum 8 tegn.",
   "admin.config.security.min-length": "Minimumslængde",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Deaktiver",
   "common.button.share": "Del",
   "common.button.generate": "Generer",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Færdig",
   "common.text.link": "Link",
   "common.text.navigate-to-link": "Besøg link",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Omdirigerer...",
   "common.button.go-back": "Gå tilbage",
   "common.button.go-home": "Gå til startside",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Linket blev kopieret til udklipsholderen",
   "common.notify.copied-link": "Linket blev kopieret til udklipsholderen",
   "common.success": "Succes",

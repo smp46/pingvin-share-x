@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Ο λογαριασμός μου",
   "navbar.avatar.admin": "Διαχείριση",
   "navbar.avatar.signout": "Αποσύνδεση",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Διαχείριση χρηστών",
   "admin.button.shares": "Διαχείριση κοινοποιήσεων",
   "admin.button.config": "Διαμόρφωση",
+  "admin.button.update": "Update",
   "admin.version": "Έκδοση",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Παρουσιάστηκε σφάλμα κατά την ολοκλήρωση της κοινής χρήσης σας.",
   "upload.notify.count-failed": "Τα αρχεία {count} απέτυχαν να μεταφορτώσουν. Δοκιμάστε ξανά.",
   "upload.notify.duplicate-skipped": "Παράλειψη διπλότυπου αρχείου: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Μη έγκυρος αντίστροφος σύνδεσμος κοινής χρήσης",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Δεν επιτρέπεται η δημιουργία κοινοποίησης",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Δημιουργία Κοινοποίησης",
   "upload.modal.link.error.invalid": "Μπορεί να περιέχει μόνο γράμματα, αριθμούς, κάτω παύλες και παύλες",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Κυκλικός δείκτης",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Κύκλος με ποσοστό",
   "admin.config.appearance.upload-progress-style.percentage-time": "Ποσοστό και χρόνος που απομένει",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL Εφαρμογής",
   "admin.config.general.app-url.description": "Η διεύθυνση URL όπου το Pingvin Share είναι διαθέσιμο",
   "admin.config.security.secure-cookies": "Ασφαλή cookies",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Λογότυπο σκοτεινής λειτουργίας",
   "admin.config.appearance.logo-dark.description": "Μεταφορτώστε ένα ξεχωριστό λογότυπο για τη σκοτεινή λειτουργία. Η εικόνα πρέπει να είναι PNG και να έχει αναλογία 1:1.",
   "admin.config.appearance.logo.placeholder": "Επιλέξτε εικόνα",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Προσαρμοσμένη πολιτική κωδικών πρόσβασης",
   "admin.config.security.custom-password-policy.description": "Εάν θα ενεργοποιηθεί η προσαρμογή της πολιτικής κωδικών πρόσβασης. Εάν απενεργοποιηθεί, χρησιμοποιείται η προεπιλεγμένη πολιτική τουλάχιστον 8 χαρακτήρων.",
   "admin.config.security.min-length": "Ελάχιστο μήκος",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Απενεργοποίηση",
   "common.button.share": "Διαμοιρασμός",
   "common.button.generate": "Δημιουργία",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Ολοκληρώθηκε",
   "common.text.link": "Σύνδεσμος",
   "common.text.navigate-to-link": "Επίσκεψη συνδέσμου",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Ανακατεύθυνση...",
   "common.button.go-back": "Επιστροφή",
   "common.button.go-home": "Μετάβαση στην αρχική",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Ο σύνδεσμος σας αντιγράφηκε στο πρόχειρο",
   "common.notify.copied-link": "Ο σύνδεσμος σας αντιγράφηκε στο πρόχειρο",
   "common.success": "Επιτυχία",

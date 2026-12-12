@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Мој налог",
   "navbar.avatar.admin": "Администрација",
   "navbar.avatar.signout": "Одјави се",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Управљање корисницима",
   "admin.button.shares": "Управљање дељењем",
   "admin.button.config": "Конфигурација",
+  "admin.button.update": "Update",
   "admin.version": "Верзија",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Дошло је до грешке при довршавању дељења.",
   "upload.notify.count-failed": "Отпремање {count} датотека није успело. Покушавам поново.",
   "upload.notify.duplicate-skipped": "Прескочена дуплирана датотека: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Неправилан линк за обрнуто дељење",
   "upload.reverse-share.error.invalid.description": "Ово обрнуто дељење је истекло или је неважеће.",
   "upload.error.not-allowed.title": "Креирање дељења није дозвољено",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Направи дељење",
   "upload.modal.link.error.invalid": "Може да садржи само слова, бројеве, доње црте и цртице",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Кружни индикатор",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Круг са процентом",
   "admin.config.appearance.upload-progress-style.percentage-time": "Проценат и преостало време",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL апликације",
   "admin.config.general.app-url.description": "На којој URL адреси је доступан Pingvin Share",
   "admin.config.security.secure-cookies": "Безбедни колачићи",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Лого за тамни режим",
   "admin.config.appearance.logo-dark.description": "Отпремите посебан лого за тамни режим. Слика мора бити PNG и треба да буде формата 1:1.",
   "admin.config.appearance.logo.placeholder": "Изабери слику",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Прилагођена политика лозинки",
   "admin.config.security.custom-password-policy.description": "Да ли омогућити прилагођавање политике лозинки. Ако је онемогућено, користи се подразумевана политика лозинки од минимум 8 знакова.",
   "admin.config.security.min-length": "Минимална дужина",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Онемогући",
   "common.button.share": "Дељење",
   "common.button.generate": "Генериши",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Готово",
   "common.text.link": "Линк",
   "common.text.navigate-to-link": "Посетите линк",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Преусмеравање...",
   "common.button.go-back": "Иди назад",
   "common.button.go-home": "Почетна страница",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Ваша веза је копирана у међуспремник",
   "common.notify.copied-link": "Ваша веза је копирана у међуспремник",
   "common.success": "Успешно",

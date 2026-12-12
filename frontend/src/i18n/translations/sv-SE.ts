@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Mitt konto",
   "navbar.avatar.admin": "Administration",
   "navbar.avatar.signout": "Logga ut",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Användarhantering",
   "admin.button.shares": "Delningshantering",
   "admin.button.config": "Konfiguration",
+  "admin.button.update": "Update",
   "admin.version": "Version",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Ett fel uppstod när din delning skulle slutföras.",
   "upload.notify.count-failed": "{count} filer kunde inte laddas upp. Försöker igen.",
   "upload.notify.duplicate-skipped": "Hoppade över dubblettfil: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Ogiltig länk för omvänd delning",
   "upload.reverse-share.error.invalid.description": "Denna omvänd delning har gått ut eller är ogiltig.",
   "upload.error.not-allowed.title": "Skapande av delning är inte tillåtet",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Skapa delning",
   "upload.modal.link.error.invalid": "Kan endast innehålla bokstäver, siffror, understreck och bindestreck",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Cirkelindikator",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Cirkel med procent",
   "admin.config.appearance.upload-progress-style.percentage-time": "Procent och återstående tid",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "Appens URL",
   "admin.config.general.app-url.description": "På vilken URL Pingvin Share finns",
   "admin.config.security.secure-cookies": "Skydda kakor",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Mörkt läge-logotyp",
   "admin.config.appearance.logo-dark.description": "Ladda upp en separat logotyp för mörkt läge. Bilden måste vara en PNG och ha formatet 1:1.",
   "admin.config.appearance.logo.placeholder": "Välj bild",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Anpassad lösenordspolicy",
   "admin.config.security.custom-password-policy.description": "Om anpassning av lösenordspolicyn ska aktiveras. Om inaktiverad används standardpolicyn på minst 8 tecken.",
   "admin.config.security.min-length": "Minsta längd",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Inaktivera",
   "common.button.share": "Delning",
   "common.button.generate": "Generera",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Klar",
   "common.text.link": "Länk",
   "common.text.navigate-to-link": "Besök länk",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Omdirigerar...",
   "common.button.go-back": "Gå tillbaka",
   "common.button.go-home": "Gå hem",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Din länk har kopierats till urklipp",
   "common.notify.copied-link": "Din länk har kopierats till urklipp",
   "common.success": "Slutförd",

@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Мой аккаунт",
   "navbar.avatar.admin": "Администрирование",
   "navbar.avatar.signout": "Выйти",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Управление пользователями",
   "admin.button.shares": "Управление Share",
   "admin.button.config": "Конфигурация",
+  "admin.button.update": "Update",
   "admin.version": "Версия",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Произошла ошибка при завершении вашей загрузки.",
   "upload.notify.count-failed": "Не удалось загрузить файлы {count}. Повтор попытки.",
   "upload.notify.duplicate-skipped": "Пропущен дубликат файла: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Неверная обратная ссылка",
   "upload.reverse-share.error.invalid.description": "Эта обратная доля устарела или является недействительной.",
   "upload.error.not-allowed.title": "Создание раздач запрещено",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Загрузить",
   "upload.modal.link.error.invalid": "Имя пользователя должно состоять только из букв, цифр, подчёркиваний и дефисов",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Круговой индикатор",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Круг с процентами",
   "admin.config.appearance.upload-progress-style.percentage-time": "Процент и оставшееся время",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL-адрес приложения",
   "admin.config.general.app-url.description": "Адрес на котором доступен Pingvin Share",
   "admin.config.security.secure-cookies": "Безопасные куки",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Логотип темного режима",
   "admin.config.appearance.logo-dark.description": "Загрузите отдельный логотип для темного режима. Изображение должно быть PNG и должно иметь формат 1:1.",
   "admin.config.appearance.logo.placeholder": "Выберите изображение",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Пользовательская политика паролей",
   "admin.config.security.custom-password-policy.description": "Включить ли настройку политики паролей. Если отключено, используется политика по умолчанию: минимум 8 символов.",
   "admin.config.security.min-length": "Минимальная длина",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Отключить",
   "common.button.share": "Поделиться",
   "common.button.generate": "Сгенерировать",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Готово",
   "common.text.link": "Ссылка",
   "common.text.navigate-to-link": "Перейти по ссылке",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Идет перенаправление...",
   "common.button.go-back": "Назад",
   "common.button.go-home": "Домой",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Ваша ссылка скопирована в буфер обмена",
   "common.notify.copied-link": "Ваша ссылка скопирована в буфер обмена",
   "common.success": "Успех",

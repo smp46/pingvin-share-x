@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Моят акаунт",
   "navbar.avatar.admin": "Администрация",
   "navbar.avatar.signout": "Излизане",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Управление на потребители",
   "admin.button.shares": "Управление на споделяния",
   "admin.button.config": "Конфигурация",
+  "admin.button.update": "Update",
   "admin.version": "Версия",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Възникна грешка при завършване на споделянето.",
   "upload.notify.count-failed": "Качването на {count} файла не бе успешно. Опитване отново.",
   "upload.notify.duplicate-skipped": "Пропуснат е дублиран файл: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Невалидна реверсивна връзка за споделяне",
   "upload.reverse-share.error.invalid.description": "Тази връзка няма оставащи използвания или е невалидна.",
   "upload.error.not-allowed.title": "Създаването на споделяне не е разрешено",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Създаване на споделяне",
   "upload.modal.link.error.invalid": "Може да съдържа само букви, цифри, долни черти и тирета",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Кръгов индикатор",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Кръг с процент",
   "admin.config.appearance.upload-progress-style.percentage-time": "Процент и оставащо време",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "URL адрес на приложението",
   "admin.config.general.app-url.description": "URL адресът, на който е достъпен Pingvin Share",
   "admin.config.security.secure-cookies": "Защитени бисквитки (Secure cookies)",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Лого за тъмен режим",
   "admin.config.appearance.logo-dark.description": "Качете отделно лого за тъмния режим. Изображението трябва да е PNG и да е в съотношение 1:1.",
   "admin.config.appearance.logo.placeholder": "Изберете изображение",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Персонализирана политика за пароли",
   "admin.config.security.custom-password-policy.description": "Дали да се разреши персонализиране на политиката за пароли. Ако е деактивирано, се използва политиката за пароли по подразбиране с минимум 8 знака.",
   "admin.config.security.min-length": "Минимална дължина",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Деактивиране",
   "common.button.share": "Споделяне",
   "common.button.generate": "Генериране",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Готово",
   "common.text.link": "Връзка",
   "common.text.navigate-to-link": "Посетете връзката",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Пренасочване...",
   "common.button.go-back": "Назад",
   "common.button.go-home": "Към началото",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Връзката беше копирана в клипборда",
   "common.notify.copied-link": "Връзката беше копирана в клипборда",
   "common.success": "Успех",

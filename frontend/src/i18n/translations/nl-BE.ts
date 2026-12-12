@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Mijn account",
   "navbar.avatar.admin": "Beheer",
   "navbar.avatar.signout": "Afmelden",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Gebruikers beheer",
   "admin.button.shares": "Delen beheer",
   "admin.button.config": "Configuratie",
+  "admin.button.update": "Update",
   "admin.version": "Versie",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Er is een fout opgetreden tijdens het voltooien van uw share.",
   "upload.notify.count-failed": "{count} bestanden konden niet worden geüpload. Probeer het nogmaals.",
   "upload.notify.duplicate-skipped": "Dubbel bestand overgeslagen: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Ongeldige omgekeerde deel link",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Aanmaken van share niet toegestaan",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Share aanmaken",
   "upload.modal.link.error.invalid": "Het mag alleen letters, cijfers, onderstrepingstekens en koppeltekens bevatten",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Cirkelindicator",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Cirkel met percentage",
   "admin.config.appearance.upload-progress-style.percentage-time": "Percentage en resterende tijd",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "App-URL",
   "admin.config.general.app-url.description": "De URL waar Pingvin Share bereikbaar is",
   "admin.config.security.secure-cookies": "Beveiligde cookies",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Donkere modus logo",
   "admin.config.appearance.logo-dark.description": "Upload een apart logo voor donkere modus. De afbeelding moet een PNG zijn en bij voorkeur een 1:1 formaat hebben.",
   "admin.config.appearance.logo.placeholder": "Afbeelding kiezen",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Aangepast wachtwoordbeleid",
   "admin.config.security.custom-password-policy.description": "Of aanpassing van het wachtwoordbeleid moet worden ingeschakeld. Indien uitgeschakeld, wordt het standaard wachtwoordbeleid van minimaal 8 tekens gebruikt.",
   "admin.config.security.min-length": "Minimale lengte",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Uitschakelen",
   "common.button.share": "Delen",
   "common.button.generate": "Genereren",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Voltooid",
   "common.text.link": "Koppeling",
   "common.text.navigate-to-link": "Link bezoeken",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Doorverwijzen...",
   "common.button.go-back": "Ga terug",
   "common.button.go-home": "Ga naar huis",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Uw link is gekopieerd naar het klembord",
   "common.notify.copied-link": "Uw link is gekopieerd naar het klembord",
   "common.success": "Succes",

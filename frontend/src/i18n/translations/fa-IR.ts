@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "حساب من",
   "navbar.avatar.admin": "مدیریت",
   "navbar.avatar.signout": "خروج",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "مدیریت کاربران",
   "admin.button.shares": "مدیریت اشتراک‌ها",
   "admin.button.config": "پیکربندی",
+  "admin.button.update": "Update",
   "admin.version": "نسخه",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "خطایی هنگام تکمیل اشتراک شما رخ داد.",
   "upload.notify.count-failed": "{count} فایل بارگذاری نشد. دوباره تلاش می‌کنیم.",
   "upload.notify.duplicate-skipped": "فایل تکراری نادیده گرفته شد: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "لینک اشتراک معکوس نامعتبر",
   "upload.reverse-share.error.invalid.description": "این لینک فاقد استفاده‌های باقی‌مانده است یا نامعتبر است.",
   "upload.error.not-allowed.title": "ایجاد اشتراک مجاز نیست",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Collapse folder",
   "filelist.sort-ascending": "Sort ascending",
   "filelist.sort-descending": "Sort descending",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "ایجاد اشتراک",
   "upload.modal.link.error.invalid": "فقط می‌تواند شامل حروف، عدد، زیرخط و خط تیره باشد",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "نشانگر دایره‌ای",
   "admin.config.appearance.upload-progress-style.circle-percentage": "دایره همراه با درصد",
   "admin.config.appearance.upload-progress-style.percentage-time": "درصد و زمان باقی‌مانده",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "آدرس برنامه",
   "admin.config.general.app-url.description": "Pingvin Share در چه آدرسی دردسترس است",
   "admin.config.security.secure-cookies": "کوکی‌های امن",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "لوگوی حالت تاریک",
   "admin.config.appearance.logo-dark.description": "بارگذاری لوگوی جداگانه برای حالت تاریک. تصویر باید PNG باشد و فرمت ۱:۱ داشته باشد.",
   "admin.config.appearance.logo.placeholder": "انتخاب تصویر",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "خط‌مشی سفارشی رمز عبور",
   "admin.config.security.custom-password-policy.description": "آیا سفارشی‌سازی خط‌مشی رمز عبور فعال باشد یا خیر. در صورت غیرفعال بودن، خط‌مشی پیش‌فرض حداقل ۸ نویسه استفاده می‌شود.",
   "admin.config.security.min-length": "حداقل طول",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "غیرفعال",
   "common.button.share": "اشتراک‌گذاری",
   "common.button.generate": "تولید",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "تمام",
   "common.text.link": "لینک",
   "common.text.navigate-to-link": "رفتن به لینک",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "در حال هدایت...",
   "common.button.go-back": "بازگشت",
   "common.button.go-home": "رفتن به خانه",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "لینک شما به کلیپ‌بورد کپی شد",
   "common.notify.copied-link": "لینک شما به کلیپ‌بورد کپی شد",
   "common.success": "موفقیت",

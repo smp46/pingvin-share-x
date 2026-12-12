@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Moje konto",
   "navbar.avatar.admin": "Administracja",
   "navbar.avatar.signout": "Wyloguj się",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Zarządzanie użytkownikami",
   "admin.button.shares": "Zarządzanie udostępnieniami",
   "admin.button.config": "Konfiguracja",
+  "admin.button.update": "Update",
   "admin.version": "Wersja",
   // END /admin
 
@@ -290,6 +292,10 @@ export default {
   "upload.notify.generic-error": "Wystąpił błąd podczas zakończenia tworzenia udziału.",
   "upload.notify.count-failed": "Nie udało się przesłać {count} plików. Próbuję ponownie.",
   "upload.notify.duplicate-skipped": "Pominięto zduplikowany plik: {name}",
+  "upload.shared.title": "Add shared files?",
+  "upload.shared.description": "{count, plural, =1 {This file was} other {These # files were}} shared to the app. Only add files you shared yourself.",
+  "upload.shared.add": "Add",
+  "upload.shared.notify.failed": "The shared files could not be received.",
   "upload.reverse-share.error.invalid.title": "Nieprawidłowy link do udostępniania odwrotnego",
   "upload.reverse-share.error.invalid.description": "This reverse share has expired or is invalid.",
   "upload.error.not-allowed.title": "Tworzenie udziałów niedozwolone",
@@ -318,6 +324,8 @@ export default {
   "filelist.collapse-folder": "Zwiń folder",
   "filelist.sort-ascending": "Sortuj rosnąco",
   "filelist.sort-descending": "Sortuj malejąco",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Password has been copied to clipboard",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Utwórz Udział",
   "upload.modal.link.error.invalid": "Może zawierać tylko litery, cyfry, znaki podkreślenia i myślniki",
@@ -444,6 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Wskaźnik kołowy",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Koło z wartością procentową",
   "admin.config.appearance.upload-progress-style.percentage-time": "Procenty i pozostały czas",
+  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
   "admin.config.general.app-url": "Adres URL aplikacji",
   "admin.config.general.app-url.description": "Pod którym adresem URL Pingvin Share jest dostępny",
   "admin.config.security.secure-cookies": "Bezpieczne pliki cookie",
@@ -457,6 +467,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logo trybu ciemnego",
   "admin.config.appearance.logo-dark.description": "Prześlij osobne logo dla trybu ciemnego. Obraz musi być w formacie PNG i mieć proporcje 1:1.",
   "admin.config.appearance.logo.placeholder": "Wybierz obraz",
+  "admin.config.security.prefill-generated-password": "Pre-fill generated password",
+  "admin.config.security.prefill-generated-password.description": "Pre-fill a generated password for shares. If a custom password policy is configured then that will be used for generation.",
   "admin.config.security.custom-password-policy": "Niestandardowe zasady haseł",
   "admin.config.security.custom-password-policy.description": "Czy włączyć dostosowywanie zasad haseł. W przypadku wyłączenia stosowane są domyślne zasady wymagające minimum 8 znaków.",
   "admin.config.security.min-length": "Minimalna długość",
@@ -722,6 +734,8 @@ export default {
   "common.button.disable": "Wyłącz",
   "common.button.share": "Udostępnij",
   "common.button.generate": "Wygeneruj",
+  "common.button.show-password": "Show password",
+  "common.button.hide-password": "Hide password",
   "common.button.done": "Gotowe",
   "common.text.link": "Połącz",
   "common.text.navigate-to-link": "Przejdź do linku",
@@ -729,6 +743,8 @@ export default {
   "common.text.redirecting": "Przekierowywanie...",
   "common.button.go-back": "Wróć",
   "common.button.go-home": "Wróć do ekranu głównego",
+  "common.button.list-view": "List view",
+  "common.button.gallery-view": "Gallery view",
   "common.notify.copied": "Link został skopiowany do schowka",
   "common.notify.copied-link": "Link został skopiowany do schowka",
   "common.success": "Zakończono pomyślnie",
