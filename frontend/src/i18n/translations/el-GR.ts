@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Ο λογαριασμός μου",
   "navbar.avatar.admin": "Διαχείριση",
   "navbar.avatar.signout": "Αποσύνδεση",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Διαχείριση χρηστών",
   "admin.button.shares": "Διαχείριση κοινοποιήσεων",
   "admin.button.config": "Διαμόρφωση",
+  "admin.button.update": "Update",
   "admin.version": "Έκδοση",
   // END /admin
 
