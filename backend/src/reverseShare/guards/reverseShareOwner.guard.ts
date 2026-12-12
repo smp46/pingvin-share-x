@@ -10,6 +10,10 @@ export class ReverseShareOwnerGuard implements CanActivate {
   async canActivate(context: ExecutionContext) {
     const request: Request = context.switchToHttp().getRequest();
     const { reverseShareId } = request.params;
+    const user = request.user as User | undefined;
+
+    // JwtGuard lets guests pass if unauthenticated shares are allowed
+    if (!user) return false;
 
     const reverseShare = await this.prisma.reverseShare.findUnique({
       where: { id: reverseShareId },
@@ -17,6 +21,6 @@ export class ReverseShareOwnerGuard implements CanActivate {
 
     if (!reverseShare) return false;
 
-    return reverseShare.creatorId == (request.user as User).id;
+    return reverseShare.creatorId == user.id;
   }
 }

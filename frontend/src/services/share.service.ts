@@ -408,6 +408,11 @@ const setReverseShare = async (reverseShareToken: string) => {
   return data;
 };
 
+const downloadReverseShare = (id: string) => {
+  if (!isValidId(id)) throw new Error("Invalid ID");
+  window.location.href = `${window.location.origin}/api/reverseShares/${id}/zip`;
+};
+
 const removeReverseShare = async (id: string) => {
   if (!isValidId(id)) throw new Error("Invalid ID");
   await api.delete(`/reverseShares/${id}`);
@@ -437,5 +442,6 @@ export default {
   setReverseShare,
   createReverseShare,
   getMyReverseShares,
+  downloadReverseShare,
   removeReverseShare,
 };

@@ -277,6 +277,10 @@ export default {
 
   "account.reverseShares.modal.reverse-share-link": "Reverse share link",
 
+  "account.reverseShares.table.easy-upload": "Easy upload",
+  "account.reverseShares.button.download-all.skipped":
+    "Download all. Some shares will be skipped, SKIPPED.txt in the download explains why.",
+
   "account.reverseShares.modal.delete.title": "Delete reverse share",
   "account.reverseShares.modal.delete.description":
     "Do you really want to delete this reverse share and all associated shares?",

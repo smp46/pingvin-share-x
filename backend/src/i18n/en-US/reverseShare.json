@@ -3,5 +3,14 @@
   "maxShareSizeExceeded": "Max share size can't be greater than {maxSize} bytes.",
   "tokenInUse": "Reverse share token already in use",
   "notAllowedToCreate": "You do not have permission to create reverse shares",
-  "maxReverseSharesExceeded": "Maximum active reverse shares limit ({max}) reached"
+  "maxReverseSharesExceeded": "Maximum active reverse shares limit ({max}) reached",
+  "zipSkippedIntro": "The following items are not included in this download:",
+  "zipSkippedShare": "{name} (share {id})",
+  "zipSkippedUnfinished": "The upload is not finished",
+  "zipSkippedExpired": "The share has expired",
+  "zipSkippedPassword": "The share is password protected",
+  "zipSkippedRecipients": "The share is restricted to specific recipients",
+  "zipSkippedMaxViews": "The share has a view limit",
+  "zipSkippedNoFiles": "The share has no files",
+  "zipSkippedUnreadable": "The file could not be read"
 }
