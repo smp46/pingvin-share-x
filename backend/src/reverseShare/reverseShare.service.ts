@@ -96,6 +96,8 @@ export class ReverseShareService {
           maxShareSize: data.maxShareSize,
           sendEmailNotification: data.sendEmailNotification,
           simplified: data.simplified,
+          // Easy upload is an option of the simple mode
+          easyUpload: data.simplified && data.easyUpload === true,
           publicAccess: data.publicAccess,
           creatorId,
         },
