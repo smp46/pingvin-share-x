@@ -1,15 +1,18 @@
 import { BadRequestException, Injectable, Logger } from "@nestjs/common";
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import * as argon from "argon2";
 import * as crypto from "crypto";
 import { Entry } from "ldapts";
 import { I18nService } from "nestjs-i18n";
 import { AuthSignInDTO } from "src/auth/dto/authSignIn.dto";
 import { EmailService } from "src/email/email.service";
-import { PrismaService } from "src/prisma/prisma.service";
+import {
+  PrismaClientKnownRequestError,
+  PrismaService,
+} from "src/prisma/prisma.service";
 import { inspect } from "util";
 import { ConfigService } from "../config/config.service";
 import { FileService } from "../file/file.service";
+import { User } from "@prisma/client";
 import { CreateUserDTO } from "./dto/createUser.dto";
 import { UpdateUserDto } from "./dto/updateUser.dto";
 
@@ -26,7 +29,7 @@ export class UserSevice {
   ) {}
 
   async list() {
-    return await this.prisma.user.findMany();
+    return await this.prisma.user.findMany({ orderBy: { createdAt: "asc" } });
   }
 
   async get(id: string) {
@@ -52,25 +55,14 @@ export class UserSevice {
       hash = await argon.hash(dto.password);
     }
 
+    let user: User;
     try {
-      return await this.prisma.$transaction(async (tx) => {
-        const user = await tx.user.create({
-          data: {
-            ...dto,
-            displayName: dto.displayName?.trim() || null,
-            password: hash,
-          },
-        });
-
-        if (randomPassword) {
-          await this.emailService.sendInviteEmail(
-            dto.email,
-            randomPassword,
-            user.displayName || user.username,
-          );
-        }
-
-        return user;
+      user = await this.prisma.user.create({
+        data: {
+          ...dto,
+          displayName: dto.displayName?.trim() || null,
+          password: hash,
+        },
       });
     } catch (e) {
       if (e instanceof PrismaClientKnownRequestError) {
@@ -83,7 +75,21 @@ export class UserSevice {
           );
         }
       }
+      throw e;
     }
+
+    if (randomPassword) {
+      // Send the e-mail outside of a transaction, so a slow mail server does
+      // not keep one open. If sending fails, the user is kept and the error is
+      // reported: the invitation may have arrived anyway, so the admin decides
+      await this.emailService.sendInviteEmail(
+        dto.email,
+        randomPassword,
+        user.displayName || user.username,
+      );
+    }
+
+    return user;
   }
 
   async update(id: string, user: UpdateUserDto) {
