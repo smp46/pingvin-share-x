@@ -4,10 +4,10 @@
   "defaultUserBindFailed": "Mislukkast i å kople til standardbrukar: {error}",
   "emptyPassword": "Godkjenning av brukarnamn {username} mislukkast. Tomt passord.",
   "invalidUsernamePattern": "Brukarnamn {username} samsvarar ikkje med brukarnamn mønsteret. Godkjenning mislukkast.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "tooManyUsersFound": "Godkjenning for brukarnamn {username} mislukkast. Fann for mange brukarar med spørring {searchQuery}",
+  "noUserFound": "Godkjenning for brukarnamn {username} mislukkast. Ingen brukar ble funne med spørring {searchQuery}",
+  "tryingToAuthenticate": "Prøvar å godkjenne {username} mot LDAP brukar {dn}",
+  "invalidCredentials": "Mislukkast å godkjenne {username} mot {dn}. Ugyldig legitimasjon.",
+  "userBindFailure": "Brukarkobling mislukkast: {error}",
+  "connectError": "Tilkoblingsfeil: {error}"
 }
