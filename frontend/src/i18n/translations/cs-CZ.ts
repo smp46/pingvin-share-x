@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Můj účet",
   "navbar.avatar.admin": "Administrace",
   "navbar.avatar.signout": "Odhlásit se",
+  "navbar.toggle-menu": "Toggle navigation",
   // END navbar
 
   // Footer
@@ -222,6 +223,7 @@ export default {
   "admin.button.users": "Správa uživatelů",
   "admin.button.shares": "Správa sdílení",
   "admin.button.config": "Nastavení",
+  "admin.button.update": "Update",
   "admin.version": "Verze",
   // END /admin
 
