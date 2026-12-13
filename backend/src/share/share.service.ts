@@ -745,12 +745,13 @@ export class ShareService {
         security: true,
         userRecipients: { select: { userId: true } },
         recipients: { select: { email: true } },
+        reverseShare: true,
       },
     });
 
-    const isRecipient = share ? await this.isUserRecipient(share, user) : false;
+    if (!share) throw new NotFoundException(this.i18n.t("share.notFound"));
 
-    if (share?.security?.password && !isRecipient) {
+    if (share.security?.password) {
       if (!password) {
         throw new ForbiddenException(
           this.i18n.t("file.passwordProtected"),
@@ -767,6 +768,31 @@ export class ShareService {
           this.i18n.t("share.wrongPassword"),
           "wrong_password",
         );
+      }
+    }
+
+    const isAdminBypass =
+      user?.isAdmin && this.config.get("security.allowAdminAccessAllShares");
+    const isCreator = !!user && share.creatorId === user.id;
+    if (!isAdminBypass && !isCreator) {
+      const isPrivateReverseShare =
+        share.reverseShare &&
+        !share.reverseShare.publicAccess &&
+        share.reverseShare.creatorId !== user?.id;
+      if (share.security?.restrictToRecipients || isPrivateReverseShare) {
+        const isRecipient = await this.isUserRecipient(share, user);
+        if (share.security?.restrictToRecipients && !isRecipient) {
+          throw new ForbiddenException(
+            this.i18n.t("share.restrictedToRecipients"),
+            "share_restricted_to_recipients",
+          );
+        }
+        if (isPrivateReverseShare && !isRecipient) {
+          throw new ForbiddenException(
+            this.i18n.t("share.privateShare"),
+            "private_share",
+          );
+        }
       }
     }
 

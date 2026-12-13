@@ -98,7 +98,7 @@ export class ShareSecurityGuard extends JwtGuard {
       );
     }
 
-    if (!isRecipient && share.security?.password && !shareToken)
+    if (share.security?.password && !shareToken)
       throw new ForbiddenException(
         this.i18n.t("file.passwordProtected"),
         "share_password_required",
