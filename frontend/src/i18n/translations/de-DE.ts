@@ -10,7 +10,7 @@ export default {
   "navbar.avatar.account": "Mein Konto",
   "navbar.avatar.admin": "Verwaltung",
   "navbar.avatar.signout": "Abmelden",
-  "navbar.toggle-menu": "Toggle navigation",
+  "navbar.toggle-menu": "Navigation umschalten",
   // END navbar
 
   // Footer
@@ -452,8 +452,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Kreisanzeige",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Kreis mit Prozentangabe",
   "admin.config.appearance.upload-progress-style.percentage-time": "Prozentangabe und verbleibende Zeit",
-  "admin.config.appearance.enable-gallery-view-toggle": "Enable gallery view toggle",
-  "admin.config.appearance.enable-gallery-view-toggle.description": "Show a toggle on the share page that lets visitors switch between list and gallery view.",
+  "admin.config.appearance.enable-gallery-view-toggle": "Umschalter für Galerieansicht aktivieren",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Zeigt auf der Freigabeseite einen Umschalter an, mit dem Besucher zwischen Listen- und Galerieansicht wechseln können.",
   "admin.config.general.app-url": "App-URL",
   "admin.config.general.app-url.description": "Auf welcher URL Pingvin Share verfügbar ist",
   "admin.config.security.secure-cookies": "Sichere Cookies",
@@ -743,8 +743,8 @@ export default {
   "common.text.redirecting": "Umleitung...",
   "common.button.go-back": "Zurück",
   "common.button.go-home": "Zur Startseite",
-  "common.button.list-view": "List view",
-  "common.button.gallery-view": "Gallery view",
+  "common.button.list-view": "Listenansicht",
+  "common.button.gallery-view": "Galerieansicht",
   "common.notify.copied": "Dein Link wurde in die Zwischenablage kopiert",
   "common.notify.copied-link": "Dein Link wurde in die Zwischenablage kopiert",
   "common.success": "Erfolg",
