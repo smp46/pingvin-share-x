@@ -10,7 +10,7 @@ export default {
   "navbar.avatar.account": "내 계정",
   "navbar.avatar.admin": "관리자",
   "navbar.avatar.signout": "로그아웃",
-  "navbar.toggle-menu": "Toggle navigation",
+  "navbar.toggle-menu": "메뉴 토글",
   // END navbar
 
   // Footer
@@ -223,7 +223,7 @@ export default {
   "admin.button.users": "사용자 관리",
   "admin.button.shares": "공유 관리",
   "admin.button.config": "구성",
-  "admin.button.update": "Update",
+  "admin.button.update": "업데이트",
   "admin.version": "버전",
   // END /admin
 
