@@ -600,7 +600,7 @@ export default {
   "admin.config.oauth.google-client-secret.description": "Client Secret for Google OAuth-appen",
   "admin.config.oauth.microsoft-enabled": "Microsoft",
   "admin.config.oauth.microsoft-enabled.description": "Om Microsoft-innlogging er aktivert",
-  "admin.config.oauth.microsoft-tenant": "Microsoft Tenant",
+  "admin.config.oauth.microsoft-tenant": "Microsoft-leigetakar",
   "admin.config.oauth.microsoft-tenant.description": "Tenant-ID for Microsoft OAuth-appen\ncommon: Brukarar med både ein personleg Microsoft-konto og ein arbeids- eller skulekonto frå Microsoft Entra ID kan logge inn. organizations: Berre brukarar med arbeids- eller skulekontoar frå Microsoft Entra ID kan logge inn.\nconsumers: Berre brukarar med ein personleg Microsoft-konto kan logge inn.\ndomenenamn for Microsoft Entra-tenanten eller tenant-ID i GUID-format: Berre brukarar frå ein viss Microsoft Entra-tenant (katalogmedlemer med ein arbeids- eller skulekonto eller katalogbrukarar med ein personleg Microsoft-konto) kan logge inn.",
   "admin.config.oauth.microsoft-client-id": "Microsoft Client-ID",
   "admin.config.oauth.microsoft-client-id.description": "Client ID for Microsoft OAuth-appen",
