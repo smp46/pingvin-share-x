@@ -327,6 +327,9 @@ export class AuthService {
   }
 
   async updatePassword(user: User, newPassword: string, oldPassword?: string) {
+    if (user.password && !oldPassword)
+      throw new ForbiddenException(this.i18n.t("auth.invalidPassword"));
+
     const isPasswordValid =
       !user.password || (await argon.verify(user.password, oldPassword));
 
