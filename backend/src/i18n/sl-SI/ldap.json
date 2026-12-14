@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "URL strežnika LDAP ni določen",
   "bindFailed": "povezava s privzetim uporabnikom ni uspela",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Povezava s privzetim uporabnikom ni uspela: {error}",
+  "emptyPassword": "Preverjanje pristnosti za uporabniško ime {username} ni uspelo. Prazno geslo.",
+  "invalidUsernamePattern": "Uporabniško ime {username} ne ustreza vzorcu uporabniškega imena. Preverjanje pristnosti ni uspelo.",
+  "tooManyUsersFound": "Preverjanje pristnosti za uporabniško ime {username} ni uspelo. S poizvedbo {searchQuery} je bilo najdenih preveč uporabnikov",
+  "noUserFound": "Preverjanje pristnosti za uporabniško ime {username} ni uspelo. S poizvedbo {searchQuery} ni bil najden noben uporabnik",
+  "tryingToAuthenticate": "Poskus preverjanja pristnosti za {username} pri uporabniku LDAP {dn}",
+  "invalidCredentials": "Preverjanje pristnosti za {username} pri {dn} ni uspelo. Neveljavni poverilnici.",
+  "userBindFailure": "Napaka pri povezavi uporabnika: {error}",
+  "connectError": "Napaka pri povezovanju: {error}"
 }
