@@ -1,13 +1,13 @@
 {
-  "urlNotDefined": "LDAP server URL is not defined",
-  "bindFailed": "failed to bind to default user",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "urlNotDefined": "O URL do servidor LDAP não está definido",
+  "bindFailed": "falha ao associar ao utilizador predefinido",
+  "defaultUserBindFailed": "Falha ao associar ao utilizador predefinido: {error}",
+  "emptyPassword": "A autenticação para o nome de utilizador {username} falhou. Palavra-passe vazia.",
+  "invalidUsernamePattern": "O nome de utilizador {username} não corresponde ao padrão de nome de utilizador. A autenticação falhou.",
+  "tooManyUsersFound": "A autenticação para o nome de utilizador {username} falhou. Demasiados utilizadores encontrados com a consulta {searchQuery}",
+  "noUserFound": "A autenticação para o nome de utilizador {username} falhou. Nenhum utilizador encontrado com a consulta {searchQuery}",
+  "tryingToAuthenticate": "A tentar autenticar {username} com o utilizador LDAP {dn}",
+  "invalidCredentials": "Falha ao autenticar {username} com {dn}. Credenciais inválidas.",
+  "userBindFailure": "Falha na associação do utilizador: {error}",
+  "connectError": "Erro de ligação: {error}"
 }
