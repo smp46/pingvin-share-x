@@ -123,6 +123,8 @@ export class ShareSecurityGuard extends JwtGuard {
         "private_share",
       );
 
+    if (isRecipient) await this.shareService.linkUserRecipient(share, user);
+
     return true;
   }
 }
