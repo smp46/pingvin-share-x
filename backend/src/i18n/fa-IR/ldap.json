@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "آدرس سرور LDAP تعریف نشده است",
   "bindFailed": "وصل شدن به کاربر پیش‌فرض ناموفق بود",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "اتصال (bind) به کاربر پیش‌فرض ناموفق بود: {error}",
+  "emptyPassword": "احراز هویت برای نام کاربری {username} ناموفق بود. رمز عبور خالی است.",
+  "invalidUsernamePattern": "نام کاربری {username} با الگوی نام کاربری مطابقت ندارد. احراز هویت ناموفق بود.",
+  "tooManyUsersFound": "احراز هویت برای نام کاربری {username} ناموفق بود. تعداد زیادی کاربر با پرس‌وجوی {searchQuery} یافت شد",
+  "noUserFound": "احراز هویت برای نام کاربری {username} ناموفق بود. هیچ کاربری با پرس‌وجوی {searchQuery} یافت نشد",
+  "tryingToAuthenticate": "در حال تلاش برای احراز هویت {username} در برابر کاربر LDAP {dn}",
+  "invalidCredentials": "احراز هویت {username} در برابر {dn} ناموفق بود. اطلاعات ورود نامعتبر است.",
+  "userBindFailure": "خطا در اتصال (bind) کاربر: {error}",
+  "connectError": "خطای اتصال: {error}"
 }
