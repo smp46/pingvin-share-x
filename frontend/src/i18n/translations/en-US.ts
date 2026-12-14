@@ -122,6 +122,40 @@ export default {
     "You do not have a password set. Create one to sign in with your email and password.",
   "account.notify.password.success": "Password changed successfully",
 
+  "account.card.apiTokens.title": "API tokens",
+  "account.card.apiTokens.description":
+    "API tokens let scripts and tools access your account without a browser session. Send them as an Authorization: Bearer header. The token is shown only once, when it is created.",
+  "account.card.apiTokens.none": "You don't have any API tokens yet.",
+  "account.card.apiTokens.create": "Create token",
+  "account.card.apiTokens.never": "Never",
+  "account.card.apiTokens.revoke": "Revoke",
+  "account.card.apiTokens.revokeConfirmTitle": "Revoke API token",
+  "account.card.apiTokens.revokeConfirmMessage":
+    "The token \"{name}\" will stop working immediately. This cannot be undone.",
+  "account.card.apiTokens.notify.revoked": "API token revoked",
+  "account.card.apiTokens.table.name": "Name",
+  "account.card.apiTokens.table.token": "Token",
+  "account.card.apiTokens.table.scopes": "Scopes",
+  "account.card.apiTokens.table.lastUsed": "Last used",
+  "account.card.apiTokens.table.expires": "Expires",
+  "account.card.apiTokens.form.name": "Name",
+  "account.card.apiTokens.form.namePlaceholder": "e.g. CLI, n8n, backup script",
+  "account.card.apiTokens.form.scopes": "Scopes",
+  "account.card.apiTokens.form.expiresInDays": "Expires in (days)",
+  "account.card.apiTokens.form.expiresInDaysPlaceholder":
+    "Leave empty for no expiry",
+  "account.card.apiTokens.scope.shares:read":
+    "Read shares (list and download)",
+  "account.card.apiTokens.scope.shares:write":
+    "Create and manage shares, upload files",
+  "account.card.apiTokens.scope.admin": "Administrator (all admin endpoints)",
+  "account.card.apiTokens.secret.title": "Your new API token",
+  "account.card.apiTokens.secret.warningTitle": "Copy it now",
+  "account.card.apiTokens.secret.warning":
+    "This is the only time the token is shown. Store it somewhere safe — you can revoke it later, but it cannot be recovered.",
+  "account.card.apiTokens.secret.copy": "Copy token",
+  "account.card.apiTokens.secret.copied": "Copied",
+
   "account.card.oauth.title": "Social login",
   "account.card.oauth.github": "GitHub",
   "account.card.oauth.google": "Google",

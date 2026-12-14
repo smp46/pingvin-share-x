@@ -21,6 +21,7 @@ import * as yup from "yup";
 import Meta from "../../components/Meta";
 import LanguagePicker from "../../components/account/LanguagePicker";
 import ThemeSwitcher from "../../components/account/ThemeSwitcher";
+import ApiTokensCard from "../../components/account/ApiTokensCard";
 import showEnableTotpModal from "../../components/account/showEnableTotpModal";
 import { HoverTip } from "../../components/core/HoverTip";
 import useConfig from "../../hooks/config.hook";
@@ -327,6 +328,9 @@ const Account = () => {
             </Tabs>
           </Paper>
         )}
+        <Paper withBorder p="xl" mt="lg">
+          <ApiTokensCard />
+        </Paper>
         <Paper withBorder p="xl" mt="lg">
           <Title order={5} mb="xs">
             <FormattedMessage id="account.card.security.title" />

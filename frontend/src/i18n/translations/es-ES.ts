@@ -99,6 +99,40 @@ export default {
   "account.card.password.new": "Nueva contraseña",
   "account.card.password.noPasswordSet": "No tienes una contraseña configurada. Para iniciar sesión usando tu correo electrónico y contraseña, necesitas crear una contraseña.",
   "account.notify.password.success": "Contraseña cambiada correctamente",
+  "account.card.apiTokens.title": "Tokens de API",
+  "account.card.apiTokens.description":
+    "Los tokens de API permiten que scripts y herramientas accedan a tu cuenta sin sesión de navegador. Se envían en la cabecera Authorization: Bearer. El token se muestra una sola vez, al crearlo.",
+  "account.card.apiTokens.none": "Todavía no tienes tokens de API.",
+  "account.card.apiTokens.create": "Crear token",
+  "account.card.apiTokens.never": "Nunca",
+  "account.card.apiTokens.revoke": "Revocar",
+  "account.card.apiTokens.revokeConfirmTitle": "Revocar token de API",
+  "account.card.apiTokens.revokeConfirmMessage":
+    "El token \"{name}\" dejará de funcionar de inmediato. Esta acción no se puede deshacer.",
+  "account.card.apiTokens.notify.revoked": "Token de API revocado",
+  "account.card.apiTokens.table.name": "Nombre",
+  "account.card.apiTokens.table.token": "Token",
+  "account.card.apiTokens.table.scopes": "Permisos",
+  "account.card.apiTokens.table.lastUsed": "Último uso",
+  "account.card.apiTokens.table.expires": "Caduca",
+  "account.card.apiTokens.form.name": "Nombre",
+  "account.card.apiTokens.form.namePlaceholder": "ej. CLI, n8n, respaldo",
+  "account.card.apiTokens.form.scopes": "Permisos",
+  "account.card.apiTokens.form.expiresInDays": "Caduca en (días)",
+  "account.card.apiTokens.form.expiresInDaysPlaceholder":
+    "Dejar vacío para que no caduque",
+  "account.card.apiTokens.scope.shares:read":
+    "Leer compartidos (listar y descargar)",
+  "account.card.apiTokens.scope.shares:write":
+    "Crear y gestionar compartidos, subir archivos",
+  "account.card.apiTokens.scope.admin":
+    "Administrador (todos los endpoints de admin)",
+  "account.card.apiTokens.secret.title": "Tu nuevo token de API",
+  "account.card.apiTokens.secret.warningTitle": "Cópialo ahora",
+  "account.card.apiTokens.secret.warning":
+    "Es la única vez que se muestra el token. Guárdalo en un lugar seguro: podrás revocarlo después, pero no recuperarlo.",
+  "account.card.apiTokens.secret.copy": "Copiar token",
+  "account.card.apiTokens.secret.copied": "Copiado",
   "account.card.oauth.title": "Inicio de sesión con red social",
   "account.card.oauth.github": "GitHub",
   "account.card.oauth.google": "Google",
