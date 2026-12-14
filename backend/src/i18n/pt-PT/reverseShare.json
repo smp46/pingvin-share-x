@@ -1,7 +1,7 @@
 {
-  "notFound": "Reverse share token not found",
-  "maxShareSizeExceeded": "Max share size can't be greater than {maxSize} bytes.",
-  "tokenInUse": "Reverse share token already in use",
-  "notAllowedToCreate": "You do not have permission to create reverse shares",
-  "maxReverseSharesExceeded": "Maximum active reverse shares limit ({max}) reached"
+  "notFound": "Token de partilha inversa não encontrado",
+  "maxShareSizeExceeded": "O tamanho máximo da partilha não pode ser superior a {maxSize} bytes.",
+  "tokenInUse": "O token de partilha inversa já está em utilização",
+  "notAllowedToCreate": "Não tem permissão para criar partilhas inversas",
+  "maxReverseSharesExceeded": "Limite máximo de partilhas inversas ativas ({max}) atingido"
 }
