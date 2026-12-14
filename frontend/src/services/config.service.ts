@@ -76,13 +76,74 @@ const testRedisConnection = async () => {
   };
 };
 
-const isNewReleaseAvailable = async () => {
-  const response = (
-    await axios.get(
-      "https://api.github.com/repos/smp46/pingvin-share-x/releases/latest",
-    )
-  ).data;
-  return response.tag_name.replace("v", "") != process.env.VERSION;
+const RELEASE_CACHE_KEY = "pingvin.latestRelease";
+const RELEASE_CACHE_TTL_MS = 60 * 60 * 1000;
+
+let inflight: Promise<boolean> | null = null;
+
+const readCachedTag = (): string | null | undefined => {
+  try {
+    const raw = window.localStorage.getItem(RELEASE_CACHE_KEY);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return undefined;
+    const { tag, checkedAt } = parsed as { tag?: unknown; checkedAt?: unknown };
+    if (typeof checkedAt !== "number") return undefined;
+    const now = Date.now();
+    if (checkedAt > now) return undefined;
+    if (now - checkedAt >= RELEASE_CACHE_TTL_MS) return undefined;
+    return typeof tag === "string" ? tag : null;
+  } catch {
+    return undefined;
+  }
+};
+
+const writeCachedTag = (tag: string | null) => {
+  try {
+    window.localStorage.setItem(
+      RELEASE_CACHE_KEY,
+      JSON.stringify({ tag, checkedAt: Date.now() }),
+    );
+  } catch {
+    // ignore storage failures
+  }
+};
+
+const fetchLatestReleaseTag = async (): Promise<string | null> => {
+  try {
+    const response = (
+      await axios.get(
+        "https://api.github.com/repos/smp46/pingvin-share-x/releases/latest",
+      )
+    ).data;
+    const tag = response?.tag_name;
+    return typeof tag === "string" ? tag : null;
+  } catch {
+    return null;
+  }
+};
+
+const isNewReleaseAvailable = async (): Promise<boolean> => {
+  if (typeof window === "undefined") return false;
+
+  const cached = readCachedTag();
+  if (cached !== undefined) {
+    return cached !== null && cached.replace("v", "") != process.env.VERSION;
+  }
+
+  if (inflight) return inflight;
+
+  inflight = (async () => {
+    const tag = await fetchLatestReleaseTag();
+    writeCachedTag(tag);
+    return tag !== null && tag.replace("v", "") != process.env.VERSION;
+  })();
+
+  try {
+    return await inflight;
+  } finally {
+    inflight = null;
+  }
 };
 
 const changeLogo = async (file: File) => {
