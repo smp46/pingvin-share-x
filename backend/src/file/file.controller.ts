@@ -16,6 +16,7 @@ import { SkipThrottle, Throttle } from "@nestjs/throttler";
 import * as contentDisposition from "content-disposition";
 import { Request, Response } from "express";
 import { stat } from "fs/promises";
+import { Scopes } from "src/auth/decorator/scopes.decorator";
 import { CreateShareGuard } from "src/share/guard/createShare.guard";
 import { StrictShareOwnerGuard } from "src/share/guard/strictShareOwner.guard";
 import { IdValidation } from "src/share/guard/shareIdValidation.guard";
@@ -36,6 +37,7 @@ export class FileController {
 
   @Post("upload-init")
   @SkipThrottle()
+  @Scopes("shares:write")
   @UseGuards(IdValidation, CreateShareGuard, StrictShareOwnerGuard)
   async uploadInit(
     @Body()
@@ -56,6 +58,7 @@ export class FileController {
 
   @Post("upload-complete")
   @SkipThrottle()
+  @Scopes("shares:write")
   @UseGuards(IdValidation, CreateShareGuard, StrictShareOwnerGuard)
   async uploadComplete(
     @Body()
@@ -78,6 +81,7 @@ export class FileController {
 
   @Post("upload-abort")
   @SkipThrottle()
+  @Scopes("shares:write")
   @UseGuards(IdValidation, CreateShareGuard, StrictShareOwnerGuard)
   async uploadAbort(
     @Body()
@@ -98,6 +102,7 @@ export class FileController {
 
   @Post()
   @SkipThrottle()
+  @Scopes("shares:write")
   @UseGuards(IdValidation, CreateShareGuard, StrictShareOwnerGuard)
   async create(
     @Query()
@@ -261,6 +266,7 @@ export class FileController {
 
   @Delete(":fileId")
   @SkipThrottle()
+  @Scopes("shares:write")
   @UseGuards(IdValidation, CreateShareGuard, StrictShareOwnerGuard)
   async remove(
     @Param("fileId") fileId: string,

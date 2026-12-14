@@ -8,6 +8,8 @@ import {
 import { Request } from "express";
 import * as moment from "moment";
 import { I18nService } from "nestjs-i18n";
+import { Reflector } from "@nestjs/core";
+import { ApiTokenService } from "src/auth/apiToken.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { ShareSecurityGuard } from "src/share/guard/shareSecurity.guard";
 import { ShareService } from "src/share/share.service";
@@ -20,8 +22,10 @@ export class FileSecurityGuard extends ShareSecurityGuard {
     private _prisma: PrismaService,
     private _config: ConfigService,
     private readonly _i18n: I18nService,
+    apiTokenService: ApiTokenService,
+    reflector: Reflector,
   ) {
-    super(_shareService, _prisma, _config, _i18n);
+    super(_shareService, _prisma, _config, _i18n, apiTokenService, reflector);
   }
 
   isBase64(toCheck: string) {

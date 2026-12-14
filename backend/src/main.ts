@@ -61,11 +61,24 @@ async function bootstrap() {
 
   app.setGlobalPrefix("api");
 
-  // Setup Swagger in development mode
-  if (process.env.NODE_ENV == "development") {
+  // Setup Swagger in development mode, or in production when explicitly enabled.
+  // Never expose ENABLE_SWAGGER=true without protecting the route at the proxy.
+  const swaggerEnabled =
+    process.env.NODE_ENV === "development" ||
+    process.env.ENABLE_SWAGGER === "true";
+
+  if (swaggerEnabled) {
     const config = new DocumentBuilder()
-      .setTitle("Pingvin Share API")
-      .setVersion("1.0")
+      .setTitle("Pingvin Share X API")
+      .setDescription(
+        "Web sessions use the `access_token` cookie. Scripts can authenticate with a personal API token: `Authorization: Bearer pvx_...` (create one in Account → API tokens).",
+      )
+      .setVersion("2.2.1")
+      .addBearerAuth(
+        { type: "http", scheme: "bearer", bearerFormat: "pvx_..." },
+        "api-token",
+      )
+      .addCookieAuth("access_token")
       .build();
     const document = SwaggerModule.createDocument(app, config);
     SwaggerModule.setup("api/swagger", app, document);

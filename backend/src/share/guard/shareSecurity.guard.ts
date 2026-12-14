@@ -7,11 +7,13 @@ import {
 import { Request } from "express";
 import * as moment from "moment";
 import { I18nService } from "nestjs-i18n";
+import { ApiTokenService } from "src/auth/apiToken.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { ShareService } from "src/share/share.service";
 import { ConfigService } from "src/config/config.service";
 import { JwtGuard } from "src/auth/guard/jwt.guard";
 import { User } from "@prisma/client";
+import { Reflector } from "@nestjs/core";
 
 @Injectable()
 export class ShareSecurityGuard extends JwtGuard {
@@ -20,8 +22,10 @@ export class ShareSecurityGuard extends JwtGuard {
     private prisma: PrismaService,
     private configService: ConfigService,
     private readonly i18n: I18nService,
+    apiTokenService: ApiTokenService,
+    reflector: Reflector,
   ) {
-    super(configService);
+    super(configService, apiTokenService, reflector);
   }
 
   protected async authenticateUser(

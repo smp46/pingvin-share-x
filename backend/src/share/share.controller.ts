@@ -17,6 +17,7 @@ import { Share, ShareSecurity, User } from "@prisma/client";
 import { Request, Response } from "express";
 import * as moment from "moment";
 import { GetUser } from "src/auth/decorator/getUser.decorator";
+import { Scopes } from "src/auth/decorator/scopes.decorator";
 import { AdministratorGuard } from "src/auth/guard/isAdmin.guard";
 import { JwtGuard } from "src/auth/guard/jwt.guard";
 import { ConfigService } from "src/config/config.service";
@@ -49,12 +50,14 @@ export class ShareController {
   ) {}
 
   @Get("all")
+  @Scopes("admin")
   @UseGuards(JwtGuard, AdministratorGuard)
   async getAllShares() {
     return new AdminShareDTO().fromList(await this.shareService.getShares());
   }
 
   @Get()
+  @Scopes("shares:read")
   @UseGuards(JwtGuard)
   async getMyShares(@GetUser() user: User) {
     return new MyShareDTO().fromList(
@@ -89,6 +92,7 @@ export class ShareController {
   }
 
   @Post()
+  @Scopes("shares:write")
   @UseGuards(CreateShareGuard)
   async create(
     @Body() body: CreateShareDTO,
@@ -102,6 +106,7 @@ export class ShareController {
   }
 
   @Patch(":id")
+  @Scopes("shares:write")
   @UseGuards(IdValidation, ShareOwnerGuard)
   async update(
     @Param("id") id: string,
@@ -116,6 +121,7 @@ export class ShareController {
 
   @Post(":id/complete")
   @HttpCode(202)
+  @Scopes("shares:write")
   @UseGuards(IdValidation, CreateShareGuard, StrictShareOwnerGuard)
   async complete(@Param("id") id: string, @Req() request: Request) {
     const { reverse_share_token } = request.cookies;
@@ -131,6 +137,7 @@ export class ShareController {
   }
 
   @Delete(":id")
+  @Scopes("shares:write")
   @UseGuards(IdValidation, ShareOwnerGuard)
   async remove(@Param("id") id: string, @GetUser() user: User) {
     const isDeleterAdmin = user?.isAdmin === true;
@@ -138,6 +145,7 @@ export class ShareController {
   }
 
   @Post(":id/expire")
+  @Scopes("shares:write")
   @HttpCode(200)
   @UseGuards(IdValidation, ShareOwnerGuard)
   async expire(@Param("id") id: string) {

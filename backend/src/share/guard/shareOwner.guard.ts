@@ -4,9 +4,11 @@ import {
   NotFoundException,
   BadRequestException,
 } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
 import { User } from "@prisma/client";
 import { Request } from "express";
 import { I18nService } from "nestjs-i18n";
+import { ApiTokenService } from "src/auth/apiToken.service";
 import { ConfigService } from "src/config/config.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { JwtGuard } from "../../auth/guard/jwt.guard";
@@ -15,10 +17,12 @@ import { JwtGuard } from "../../auth/guard/jwt.guard";
 export class ShareOwnerGuard extends JwtGuard {
   constructor(
     protected configService: ConfigService,
+    apiTokenService: ApiTokenService,
+    reflector: Reflector,
     private prisma: PrismaService,
     private readonly i18n: I18nService,
   ) {
-    super(configService);
+    super(configService, apiTokenService, reflector);
   }
 
   isBase64(toCheck: string) {

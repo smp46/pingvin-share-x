@@ -1,4 +1,6 @@
 import { ExecutionContext, Injectable } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import { ApiTokenService } from "src/auth/apiToken.service";
 import { JwtGuard } from "src/auth/guard/jwt.guard";
 import { ConfigService } from "src/config/config.service";
 import { ReverseShareService } from "src/reverseShare/reverseShare.service";
@@ -7,9 +9,11 @@ import { ReverseShareService } from "src/reverseShare/reverseShare.service";
 export class CreateShareGuard extends JwtGuard {
   constructor(
     configService: ConfigService,
+    apiTokenService: ApiTokenService,
+    reflector: Reflector,
     private reverseShareService: ReverseShareService,
   ) {
-    super(configService);
+    super(configService, apiTokenService, reflector);
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {

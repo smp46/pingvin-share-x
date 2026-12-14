@@ -1,13 +1,19 @@
 import { ExecutionContext, Injectable } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
 import { User } from "@prisma/client";
 import { Request } from "express";
+import { ApiTokenService } from "src/auth/apiToken.service";
 import { ConfigService } from "src/config/config.service";
 import { JwtGuard } from "../../auth/guard/jwt.guard";
 
 @Injectable()
 export class ReceivedSharesGuard extends JwtGuard {
-  constructor(private configService: ConfigService) {
-    super(configService);
+  constructor(
+    private configService: ConfigService,
+    apiTokenService: ApiTokenService,
+    reflector: Reflector,
+  ) {
+    super(configService, apiTokenService, reflector);
   }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {

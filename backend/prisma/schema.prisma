@@ -42,6 +42,7 @@ model User {
   activationTokenExpiresAt DateTime?
 
   oAuthUsers OAuthUser[]
+  apiTokens  ApiToken[]
 }
 
 model RefreshToken {
@@ -202,3 +203,24 @@ model AdminNoticeDismissal {
   dismissedByUser     User?    @relation(fields: [dismissedByUserId], references: [id], onDelete: SetNull)
 }
 
+
+model ApiToken {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  name      String
+  tokenHash String   @unique
+  prefix    String
+  scopes    String   @default("shares:read,shares:write")
+  expiresAt DateTime?
+
+  lastUsedAt DateTime?
+  lastUsedIp String?
+  revokedAt  DateTime?
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([prefix])
+  @@index([userId])
+}
