@@ -751,26 +751,6 @@ export class ShareService {
 
     if (!share) throw new NotFoundException(this.i18n.t("share.notFound"));
 
-    if (share.security?.password) {
-      if (!password) {
-        throw new ForbiddenException(
-          this.i18n.t("file.passwordProtected"),
-          "share_password_required",
-        );
-      }
-
-      const isPasswordValid = await argon.verify(
-        share.security.password,
-        password,
-      );
-      if (!isPasswordValid) {
-        throw new ForbiddenException(
-          this.i18n.t("share.wrongPassword"),
-          "wrong_password",
-        );
-      }
-    }
-
     const isAdminBypass =
       user?.isAdmin && this.config.get("security.allowAdminAccessAllShares");
     const isCreator = !!user && share.creatorId === user.id;
@@ -793,6 +773,26 @@ export class ShareService {
             "private_share",
           );
         }
+      }
+    }
+
+    if (share.security?.password) {
+      if (!password) {
+        throw new ForbiddenException(
+          this.i18n.t("file.passwordProtected"),
+          "share_password_required",
+        );
+      }
+
+      const isPasswordValid = await argon.verify(
+        share.security.password,
+        password,
+      );
+      if (!isPasswordValid) {
+        throw new ForbiddenException(
+          this.i18n.t("share.wrongPassword"),
+          "wrong_password",
+        );
       }
     }
 
