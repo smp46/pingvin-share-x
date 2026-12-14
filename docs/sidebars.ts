@@ -34,6 +34,10 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "setup/api-tokens",
+        },
+        {
+          type: "doc",
           id: "setup/oauth2login",
         },
         {
