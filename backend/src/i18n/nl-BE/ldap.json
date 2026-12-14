@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAP-server-URL is niet gedefinieerd",
   "bindFailed": "fout bij het binden aan de standaardgebruiker",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Kan niet verbinden met standaardgebruiker: {error}",
+  "emptyPassword": "Authenticatie voor gebruikersnaam {username} mislukt. Leeg wachtwoord.",
+  "invalidUsernamePattern": "Gebruikersnaam {username} komt niet overeen met het gebruikersnaampatroon. Authenticatie mislukt.",
+  "tooManyUsersFound": "Authenticatie voor gebruikersnaam {username} mislukt. Te veel gebruikers gevonden met zoekopdracht {searchQuery}",
+  "noUserFound": "Authenticatie voor gebruikersnaam {username} mislukt. Geen gebruiker gevonden met zoekopdracht {searchQuery}",
+  "tryingToAuthenticate": "Bezig met authenticeren van {username} bij LDAP-gebruiker {dn}",
+  "invalidCredentials": "Authenticatie van {username} bij {dn} mislukt. Ongeldige inloggegevens.",
+  "userBindFailure": "Verbinden met gebruiker mislukt: {error}",
+  "connectError": "Verbindingsfout: {error}"
 }
