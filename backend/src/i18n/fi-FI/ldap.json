@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAP-palvelimen URL-osoitetta ei ole määritetty",
   "bindFailed": "oletuskäyttäjään yhdistäminen epäonnistui",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Sidonta oletuskäyttäjään epäonnistui: {error}",
+  "emptyPassword": "Käyttäjän {username} todennus epäonnistui. Tyhjä salasana.",
+  "invalidUsernamePattern": "Käyttäjänimi {username} ei vastaa käyttäjänimimallia. Todennus epäonnistui.",
+  "tooManyUsersFound": "Käyttäjän {username} todennus epäonnistui. Haulla {searchQuery} löytyi liian monta käyttäjää",
+  "noUserFound": "Käyttäjän {username} todennus epäonnistui. Haulla {searchQuery} ei löytynyt yhtään käyttäjää",
+  "tryingToAuthenticate": "Yritetään todentaa käyttäjä {username} LDAP-käyttäjää {dn} vasten",
+  "invalidCredentials": "Käyttäjän {username} todennus käyttäjää {dn} vasten epäonnistui. Virheelliset tunnistetiedot.",
+  "userBindFailure": "Käyttäjän sidontavirhe: {error}",
+  "connectError": "Yhteysvirhe: {error}"
 }
