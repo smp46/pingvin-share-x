@@ -1,11 +1,11 @@
 {
-  "shareRecipientsCreatorFallback": "Someone",
-  "shareRecipientsDescFallback": "No description",
-  "shareRecipientsExpiresNeverFallback": "in: never",
-  "smtpDisabled": "SMTP is disabled",
-  "emailServiceDisabled": "Email service disabled",
-  "testSubject": "Test email",
-  "testText": "This is a test email",
-  "sendFailed": "Failed to send email",
-  "locale": "en-US"
+  "shareRecipientsCreatorFallback": "Alguém",
+  "shareRecipientsDescFallback": "Sem descrição",
+  "shareRecipientsExpiresNeverFallback": "em: nunca",
+  "smtpDisabled": "O SMTP está desativado",
+  "emailServiceDisabled": "Serviço de e-mail desativado",
+  "testSubject": "E-mail de teste",
+  "testText": "Este é um e-mail de teste",
+  "sendFailed": "Falha ao enviar o e-mail",
+  "locale": "pt-PT"
 }
