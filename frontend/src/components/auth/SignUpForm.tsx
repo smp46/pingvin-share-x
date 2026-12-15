@@ -50,11 +50,12 @@ const SignUpForm = () => {
       .string()
       .trim()
       .min(3, t("common.error.too-short", { length: 3 }))
+      .max(32, t("common.error.too-long", { length: 32 }))
       .matches(
-        /^\S*$/,
+        /^[a-zA-Z0-9_.]*$/,
         formatMessage({
-          id: "signup.error.username-spaces",
-          defaultMessage: english["signup.error.username-spaces"],
+          id: "signup.error.username-invalid",
+          defaultMessage: english["signup.error.username-invalid"],
         }),
       )
       .required(t("common.error.field-required")),

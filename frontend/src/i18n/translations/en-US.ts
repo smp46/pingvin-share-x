@@ -70,7 +70,7 @@ export default {
   "signup.input.email": "Email",
   "signup.input.email.placeholder": "Your email",
   "signup.button.submit": "Let's get started",
-  "signup.error.username-spaces": "Usernames cannot contain spaces",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
 
   // /auth/verify
   "verify.title": "Verify Account",
