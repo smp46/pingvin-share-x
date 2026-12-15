@@ -137,7 +137,8 @@ export class AuthService {
           user.displayName || user.username,
         );
       } catch (e) {
-        // Unless the account changed in the meantime, e.g. through a resend
+        // Unless the account changed in the meantime: a resend touches
+        // updatedAt, so delete skips a user whose link a resend sent
         await this.prisma.user.deleteMany({
           where: { id: user.id, updatedAt: user.updatedAt },
         });
@@ -366,6 +367,14 @@ export class AuthService {
         if (!current || current.isActivated) return;
         activationToken = current.activationToken;
       }
+    } else {
+      // Reuse path: touch updatedAt so a sign-up still waiting on this send
+      // does not delete the user we are about to mail a link for
+      const { count } = await this.prisma.user.updateMany({
+        where: { id: user.id, isActivated: false },
+        data: { updatedAt: new Date() },
+      });
+      if (count === 0) return;
     }
 
     await this.emailService.sendVerificationEmail(
