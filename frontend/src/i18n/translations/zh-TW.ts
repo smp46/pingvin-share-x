@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "電子郵件",
   "signup.input.email.placeholder": "請輸入電子郵件",
   "signup.button.submit": "註冊",
+  "signup.error.username-invalid": "使用者名稱只能包含字母、數字、點和底線",
   // /auth/verify
   "verify.title": "驗證帳號",
   "verify.success": "您的帳號已成功驗證！您現在可以登入了。",
