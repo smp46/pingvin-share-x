@@ -377,6 +377,7 @@ const createReverseShare = async (
   sendEmailNotification: boolean,
   simplified: boolean,
   publicAccess: boolean,
+  easyUpload: boolean,
   token?: string,
 ) => {
   return (
@@ -387,6 +388,7 @@ const createReverseShare = async (
       sendEmailNotification,
       simplified,
       publicAccess,
+      easyUpload,
       token,
     })
   ).data;
@@ -404,6 +406,11 @@ const setReverseShare = async (reverseShareToken: string) => {
   const { data } = await api.get(`/reverseShares/${reverseShareToken}`);
   setCookie("reverse_share_token", reverseShareToken);
   return data;
+};
+
+const downloadReverseShare = (id: string) => {
+  if (!isValidId(id)) throw new Error("Invalid ID");
+  window.location.href = `${window.location.origin}/api/reverseShares/${id}/zip`;
 };
 
 const removeReverseShare = async (id: string) => {
@@ -435,5 +442,6 @@ export default {
   setReverseShare,
   createReverseShare,
   getMyReverseShares,
+  downloadReverseShare,
   removeReverseShare,
 };

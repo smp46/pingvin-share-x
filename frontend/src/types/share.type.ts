@@ -59,6 +59,8 @@ export type MyReverseShare = {
   shareExpiration: Date;
   remainingUses: number;
   token: string;
+  easyUpload: boolean;
+  downloadableShares: number;
   shares: MyShare[];
 };
 

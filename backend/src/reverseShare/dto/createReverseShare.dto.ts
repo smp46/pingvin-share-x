@@ -30,6 +30,10 @@ export class CreateReverseShareDTO {
   simplified: boolean;
 
   @IsBoolean()
+  @IsOptional()
+  easyUpload?: boolean;
+
+  @IsBoolean()
   publicAccess: boolean;
 
   @IsString()

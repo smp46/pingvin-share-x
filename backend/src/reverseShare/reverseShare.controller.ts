@@ -6,10 +6,14 @@ import {
   NotFoundException,
   Param,
   Post,
+  Res,
+  StreamableFile,
   UseGuards,
 } from "@nestjs/common";
 import { Throttle } from "@nestjs/throttler";
 import { User } from "@prisma/client";
+import * as contentDisposition from "content-disposition";
+import { Response } from "express";
 import { I18nService } from "nestjs-i18n";
 import { GetUser } from "src/auth/decorator/getUser.decorator";
 import { JwtGuard } from "src/auth/guard/jwt.guard";
@@ -74,6 +78,27 @@ export class ReverseShareController {
     return new ReverseShareTokenWithShares().fromList(
       await this.reverseShareService.getAllByUser(user.id),
     );
+  }
+
+  @Get(":reverseShareId/zip")
+  @UseGuards(JwtGuard, ReverseShareOwnerGuard)
+  async getZip(
+    @Res({ passthrough: true }) res: Response,
+    @Param("reverseShareId") id: string,
+  ) {
+    const { token } = await this.reverseShareService.getById(id);
+    const zip = await this.reverseShareService.getZip(id);
+
+    // Close the connection if the zip fails midway. Otherwise the response
+    // would end normally and the broken zip would look like a finished download.
+    zip.once("error", () => res.destroy());
+
+    res.set({
+      "Content-Type": "application/zip",
+      "Content-Disposition": contentDisposition(`${token}.zip`),
+    });
+
+    return new StreamableFile(zip);
   }
 
   @Delete(":reverseShareId")

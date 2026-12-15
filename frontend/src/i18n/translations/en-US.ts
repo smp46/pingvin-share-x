@@ -251,6 +251,10 @@ export default {
   "account.reverseShares.modal.simplified.description":
     "Simplify uploads for the person sharing files with you. They can only customize the share name and description.",
 
+  "account.reverseShares.modal.easy-upload": "Easy upload",
+  "account.reverseShares.modal.easy-upload.description":
+    "Guides people through sending you files. Uploading starts as soon as they choose files, and they don't see a share link.",
+
   "account.reverseShares.modal.public-access": "Public access",
   "account.reverseShares.modal.public-access.description":
     "Make shares created with this reverse share public. If disabled, only you and the share creator can view them.",
@@ -258,6 +262,8 @@ export default {
   "account.reverseShares.modal.max-use.label": "Max uses",
   "account.reverseShares.modal.max-use.description":
     "The maximum number of times this URL can be used.",
+  "account.reverseShares.modal.max-use.description.easy-upload":
+    "Each time someone adds files, it counts as one use. The max share size applies to each use.",
   "account.reverseShare.never-expires": "This reverse share will never expire.",
   "account.reverseShare.expires-on":
     "This reverse share will expire on {expiration}.",
@@ -271,6 +277,10 @@ export default {
   "account.reverseShares.table.expires": "Expires at",
 
   "account.reverseShares.modal.reverse-share-link": "Reverse share link",
+
+  "account.reverseShares.table.easy-upload": "Easy upload",
+  "account.reverseShares.button.download-all.skipped":
+    "Download all. Some shares will be skipped, SKIPPED.txt in the download explains why.",
 
   "account.reverseShares.modal.delete.title": "Delete reverse share",
   "account.reverseShares.modal.delete.description":
@@ -407,6 +417,19 @@ export default {
   "upload.button.folder": "Upload folder",
   "upload.button.folder.append": "Append folder",
   "upload.button.add": "Add to upload",
+
+  // EasyUploadStatus.tsx
+  "upload.easy.dropzone.title": "Choose files to send",
+  "upload.easy.dropzone.title.more": "Send more files",
+  "upload.easy.uploading.title": "Sending your files",
+  "upload.easy.uploading.description":
+    "Keep this page open until your files are sent.",
+  "upload.easy.sent.title": "Your files were sent",
+  "upload.easy.sent.description":
+    "{count, plural, =1 {# file was sent.} other {# files were sent.}} You can close this page or add more.",
+  "upload.easy.finished.title": "Thank you, your files were sent",
+  "upload.easy.finished.description":
+    "{count, plural, =1 {# file was sent.} other {# files were sent.}} You can close this page.",
 
   // FileList.tsx
   "upload.filelist.name": "Name",

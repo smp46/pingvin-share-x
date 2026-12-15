@@ -30,7 +30,10 @@ import { CreateShare } from "../../../types/share.type";
 import { getExpirationPreview } from "../../../utils/date.util";
 import toast from "../../../utils/toast.util";
 import { Timespan } from "../../../types/timespan.type";
-import { generateShareId } from "../../../utils/share.util";
+import {
+  generateAvailableLink,
+  generateShareId,
+} from "../../../utils/share.util";
 import CustomUrlInput from "../../share/CustomUrlInput";
 import PasswordFieldWithGenerateButton from "../../field/PasswordFieldWithGenerateButton";
 import { PasswordGeneratorConfig } from "../../../types/password.type";
@@ -81,21 +84,6 @@ const showCreateUploadModal = (
       />
     ),
   });
-};
-
-const generateAvailableLink = async (
-  shareIdLength: number,
-  times: number = 10,
-): Promise<string> => {
-  if (times <= 0) {
-    throw new Error("Could not generate available link");
-  }
-  const _link = generateShareId(shareIdLength);
-  if (!(await shareService.isShareIdAvailable(_link))) {
-    return await generateAvailableLink(shareIdLength, times - 1);
-  } else {
-    return _link;
-  }
 };
 
 const CreateUploadModalBody = ({
