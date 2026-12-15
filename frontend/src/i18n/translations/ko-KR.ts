@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "이메일",
   "signup.input.email.placeholder": "귀하의 이메일",
   "signup.button.submit": "시작하기",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "계정 인증",
   "verify.success": "계정이 성공적으로 인증되었습니다! 이제 로그인할 수 있습니다.",
