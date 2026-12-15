@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "ایمیل",
   "signup.input.email.placeholder": "ایمیل شما",
   "signup.button.submit": "بزن بریم",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "تأیید حساب",
   "verify.success": "حساب شما با موفقیت تأیید شد! اکنون می‌توانید وارد شوید.",
