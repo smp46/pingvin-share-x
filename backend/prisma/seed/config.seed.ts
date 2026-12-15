@@ -1,6 +1,8 @@
 import * as sqliteClient from "@prisma/client";
 import { Prisma } from "@prisma/client";
 import * as crypto from "crypto";
+import * as fs from "fs";
+import * as path from "path";
 
 export const configVariables = {
   internal: {
@@ -587,9 +589,9 @@ const databaseUrl =
   "file:../data/pingvin-share.db?connection_limit=1";
 
 // The PostgreSQL client is generated from prisma/postgresql/schema.prisma
-const { PrismaClient }: typeof sqliteClient = /^postgres(ql)?:\/\//.test(
-  databaseUrl,
-)
+const isPostgresql = /^postgres(ql)?:\/\//.test(databaseUrl);
+
+const { PrismaClient }: typeof sqliteClient = isPostgresql
   ? // eslint-disable-next-line @typescript-eslint/no-require-imports
     require(".prisma/client-postgresql")
   : sqliteClient;
@@ -601,6 +603,56 @@ const prisma = new PrismaClient({
     },
   },
 });
+
+// Refuse to seed a fresh PostgreSQL database on a data directory that still
+// holds SQLite-era data. SQLite data is not moved to PostgreSQL, so starting
+// would silently leave those files orphaned next to an empty instance.
+async function checkDataDirectory() {
+  if (!isPostgresql) return;
+
+  const dataDir = process.env.DATA_DIRECTORY || "./data";
+  const sqliteFile = path.join(dataDir, "pingvin-share.db");
+  const sharesDir = path.join(dataDir, "uploads", "shares");
+
+  const userCount = await prisma.user.count();
+  const shareCount = await prisma.share.count();
+  if (userCount !== 0 || shareCount !== 0) return;
+
+  const found: string[] = [];
+  try {
+    if (fs.statSync(sqliteFile).size > 0) {
+      found.push(`SQLite database ${sqliteFile}`);
+    }
+  } catch {
+    // Missing file: nothing found
+  }
+  try {
+    if (fs.readdirSync(sharesDir).length > 0) {
+      found.push(`share folders in ${sharesDir}`);
+    }
+  } catch {
+    // Missing directory: nothing found
+  }
+  if (found.length === 0) return;
+
+  if (process.env.ALLOW_EXISTING_DATA_DIRECTORY === "true") {
+    console.warn(
+      `WARNING: data directory ${dataDir} contains ${found.join(" and ")}, ` +
+        "but the database is empty. Continuing because ALLOW_EXISTING_DATA_DIRECTORY=true. " +
+        "SQLite data is not moved to PostgreSQL.",
+    );
+    return;
+  }
+
+  console.error(
+    `ERROR: refusing to start on a fresh PostgreSQL database. ` +
+      `Data directory ${dataDir} contains ${found.join(" and ")} from an earlier SQLite installation. ` +
+      "SQLite data is not moved to PostgreSQL. " +
+      "Use an empty data directory, or set ALLOW_EXISTING_DATA_DIRECTORY=true to start anyway.",
+  );
+  await prisma.$disconnect();
+  process.exit(1);
+}
 
 async function seedConfigVariables() {
   for (const [category, configVariablesOfCategory] of Object.entries(
@@ -676,7 +728,8 @@ async function migrateConfigVariables() {
   }
 }
 
-seedConfigVariables()
+checkDataDirectory()
+  .then(() => seedConfigVariables())
   .then(() => migrateConfigVariables())
   .then(async () => {
     await prisma.$disconnect();
