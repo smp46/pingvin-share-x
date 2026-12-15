@@ -29,6 +29,8 @@ import { SHARE_DIRECTORY } from "../constants";
 import { CreateShareDTO } from "./dto/createShare.dto";
 import { UpdateShareDTO } from "./dto/updateShare.dto";
 
+const MAX_INT32 = 2147483647;
+
 @Injectable()
 export class ShareService {
   private readonly logger = new Logger(ShareService.name);
@@ -688,9 +690,13 @@ export class ShareService {
 
   async handleViewCount(id: string, maxViews?: number) {
     // A single conditional update, so the limit holds under concurrent
-    // requests without keeping a transaction open
+    // requests without keeping a transaction open. The counter stops at the
+    // INT max so it never overflows the column.
     const { count } = await this.prisma.share.updateMany({
-      where: { id, ...(maxViews && { views: { lt: maxViews } }) },
+      where: {
+        id,
+        views: { lt: maxViews ? Math.min(maxViews, MAX_INT32) : MAX_INT32 },
+      },
       data: { views: { increment: 1 } },
     });
     if (count > 0) return;
@@ -702,6 +708,7 @@ export class ShareService {
     if (!share) {
       throw new NotFoundException(this.i18n.t("share.notFound"));
     }
+    if (!maxViews) return;
     throw new ForbiddenException(
       this.i18n.t("share.maxViewsExceeded"),
       "share_max_views_exceeded",
