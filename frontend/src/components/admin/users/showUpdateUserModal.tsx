@@ -17,6 +17,7 @@ import * as yup from "yup";
 import useTranslate, {
   translateOutsideContext,
 } from "../../../hooks/useTranslate.hook";
+import { editUsernameSchema } from "../../../utils/username.util";
 import userService from "../../../services/user.service";
 import User from "../../../types/user.type";
 import toast from "../../../utils/toast.util";
@@ -87,9 +88,7 @@ const Body = ({
           .string()
           .matches(/^[\p{L} ,.'-]*$/u, t("common.error.name.invalid-chars")),
         email: yup.string().email(t("common.error.invalid-email")),
-        username: yup
-          .string()
-          .min(3, t("common.error.too-short", { length: 3 })),
+        username: editUsernameSchema(t, user.username),
         maxShares: yup
           .number()
           .transform((value) => value || 0)
@@ -172,7 +171,10 @@ const Body = ({
             userService
               .update(user.id, {
                 displayName: values.displayName,
-                username: values.username,
+                username:
+                  values.username.trim() !== user.username
+                    ? values.username.trim()
+                    : undefined,
                 email: values.email,
                 isAdmin: values.isAdmin,
                 isActivated: values.isActivated,

@@ -14,6 +14,7 @@ import { useRouter } from "next/router";
 import { FormattedMessage } from "react-intl";
 import * as yup from "yup";
 import useConfig from "../../hooks/config.hook";
+import { usernameSchema } from "../../utils/username.util";
 import useTranslate from "../../hooks/useTranslate.hook";
 import useUser from "../../hooks/user.hook";
 import authService from "../../services/auth.service";
@@ -44,13 +45,7 @@ const SignUpForm = () => {
       .string()
       .matches(/^[\p{L} ,.'-]*$/u, t("common.error.name.invalid-chars")),
     email: yup.string().email(t("common.error.invalid-email")).required(),
-    username: yup
-      .string()
-      .trim()
-      .min(3, t("common.error.too-short", { length: 3 }))
-      .max(32, t("common.error.too-long", { length: 32 }))
-      .matches(/^[a-zA-Z0-9_.]*$/, t("signup.error.username-invalid"))
-      .required(t("common.error.field-required")),
+    username: usernameSchema(t).required(t("common.error.field-required")),
     password: yup
       .string()
       .min(minLength, t("common.error.too-short", { length: minLength }))
