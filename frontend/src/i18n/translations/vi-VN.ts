@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Email",
   "signup.input.email.placeholder": "Email",
   "signup.button.submit": "Bắt đầu ngay",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Xác minh tài khoản",
   "verify.success": "Tài khoản của bạn đã được xác minh thành công! Bây giờ bạn có thể đăng nhập.",
