@@ -589,7 +589,7 @@ export class ShareService {
 
     if (!nextPassword && !nextMaxViews) {
       if (currentSecurity) {
-        await this.prisma.shareSecurity.delete({ where: { shareId } });
+        await this.prisma.shareSecurity.deleteMany({ where: { shareId } });
       }
       return;
     }
@@ -598,7 +598,7 @@ export class ShareService {
       this.prisma.shareSecurity.upsert({
         where: { shareId },
         create: {
-          share: { connect: { id: shareId } },
+          shareId,
           password: nextPassword,
           maxViews: nextMaxViews,
         },
