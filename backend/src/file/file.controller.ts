@@ -32,12 +32,12 @@ function getValidRecipientId(recipientId?: string): string | undefined {
 }
 
 /**
- * Serves `source` through a byte counter and runs `callback` only after the
+ * Serves `source` through a byte counter and runs `notify` only after the
  * whole response has been written. Express emits "finish" once the last byte
  * is handed to the network and "close" without "finish" when the client
  * aborts. A read error, or a source that ends before `expectedBytes` (e.g. a
  * truncated file), can still end the response cleanly, so both suppress the
- * callback. HEAD requests send no body and are ignored.
+ * notification. HEAD requests send no body and are ignored.
  *
  * Returns the stream to serve instead of `source`.
  */
@@ -45,7 +45,7 @@ function trackDownload(
   res: Response,
   source: Readable | undefined,
   expectedBytes: number | undefined,
-  callback: () => void,
+  notify: () => Promise<void>,
 ): Readable | undefined {
   if (!source || res.req.method !== "GET") return source;
 
@@ -63,7 +63,7 @@ function trackDownload(
 
   res.once("finish", () => {
     const complete = expectedBytes === undefined || bytesSent === expectedBytes;
-    if (!failed && complete) callback();
+    if (!failed && complete) void notify();
   });
 
   return counter;
@@ -188,13 +188,13 @@ export class FileController {
     });
 
     // When the size is known, only notify if exactly that many bytes were sent.
-    zipStream = trackDownload(res, zipStream, length, () => {
-      void this.fileService.notifyRecipientDownload(
+    zipStream = trackDownload(res, zipStream, length, () =>
+      this.fileService.notifyRecipientDownload(
         shareId,
         `${shareId}.zip`,
         getValidRecipientId(recipientId),
-      );
-    });
+      ),
+    );
 
     return new StreamableFile(zipStream, { length });
   }
@@ -275,10 +275,12 @@ export class FileController {
       res.status(HttpStatus.PARTIAL_CONTENT);
       headers["Content-Range"] =
         `bytes ${file.range.start}-${file.range.end}/${totalSize}`;
-      headers["Content-Length"] = file.range.end - file.range.start + 1;
-    } else {
-      headers["Content-Length"] = totalSize;
     }
+
+    const contentLength = file.range
+      ? file.range.end - file.range.start + 1
+      : totalSize;
+    headers["Content-Length"] = contentLength;
 
     if (!isPassiveMedia) {
       headers["Content-Security-Policy"] = "sandbox";
@@ -300,14 +302,13 @@ export class FileController {
     let body = file.file;
     if (isDownload && isWholeFile) {
       // Only notify when exactly the announced number of bytes was sent.
-      const expectedBytes = Number(headers["Content-Length"]);
-      body = trackDownload(res, body, expectedBytes, () => {
-        void this.fileService.notifyRecipientDownload(
+      body = trackDownload(res, body, contentLength, () =>
+        this.fileService.notifyRecipientDownload(
           shareId,
           file.metaData.name,
           getValidRecipientId(recipientId),
-        );
-      });
+        ),
+      );
     }
 
     return new StreamableFile(body);
