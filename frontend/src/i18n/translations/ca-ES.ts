@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Correu electrònic",
   "signup.input.email.placeholder": "El vostre correu electrònic",
   "signup.button.submit": "Som-hi",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Verificar el compte",
   "verify.success": "El vostre compte s'ha verificat correctament! Ara podeu iniciar sessió.",
