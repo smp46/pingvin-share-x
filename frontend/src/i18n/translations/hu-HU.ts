@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "E-mail",
   "signup.input.email.placeholder": "Az Ön emailcíme",
   "signup.button.submit": "Kezdhetjük",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "A felhasználónév csak betűket, számokat, pontokat és aláhúzásjeleket tartalmazhat",
   // /auth/verify
   "verify.title": "Fiók hitelesítése",
   "verify.success": "Fiókját sikeresen hitelesítette! Most már bejelentkezhet.",
