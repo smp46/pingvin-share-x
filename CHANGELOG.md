@@ -1,3 +1,19 @@
+## [2.4.0-beta.0](https://github.com/smp46/pingvin-share-x/compare/v2.3.0...v2.4.0-beta.0) (2026-12-15)
+
+### Features
+
+* **frontend:** add gallery on share page ([#299](https://github.com/smp46/pingvin-share-x/issues/299)) ([4bac7f5](https://github.com/smp46/pingvin-share-x/commit/4bac7f52ac25835a31ef70ca35f39c633787f083))
+* **navbar:** add dedicated admin menu ([#301](https://github.com/smp46/pingvin-share-x/issues/301)) ([c555c37](https://github.com/smp46/pingvin-share-x/commit/c555c378327b1b404fb1f18eca83c1fa68b8ca36))
+
+### Bug Fixes
+
+* **auth:** show an inline error for spaces in usernames ([#319](https://github.com/smp46/pingvin-share-x/issues/319)) ([dbfbfe2](https://github.com/smp46/pingvin-share-x/commit/dbfbfe2e0e41158a82f70dd79506c7cde1c79505))
+* **create-user script:** No password assignment on adduser ([#316](https://github.com/smp46/pingvin-share-x/issues/316)) ([3b8d722](https://github.com/smp46/pingvin-share-x/commit/3b8d722b167ddcecda579e805c0de4456e44949d))
+* **file:** add file size to zip download ([#308](https://github.com/smp46/pingvin-share-x/issues/308)) ([60b9124](https://github.com/smp46/pingvin-share-x/commit/60b912451d4ad3b453973c539d35987d4d9e8b5d))
+* **file:** Send download notification after download is finished ([#312](https://github.com/smp46/pingvin-share-x/issues/312)) ([470619d](https://github.com/smp46/pingvin-share-x/commit/470619dce2191509078c66a91a3ce70dafe8aca3))
+* **s3:** enforce share size and storage quota limits on S3 uploads ([dbed336](https://github.com/smp46/pingvin-share-x/commit/dbed336534b945ebc5019ff225a6a5c1ac2fc509))
+* **share:** keep recipient restriction when editing a share ([#322](https://github.com/smp46/pingvin-share-x/issues/322)) ([37cc29e](https://github.com/smp46/pingvin-share-x/commit/37cc29e99ef5e4de86cd2f03311ac29c7c8ccaeb))
+
 ## [2.3.0](https://github.com/smp46/pingvin-share-x/compare/v2.2.0...v2.3.0) (2026-12-15)
 
 ### Features
