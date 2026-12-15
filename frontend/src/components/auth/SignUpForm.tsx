@@ -11,12 +11,11 @@ import {
 import { useForm, yupResolver } from "@mantine/form";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { FormattedMessage, useIntl } from "react-intl";
+import { FormattedMessage } from "react-intl";
 import * as yup from "yup";
 import useConfig from "../../hooks/config.hook";
 import useTranslate from "../../hooks/useTranslate.hook";
 import useUser from "../../hooks/user.hook";
-import english from "../../i18n/translations/en-US";
 import authService from "../../services/auth.service";
 import toast from "../../utils/toast.util";
 
@@ -24,7 +23,6 @@ const SignUpForm = () => {
   const config = useConfig();
   const router = useRouter();
   const t = useTranslate();
-  const { formatMessage } = useIntl();
   const { refreshUser } = useUser();
 
   let minLength = 8;
@@ -51,13 +49,7 @@ const SignUpForm = () => {
       .trim()
       .min(3, t("common.error.too-short", { length: 3 }))
       .max(32, t("common.error.too-long", { length: 32 }))
-      .matches(
-        /^[a-zA-Z0-9_.]*$/,
-        formatMessage({
-          id: "signup.error.username-invalid",
-          defaultMessage: english["signup.error.username-invalid"],
-        }),
-      )
+      .matches(/^[a-zA-Z0-9_.]*$/, t("signup.error.username-invalid"))
       .required(t("common.error.field-required")),
     password: yup
       .string()
