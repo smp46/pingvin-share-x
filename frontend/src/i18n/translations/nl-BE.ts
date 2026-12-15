@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "E-mailadres",
   "signup.input.email.placeholder": "Uw e-mailadres",
   "signup.button.submit": "Laten we beginnen",
+  "signup.error.username-invalid": "Gebruikersnaam mag alleen letters, cijfers, punten en underscores bevatten",
   // /auth/verify
   "verify.title": "Verifieer account",
   "verify.success": "Je account is met succes geverifieerd! Je kunt nu inloggen.",

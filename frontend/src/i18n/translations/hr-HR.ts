@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Email",
   "signup.input.email.placeholder": "Vaš email",
   "signup.button.submit": "Krenimo",
+  "signup.error.username-invalid": "Korisničko ime može sadržavati samo slova, brojeve, točke i donje crte",
   // /auth/verify
   "verify.title": "Potvrdi račun",
   "verify.success": "Vaš račun je uspješno potvrđen! Sada se možete prijaviti.",

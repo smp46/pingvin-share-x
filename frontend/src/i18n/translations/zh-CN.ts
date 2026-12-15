@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "电子邮件",
   "signup.input.email.placeholder": "请输入电子邮件",
   "signup.button.submit": "注册",
+  "signup.error.username-invalid": "用户名只能包含字母、数字、点号和下划线",
   // /auth/verify
   "verify.title": "验证账号",
   "verify.success": "您的账号已成功验证！现在您可以登录了。",

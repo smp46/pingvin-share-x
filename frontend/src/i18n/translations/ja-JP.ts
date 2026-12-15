@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "メールアドレス",
   "signup.input.email.placeholder": "あなたのメールアドレス",
   "signup.button.submit": "さあ始めましょう",
+  "signup.error.username-invalid": "ユーザー名には英字、数字、ドット（.）、アンダースコア（_）のみ使用できます",
   // /auth/verify
   "verify.title": "アカウントの確認",
   "verify.success": "アカウントが正常に確認されました。サインインできるようになりました。",

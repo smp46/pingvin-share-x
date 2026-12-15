@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Имејл",
   "signup.input.email.placeholder": "Ваш имејл",
   "signup.button.submit": "Хајде да почнемо",
+  "signup.error.username-invalid": "Корисничко име може да садржи само слова, бројеве, тачке и доње црте",
   // /auth/verify
   "verify.title": "Верификујте налог",
   "verify.success": "Ваш налог је успешно верификован! Сада се можете пријавити.",
