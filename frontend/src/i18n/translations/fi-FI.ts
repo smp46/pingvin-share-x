@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Sähköposti",
   "signup.input.email.placeholder": "Sähköpostisi",
   "signup.button.submit": "Aloitetaan",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Vahvista tili",
   "verify.success": "Tilisi on vahvistettu onnistuneesti! Voit nyt kirjautua sisään.",
