@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "メールアドレス",
   "signup.input.email.placeholder": "あなたのメールアドレス",
   "signup.button.submit": "さあ始めましょう",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "アカウントの確認",
   "verify.success": "アカウントが正常に確認されました。サインインできるようになりました。",
