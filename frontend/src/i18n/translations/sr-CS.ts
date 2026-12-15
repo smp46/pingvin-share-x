@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "Imejl",
   "signup.input.email.placeholder": "Vaš imejl",
   "signup.button.submit": "Hajde da počnemo",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "Korisničko ime može sadržati samo slova, brojeve, tačke i donje crte",
   // /auth/verify
   "verify.title": "Verifikacija naloga",
   "verify.success": "Vaš nalog je uspešno verifikovan! Sada se možete prijaviti.",
