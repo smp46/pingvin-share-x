@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "E-mail",
   "signup.input.email.placeholder": "Din e-mail",
   "signup.button.submit": "Lad os komme i gang",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Bekræft konto",
   "verify.success": "Din konto er blevet bekræftet! Du kan nu logge ind.",
