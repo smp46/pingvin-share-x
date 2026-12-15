@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "Електронна пошта",
   "signup.input.email.placeholder": "Адреса ел. пошти",
   "signup.button.submit": "Давайте почнемо",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "Ім'я користувача може містити лише літери, цифри, крапки та підкреслення",
   // /auth/verify
   "verify.title": "Підтвердження облікового запису",
   "verify.success": "Ваш обліковий запис успішно підтверджено! Тепер ви можете увійти.",
@@ -318,7 +318,7 @@ export default {
   "upload.filelist.size": "Розмір",
   "upload.filelist.estimating": "Розрахунок...",
   "upload.filelist.remaining": "Залишилося {time}",
-  "filelist.folder.file-count": "{count, plural, =1 {# file} other {# files}}",
+  "filelist.folder.file-count": "{count, plural, =1 {# файл} one {# файл} few {# файли} many {# файлів} other {# файлу}}",
   "filelist.expand-all": "Розгорнути всі папки",
   "filelist.collapse-all": "Згорнути всі папки",
   "filelist.expand-folder": "Розгорнути папку",
@@ -374,7 +374,7 @@ export default {
   // /share/[id]
   "share.title": "Завантаження {shareId}",
   "share.description": "Подивіться, чим я поділився з вами!",
-  "share.fileCount": "{count, plural, =1 {# file} other {# files}} · {size} (zip file may be smaller due to compression)",
+  "share.fileCount": "{count, plural, =1 {# файл} one {# файл} few {# файли} many {# файлів} other {# файлу}} · {size} (zip-файл може бути меншим через стиснення)",
   "share.copy-text-contents": "Скопіювати вміст файлу в буфер обміну",
   "share.error.visitor-limit-exceeded.title": "Перевищено ліміт відвідувачів",
   "share.error.visitor-limit-exceeded.description": "Перевищено ліміт відвідувачів.",
