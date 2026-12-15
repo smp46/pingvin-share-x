@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "E-mail",
   "signup.input.email.placeholder": "Το email σας",
   "signup.button.submit": "Ας ξεκινήσουμε",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Επαλήθευση λογαριασμού",
   "verify.success": "Ο λογαριασμός σας επαληθεύτηκε με επιτυχία! Μπορείτε τώρα να συνδεθείτε.",
