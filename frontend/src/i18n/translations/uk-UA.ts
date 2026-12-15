@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Електронна пошта",
   "signup.input.email.placeholder": "Адреса ел. пошти",
   "signup.button.submit": "Давайте почнемо",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Підтвердження облікового запису",
   "verify.success": "Ваш обліковий запис успішно підтверджено! Тепер ви можете увійти.",
