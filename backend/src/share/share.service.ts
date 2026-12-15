@@ -19,6 +19,7 @@ import { ConfigService } from "src/config/config.service";
 import { EmailService } from "src/email/email.service";
 import { FileService } from "src/file/file.service";
 import { PrismaService } from "src/prisma/prisma.service";
+import { retryOnUniqueConflict } from "src/prisma/unique-conflict";
 import { ReverseShareService } from "src/reverseShare/reverseShare.service";
 import { SystemService } from "src/system/system.service";
 import { parseRelativeDateToAbsolute } from "src/utils/date.util";
@@ -342,13 +343,15 @@ export class ShareService {
     // Auto-link email recipients who are registered users so the share appears in their dashboard
     if (this.configService.get("share.enableUserRecipients")) {
       for (const matchedUser of matchedUsers) {
-        await this.prisma.shareUserRecipient.upsert({
-          where: {
-            userId_shareId: { userId: matchedUser.id, shareId: share.id },
-          },
-          create: { userId: matchedUser.id, shareId: share.id },
-          update: {},
-        });
+        await retryOnUniqueConflict(() =>
+          this.prisma.shareUserRecipient.upsert({
+            where: {
+              userId_shareId: { userId: matchedUser.id, shareId: share.id },
+            },
+            create: { userId: matchedUser.id, shareId: share.id },
+            update: {},
+          }),
+        );
       }
     }
 
@@ -591,18 +594,20 @@ export class ShareService {
       return;
     }
 
-    await this.prisma.shareSecurity.upsert({
-      where: { shareId },
-      create: {
-        share: { connect: { id: shareId } },
-        password: nextPassword,
-        maxViews: nextMaxViews,
-      },
-      update: {
-        password: nextPassword,
-        maxViews: nextMaxViews,
-      },
-    });
+    await retryOnUniqueConflict(() =>
+      this.prisma.shareSecurity.upsert({
+        where: { shareId },
+        create: {
+          share: { connect: { id: shareId } },
+          password: nextPassword,
+          maxViews: nextMaxViews,
+        },
+        update: {
+          password: nextPassword,
+          maxViews: nextMaxViews,
+        },
+      }),
+    );
   }
 
   async isShareCompleted(id: string) {

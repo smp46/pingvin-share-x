@@ -8,6 +8,7 @@ import { Request } from "express";
 import * as moment from "moment";
 import { I18nService } from "nestjs-i18n";
 import { PrismaService } from "src/prisma/prisma.service";
+import { retryOnUniqueConflict } from "src/prisma/unique-conflict";
 import { ShareService } from "src/share/share.service";
 import { ConfigService } from "src/config/config.service";
 import { JwtGuard } from "src/auth/guard/jwt.guard";
@@ -54,11 +55,13 @@ export class ShareSecurityGuard extends JwtGuard {
       !!userEmail &&
       share.recipients.some((r) => r.email.toLowerCase() === userEmail);
     if (isEmailRecipient) {
-      await this.prisma.shareUserRecipient.upsert({
-        where: { userId_shareId: { userId: user.id, shareId: share.id } },
-        create: { userId: user.id, shareId: share.id },
-        update: {},
-      });
+      await retryOnUniqueConflict(() =>
+        this.prisma.shareUserRecipient.upsert({
+          where: { userId_shareId: { userId: user.id, shareId: share.id } },
+          create: { userId: user.id, shareId: share.id },
+          update: {},
+        }),
+      );
       return true;
     }
     return false;
