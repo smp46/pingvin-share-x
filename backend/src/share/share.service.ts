@@ -537,6 +537,15 @@ export class ShareService {
       throw new ForbiddenException(this.i18n.t("share.anonymousNoUpdate"));
     }
 
+    if (
+      body.security?.password &&
+      currentShare.security?.restrictToRecipients
+    ) {
+      throw new BadRequestException(
+        "Cannot set a password on a share restricted to recipients.",
+      );
+    }
+
     let expirationDate: Date | undefined;
     if (body.expiration !== undefined) {
       expirationDate = this.parseExpiration(body.expiration);
@@ -583,8 +592,9 @@ export class ShareService {
       body.security.maxViews !== undefined
         ? body.security.maxViews
         : currentSecurity?.maxViews;
+    const isRestricted = !!currentSecurity?.restrictToRecipients;
 
-    if (!nextPassword && !nextMaxViews) {
+    if (!nextPassword && !nextMaxViews && !isRestricted) {
       if (currentSecurity) {
         await this.prisma.shareSecurity.delete({ where: { shareId } });
       }
