@@ -1,4 +1,10 @@
-import { Module } from "@nestjs/common";
+import {
+  MiddlewareConsumer,
+  Module,
+  NestModule,
+  RequestMethod,
+} from "@nestjs/common";
+import { RejectNulMiddleware } from "./utils/rejectNul.middleware";
 
 import { ScheduleModule } from "@nestjs/schedule";
 import { AuthModule } from "./auth/auth.module";
@@ -71,4 +77,10 @@ const i18nPath = existsSync(join(__dirname, "../i18n"))
     SystemLanguageResolver,
   ],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer
+      .apply(RejectNulMiddleware)
+      .forRoutes({ path: "{*splat}", method: RequestMethod.ALL });
+  }
+}
