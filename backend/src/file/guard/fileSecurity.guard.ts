@@ -87,9 +87,11 @@ export class FileSecurityGuard extends ShareSecurityGuard {
           "private_share",
         );
 
+      let isRecipient = false;
+
       if (share.security?.restrictToRecipients) {
         const isCreator = user && share.creatorId === user.id;
-        const isRecipient = await this.isRecipient(share, user);
+        isRecipient = await this.isRecipient(share, user);
 
         if (!isCreator && !isRecipient) {
           throw new ForbiddenException(
@@ -102,10 +104,13 @@ export class FileSecurityGuard extends ShareSecurityGuard {
       if (share.security?.password)
         throw new ForbiddenException(this._i18n.t("file.passwordProtected"));
 
+      if (isRecipient) await this._shareService.linkUserRecipient(share, user);
+
       await this._shareService.handleViewCount(
         share.id,
         share.security?.maxViews,
       );
+
       return true;
     } else {
       return super.canActivate(context);

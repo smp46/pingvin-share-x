@@ -169,8 +169,13 @@ export class ShareController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
     @Body() body: SharePasswordDto,
+    @GetUser() user: User,
   ) {
-    const token = await this.shareService.getShareToken(id, body.password);
+    const token = await this.shareService.getShareToken(
+      id,
+      body?.password,
+      user,
+    );
 
     this.clearShareTokenCookies(request, response);
     response.cookie(`share_${id}_token`, token, {
@@ -187,23 +192,40 @@ export class ShareController {
   private clearShareTokenCookies(request: Request, response: Response) {
     const shareTokenCookies = Object.entries(request.cookies)
       .filter(([key]) => key.startsWith("share_") && key.endsWith("_token"))
-      .map(([key, value]) => ({
-        key,
-        payload: this.jwtService.decode(value),
-      }));
+      .map(([key, value]) => {
+        let payload: unknown = null;
+        try {
+          payload = this.jwtService.decode(value);
+        } catch {
+          payload = null;
+        }
+        return { key, payload };
+      });
 
-    const expiredTokens = shareTokenCookies.filter(
-      (cookie) => cookie.payload.exp < moment().unix(),
-    );
+    const now = moment().unix();
+    const hasNumericExp = (payload: unknown): payload is { exp: number } =>
+      !!payload &&
+      typeof payload === "object" &&
+      typeof (payload as { exp: unknown }).exp === "number";
+
+    const expiredTokens = shareTokenCookies.filter((cookie) => {
+      if (!cookie.payload || typeof cookie.payload !== "object") return true;
+      if (!hasNumericExp(cookie.payload)) return false;
+      return cookie.payload.exp < now;
+    });
     const validTokens = shareTokenCookies.filter(
-      (cookie) => cookie.payload.exp >= moment().unix(),
+      (cookie) => hasNumericExp(cookie.payload) && cookie.payload.exp >= now,
     );
 
     expiredTokens.forEach((cookie) => response.clearCookie(cookie.key));
 
     if (validTokens.length > 10) {
       validTokens
-        .sort((a, b) => a.payload.exp - b.payload.exp)
+        .sort(
+          (a, b) =>
+            (a.payload as { exp: number }).exp -
+            (b.payload as { exp: number }).exp,
+        )
         .slice(0, -10)
         .forEach((cookie) => response.clearCookie(cookie.key));
     }
