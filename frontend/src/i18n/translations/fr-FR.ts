@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "Adresse email",
   "signup.input.email.placeholder": "Votre courriel",
   "signup.button.submit": "Commençons",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Vérifier le compte",
   "verify.success": "Votre compte a été vérifié avec succès ! Vous pouvez désormais vous connecter.",
