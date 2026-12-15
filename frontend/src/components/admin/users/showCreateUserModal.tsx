@@ -194,7 +194,11 @@ const Body = ({
                 getUsers();
                 modals.closeAll();
               })
-              .catch(toast.axiosError);
+              .catch((error) => {
+                // The user is kept if only the invitation e-mail failed
+                getUsers();
+                toast.axiosError(error);
+              });
           },
           (errors) => {
             if (errors.username || errors.email || errors.password) {

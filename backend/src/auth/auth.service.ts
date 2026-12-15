@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   forwardRef,
   Inject,
@@ -9,14 +10,17 @@ import {
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 import { Prisma, User } from "@prisma/client";
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
 import * as argon from "argon2";
 import { Request, Response } from "express";
 import * as moment from "moment";
 import { I18nService } from "nestjs-i18n";
 import { ConfigService } from "src/config/config.service";
 import { EmailService } from "src/email/email.service";
-import { PrismaService } from "src/prisma/prisma.service";
+import {
+  IS_POSTGRESQL,
+  PrismaClientKnownRequestError,
+  PrismaService,
+} from "src/prisma/prisma.service";
 import { OAuthService } from "../oauth/oauth.service";
 import { GenericOidcProvider } from "../oauth/provider/genericOidc.provider";
 import { UserSevice } from "../user/user.service";
@@ -57,49 +61,58 @@ export class AuthService {
     }
 
     const hash = dto.password ? await argon.hash(dto.password) : null;
-    try {
-      return await this.prisma.$transaction(async (tx) => {
-        const adminExists =
-          (await tx.user.count({ where: { isAdmin: true } })) > 0;
-        const shouldBeAdmin =
-          isAdmin ?? (!adminExists && (await tx.user.count()) === 0);
-        const needsVerification =
-          !shouldBeAdmin && !skipVerification && enableEmailVerification;
-
-        const user = await tx.user.create({
-          data: {
-            displayName: dto.displayName?.trim() || null,
-            email,
-            username: dto.username,
-            password: hash,
-            isAdmin: shouldBeAdmin,
-            isActivated: !needsVerification,
-            activationToken: needsVerification ? crypto.randomUUID() : null,
-            activationTokenExpiresAt: needsVerification
-              ? moment().add(1, "day").toDate()
-              : null,
-          },
-        });
-
-        if (user.activationToken) {
-          await this.emailService.sendVerificationEmail(
-            user.email,
-            user.activationToken,
-            user.displayName || user.username,
-          );
-          return { verificationRequired: true };
-        }
-
-        const { refreshToken, refreshTokenId } = await this.createRefreshToken(
-          user.id,
-          undefined,
-          tx,
-        );
-        const accessToken = await this.createAccessToken(user, refreshTokenId);
-
-        this.logger.log(`User ${user.email} signed up from IP ${ip}`);
-        return { accessToken, refreshToken, user };
+    const createUser = (
+      prisma: Prisma.TransactionClient,
+      shouldBeAdmin: boolean,
+    ) => {
+      const needsVerification =
+        !shouldBeAdmin && !skipVerification && enableEmailVerification;
+      return prisma.user.create({
+        data: {
+          displayName: dto.displayName?.trim() || null,
+          email,
+          username: dto.username,
+          password: hash,
+          isAdmin: shouldBeAdmin,
+          isActivated: !needsVerification,
+          activationToken: needsVerification ? crypto.randomUUID() : null,
+          activationTokenExpiresAt: needsVerification
+            ? moment().add(1, "day").toDate()
+            : null,
+          refreshTokens: needsVerification
+            ? undefined
+            : { create: this.getRefreshTokenData() },
+        },
+        include: { refreshTokens: true },
       });
+    };
+
+    let user: Awaited<ReturnType<typeof createUser>>;
+    try {
+      if (isAdmin === undefined && (await this.prisma.user.count()) === 0) {
+        // The first user becomes admin. SQLite serialises transactions,
+        // PostgreSQL does not: only the sign-up holding this lock may create
+        // the first user. Concurrent ones are asked to retry rather than
+        // wait, so they cannot take its place if it fails.
+        user = await this.prisma.$transaction(
+          async (tx) => {
+            const locked =
+              !IS_POSTGRESQL ||
+              (
+                await tx.$queryRaw<{ locked: boolean }[]>`
+                SELECT pg_try_advisory_xact_lock(hashtext('pingvin-share:sign-up')) AS locked`
+              )[0].locked;
+            if (!locked) {
+              throw new ConflictException(this.i18n.t("auth.signUpInProgress"));
+            }
+            return createUser(tx, (await tx.user.count()) === 0);
+          },
+          // Concurrent sign-ups on an empty database all take this path
+          { maxWait: 10_000 },
+        );
+      } else {
+        user = await createUser(this.prisma, isAdmin ?? false);
+      }
     } catch (e) {
       if (e instanceof PrismaClientKnownRequestError) {
         if (e.code == "P2002") {
@@ -111,7 +124,34 @@ export class AuthService {
           );
         }
       }
+      throw e;
     }
+
+    if (user.activationToken) {
+      // Send the e-mail after the transaction, so a slow mail server does not
+      // keep it open, and remove the user again if it cannot be sent
+      try {
+        await this.emailService.sendVerificationEmail(
+          user.email,
+          user.activationToken,
+          user.displayName || user.username,
+        );
+      } catch (e) {
+        // Unless the account changed in the meantime, e.g. through a resend
+        await this.prisma.user.deleteMany({
+          where: { id: user.id, updatedAt: user.updatedAt },
+        });
+        throw e;
+      }
+      return { verificationRequired: true };
+    }
+
+    const [{ id: refreshTokenId, token: refreshToken }] = user.refreshTokens;
+    delete user.refreshTokens;
+    const accessToken = await this.createAccessToken(user, refreshTokenId);
+
+    this.logger.log(`User ${user.email} signed up from IP ${ip}`);
+    return { accessToken, refreshToken, user };
   }
 
   async signIn(dto: AuthSignInDTO, ip: string) {
@@ -306,24 +346,33 @@ export class AuthService {
       throw new BadRequestException(this.i18n.t("auth.userAlreadyActivated"));
     }
 
-    const activationToken = crypto.randomUUID();
-    const activationTokenExpiresAt = moment().add(1, "day").toDate();
-
-    await this.prisma.$transaction(async (tx) => {
-      await tx.user.update({
-        where: { id: user.id },
+    // Resend the current link while it is valid, so a failed send does not
+    // invalidate it, and only replace an expired one
+    let activationToken = user.activationToken;
+    if (!activationToken || user.activationTokenExpiresAt <= new Date()) {
+      activationToken = crypto.randomUUID();
+      const { count } = await this.prisma.user.updateMany({
+        where: { id: user.id, activationToken: user.activationToken },
         data: {
           activationToken,
-          activationTokenExpiresAt,
+          activationTokenExpiresAt: moment().add(1, "day").toDate(),
         },
       });
+      if (count === 0) {
+        // A concurrent request replaced it first: send that link instead
+        const current = await this.prisma.user.findUnique({
+          where: { id: user.id },
+        });
+        if (!current || current.isActivated) return;
+        activationToken = current.activationToken;
+      }
+    }
 
-      await this.emailService.sendVerificationEmail(
-        user.email,
-        activationToken,
-        user.displayName || user.username,
-      );
-    });
+    await this.emailService.sendVerificationEmail(
+      user.email,
+      activationToken,
+      user.displayName || user.username,
+    );
   }
 
   async updatePassword(user: User, newPassword: string, oldPassword?: string) {
@@ -453,18 +502,21 @@ export class AuthService {
     tx?: Prisma.TransactionClient,
   ) {
     const prisma = tx || this.prisma;
-    const sessionDuration = this.config.get("security.sessionDuration");
     const { id, token } = await prisma.refreshToken.create({
-      data: {
-        userId,
-        expiresAt: moment()
-          .add(sessionDuration.value, sessionDuration.unit)
-          .toDate(),
-        oauthIDToken: idToken,
-      },
+      data: { userId, ...this.getRefreshTokenData(idToken) },
     });
 
     return { refreshTokenId: id, refreshToken: token };
+  }
+
+  private getRefreshTokenData(idToken?: string) {
+    const sessionDuration = this.config.get("security.sessionDuration");
+    return {
+      expiresAt: moment()
+        .add(sessionDuration.value, sessionDuration.unit)
+        .toDate(),
+      oauthIDToken: idToken,
+    };
   }
 
   async createLoginToken(userId: string) {

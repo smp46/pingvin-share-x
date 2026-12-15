@@ -682,28 +682,25 @@ export class ShareService {
   }
 
   async handleViewCount(id: string, maxViews?: number) {
-    await this.prisma.$transaction(async (tx) => {
-      const share = await tx.share.findUnique({
-        where: { id },
-        select: { views: true },
-      });
-
-      if (!share) {
-        throw new NotFoundException(this.i18n.t("share.notFound"));
-      }
-
-      if (maxViews && share.views >= maxViews) {
-        throw new ForbiddenException(
-          this.i18n.t("share.maxViewsExceeded"),
-          "share_max_views_exceeded",
-        );
-      } else {
-        await tx.share.update({
-          where: { id },
-          data: { views: { increment: 1 } },
-        });
-      }
+    // A single conditional update, so the limit holds under concurrent
+    // requests without keeping a transaction open
+    const { count } = await this.prisma.share.updateMany({
+      where: { id, ...(maxViews && { views: { lt: maxViews } }) },
+      data: { views: { increment: 1 } },
     });
+    if (count > 0) return;
+
+    const share = await this.prisma.share.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!share) {
+      throw new NotFoundException(this.i18n.t("share.notFound"));
+    }
+    throw new ForbiddenException(
+      this.i18n.t("share.maxViewsExceeded"),
+      "share_max_views_exceeded",
+    );
   }
 
   async getShareToken(shareId: string, password: string) {
