@@ -1,0 +1,7 @@
+{
+  "notFound": "Token de partilha inversa não encontrado",
+  "maxShareSizeExceeded": "O tamanho máximo da partilha não pode ser superior a {maxSize} bytes.",
+  "tokenInUse": "O token de partilha inversa já está em utilização",
+  "notAllowedToCreate": "Não tem permissão para criar partilhas inversas",
+  "maxReverseSharesExceeded": "Limite máximo de partilhas inversas ativas ({max}) atingido"
+}

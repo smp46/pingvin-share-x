@@ -1,0 +1,5 @@
+{
+  "usernamePattern": "O nome de utilizador só pode conter letras, números, pontos e sublinhados",
+  "idPattern": "O ID só pode conter letras, números, sublinhados e hífenes",
+  "namePattern": "O nome só pode conter letras, espaços, vírgulas, pontos finais, apóstrofos ou hífenes"
+}

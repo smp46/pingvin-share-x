@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "URL máy chủ LDAP chưa được xác định",
   "bindFailed": "không thể liên kết với người dùng mặc định",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Không thể bind với người dùng mặc định: {error}",
+  "emptyPassword": "Xác thực cho tên đăng nhập {username} thất bại. Mật khẩu trống.",
+  "invalidUsernamePattern": "Tên đăng nhập {username} không khớp với mẫu tên đăng nhập. Xác thực thất bại.",
+  "tooManyUsersFound": "Xác thực cho tên đăng nhập {username} thất bại. Tìm thấy quá nhiều người dùng với truy vấn {searchQuery}",
+  "noUserFound": "Xác thực cho tên đăng nhập {username} thất bại. Không tìm thấy người dùng với truy vấn {searchQuery}",
+  "tryingToAuthenticate": "Đang thử xác thực {username} với người dùng LDAP {dn}",
+  "invalidCredentials": "Xác thực {username} với {dn} thất bại. Thông tin đăng nhập không hợp lệ.",
+  "userBindFailure": "Lỗi bind người dùng: {error}",
+  "connectError": "Lỗi kết nối: {error}"
 }

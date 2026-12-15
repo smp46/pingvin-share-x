@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "عنوان URL لخادم LDAP غير محدد",
   "bindFailed": "فشل الارتباط بالمستخدم الافتراضي",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "فشل الربط بالمستخدم الافتراضي: {error}",
+  "emptyPassword": "فشلت المصادقة لاسم المستخدم {username}. كلمة السر فارغة.",
+  "invalidUsernamePattern": "اسم المستخدم {username} لا يطابق نمط اسم المستخدم. فشلت المصادقة.",
+  "tooManyUsersFound": "فشلت المصادقة لاسم المستخدم {username}. تم العثور على عدد كبير جدًا من المستخدمين باستخدام الاستعلام {searchQuery}",
+  "noUserFound": "فشلت المصادقة لاسم المستخدم {username}. لم يتم العثور على مستخدم باستخدام الاستعلام {searchQuery}",
+  "tryingToAuthenticate": "جارٍ محاولة مصادقة {username} مقابل مستخدم LDAP {dn}",
+  "invalidCredentials": "فشلت مصادقة {username} مقابل {dn}. بيانات الاعتماد غير صالحة.",
+  "userBindFailure": "فشل ربط المستخدم: {error}",
+  "connectError": "خطأ في الاتصال: {error}"
 }

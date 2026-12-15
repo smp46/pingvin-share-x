@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "L'URL du serveur LDAP n'est pas définie",
   "bindFailed": "Échec de la liaison à l'utilisateur par défaut",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Échec de la liaison à l'utilisateur par défaut : {error}",
+  "emptyPassword": "Échec de l'authentification pour le nom d'utilisateur {username}. Mot de passe vide.",
+  "invalidUsernamePattern": "Le nom d'utilisateur {username} ne correspond pas au modèle attendu. Échec de l'authentification.",
+  "tooManyUsersFound": "Échec de l'authentification pour le nom d'utilisateur {username}. Trop d'utilisateurs trouvés avec la requête {searchQuery}",
+  "noUserFound": "Échec de l'authentification pour le nom d'utilisateur {username}. Aucun utilisateur trouvé avec la requête {searchQuery}",
+  "tryingToAuthenticate": "Tentative d'authentification de {username} auprès de l'utilisateur LDAP {dn}",
+  "invalidCredentials": "Échec de l'authentification de {username} auprès de {dn}. Identifiants invalides.",
+  "userBindFailure": "Échec de la liaison de l'utilisateur : {error}",
+  "connectError": "Erreur de connexion : {error}"
 }

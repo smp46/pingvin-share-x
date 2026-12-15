@@ -1,0 +1,13 @@
+{
+  "urlNotDefined": "O URL do servidor LDAP não está definido",
+  "bindFailed": "falha ao associar ao utilizador predefinido",
+  "defaultUserBindFailed": "Falha ao associar ao utilizador predefinido: {error}",
+  "emptyPassword": "A autenticação para o nome de utilizador {username} falhou. Palavra-passe vazia.",
+  "invalidUsernamePattern": "O nome de utilizador {username} não corresponde ao padrão de nome de utilizador. A autenticação falhou.",
+  "tooManyUsersFound": "A autenticação para o nome de utilizador {username} falhou. Demasiados utilizadores encontrados com a consulta {searchQuery}",
+  "noUserFound": "A autenticação para o nome de utilizador {username} falhou. Nenhum utilizador encontrado com a consulta {searchQuery}",
+  "tryingToAuthenticate": "A tentar autenticar {username} com o utilizador LDAP {dn}",
+  "invalidCredentials": "Falha ao autenticar {username} com {dn}. Credenciais inválidas.",
+  "userBindFailure": "Falha na associação do utilizador: {error}",
+  "connectError": "Erro de ligação: {error}"
+}

@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAP-server-URL er ikke defineret",
   "bindFailed": "kunne ikke binde til standardbruger",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Kunne ikke binde til standardbruger: {error}",
+  "emptyPassword": "Godkendelse for brugernavn {username} mislykkedes. Tom adgangskode.",
+  "invalidUsernamePattern": "Brugernavn {username} matcher ikke brugernavnsmønsteret. Godkendelse mislykkedes.",
+  "tooManyUsersFound": "Godkendelse for brugernavn {username} mislykkedes. For mange brugere fundet med forespørgslen {searchQuery}",
+  "noUserFound": "Godkendelse for brugernavn {username} mislykkedes. Ingen bruger fundet med forespørgslen {searchQuery}",
+  "tryingToAuthenticate": "Forsøger at godkende {username} mod LDAP-bruger {dn}",
+  "invalidCredentials": "Kunne ikke godkende {username} mod {dn}. Ugyldige legitimationsoplysninger.",
+  "userBindFailure": "Fejl ved brugerbinding: {error}",
+  "connectError": "Forbindelsesfejl: {error}"
 }

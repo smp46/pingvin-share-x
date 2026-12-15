@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "Η διεύθυνση URL του διακομιστή LDAP δεν έχει οριστεί",
   "bindFailed": "αποτυχία σύνδεσης με τον προεπιλεγμένο χρήστη",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Αποτυχία σύνδεσης (bind) με τον προεπιλεγμένο χρήστη: {error}",
+  "emptyPassword": "Ο έλεγχος ταυτότητας για το όνομα χρήστη {username} απέτυχε. Κενός κωδικός πρόσβασης.",
+  "invalidUsernamePattern": "Το όνομα χρήστη {username} δεν ταιριάζει με το μοτίβο ονόματος χρήστη. Ο έλεγχος ταυτότητας απέτυχε.",
+  "tooManyUsersFound": "Ο έλεγχος ταυτότητας για το όνομα χρήστη {username} απέτυχε. Βρέθηκαν πάρα πολλοί χρήστες με το ερώτημα {searchQuery}",
+  "noUserFound": "Ο έλεγχος ταυτότητας για το όνομα χρήστη {username} απέτυχε. Δεν βρέθηκε χρήστης με το ερώτημα {searchQuery}",
+  "tryingToAuthenticate": "Προσπάθεια ελέγχου ταυτότητας του {username} έναντι του χρήστη LDAP {dn}",
+  "invalidCredentials": "Αποτυχία ελέγχου ταυτότητας του {username} έναντι του {dn}. Μη έγκυρα διαπιστευτήρια.",
+  "userBindFailure": "Αποτυχία σύνδεσης (bind) χρήστη: {error}",
+  "connectError": "Σφάλμα σύνδεσης: {error}"
 }

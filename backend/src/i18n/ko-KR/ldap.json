@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAP 서버 URL이 정의되지 않았습니다",
   "bindFailed": "기본 사용자에 바인드하지 못했습니다",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "기본 사용자로 바인딩하지 못했습니다: {error}",
+  "emptyPassword": "사용자 {username}의 인증에 실패했습니다. 비밀번호가 비어 있습니다.",
+  "invalidUsernamePattern": "사용자 이름 {username}이 지정된 패턴과 일치하지 않습니다. 인증에 실패했습니다.",
+  "tooManyUsersFound": "사용자 {username}의 인증에 실패했습니다. 검색 쿼리 {searchQuery}에 일치하는 사용자가 너무 많습니다",
+  "noUserFound": "사용자 {username}의 인증에 실패했습니다. 검색 쿼리 {searchQuery}에 일치하는 사용자가 없습니다",
+  "tryingToAuthenticate": "LDAP 사용자 {dn}을 대상으로 {username}의 인증을 시도합니다",
+  "invalidCredentials": "{dn}을 대상으로 한 {username}의 인증에 실패했습니다. 인증 정보가 올바르지 않습니다.",
+  "userBindFailure": "사용자 바인딩 실패: {error}",
+  "connectError": "연결 오류: {error}"
 }
