@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "E-mail",
   "signup.input.email.placeholder": "Váš e-mail",
   "signup.button.submit": "Pojďme na to",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "Uživatelské jméno může obsahovat pouze písmena, číslice, tečky a podtržítka",
   // /auth/verify
   "verify.title": "Ověřit účet",
   "verify.success": "Váš účet byl úspěšně ověřen! Nyní se můžete přihlásit.",
