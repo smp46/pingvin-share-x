@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "E-post",
   "signup.input.email.placeholder": "E-postadressa di",
   "signup.button.submit": "La oss kome i gang",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "Brukarnamn kan berre innehalde bokstavar, tal, punktum og understrekar",
   // /auth/verify
   "verify.title": "Verifiser konto",
   "verify.success": "Kontoen din har vorte verifisert! Du kan no logge inn.",
