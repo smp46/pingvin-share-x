@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "E-post",
   "signup.input.email.placeholder": "Sinu e-post",
   "signup.button.submit": "Alustame",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "Kasutajanimi võib sisaldada ainult tähti, numbreid, punkte ja allkriipse",
   // /auth/verify
   "verify.title": "Konto kinnitamine",
   "verify.success": "Sinu konto on edukalt kinnitatud! Saad nüüd sisse logida.",
