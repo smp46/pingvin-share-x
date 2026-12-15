@@ -583,8 +583,9 @@ export class ShareService {
       body.security.maxViews !== undefined
         ? body.security.maxViews
         : currentSecurity?.maxViews;
+    const isRestricted = !!currentSecurity?.restrictToRecipients;
 
-    if (!nextPassword && !nextMaxViews) {
+    if (!nextPassword && !nextMaxViews && !isRestricted) {
       if (currentSecurity) {
         await this.prisma.shareSecurity.delete({ where: { shareId } });
       }
