@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "E-pošta",
   "signup.input.email.placeholder": "Vaš e-poštni naslov",
   "signup.button.submit": "Pa začnimo",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Preverjanje računa",
   "verify.success": "Vaš račun je bil uspešno preverjen! Zdaj se lahko prijavite.",
