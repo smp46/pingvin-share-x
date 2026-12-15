@@ -61,7 +61,7 @@ export default {
   "signup.input.email": "Имейл",
   "signup.input.email.placeholder": "Вашият имейл",
   "signup.button.submit": "Да започваме",
-  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
+  "signup.error.username-invalid": "Потребителското име може да съдържа само букви, цифри, точки и долни черти",
   // /auth/verify
   "verify.title": "Потвърждаване на акаунта",
   "verify.success": "Акаунтът Ви беше потвърден успешно! Сега можете да влезете.",
