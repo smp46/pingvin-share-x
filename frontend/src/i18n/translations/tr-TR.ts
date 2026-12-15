@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "E-posta",
   "signup.input.email.placeholder": "E-postanız",
   "signup.button.submit": "Hadi başlayalım",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "Hesabı Doğrula",
   "verify.success": "Hesabınız başarıyla doğrulandı! Artık giriş yapabilirsiniz.",
