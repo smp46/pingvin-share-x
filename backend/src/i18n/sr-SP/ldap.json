@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "URL LDAP сервера није дефинисан",
   "bindFailed": "повезивање са подразумеваним корисником није успело",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Неуспешно повезивање са подразумеваним корисником: {error}",
+  "emptyPassword": "Аутентификација за корисничко име {username} није успела. Празна лозинка.",
+  "invalidUsernamePattern": "Корисничко име {username} не одговара обрасцу корисничког имена. Аутентификација није успела.",
+  "tooManyUsersFound": "Аутентификација за корисничко име {username} није успела. Пронађено је превише корисника за упит {searchQuery}",
+  "noUserFound": "Аутентификација за корисничко име {username} није успела. Ниједан корисник није пронађен за упит {searchQuery}",
+  "tryingToAuthenticate": "Покушај аутентификације корисника {username} према LDAP кориснику {dn}",
+  "invalidCredentials": "Неуспешна аутентификација корисника {username} према {dn}. Неважећи акредитиви.",
+  "userBindFailure": "Неуспешно повезивање корисника: {error}",
+  "connectError": "Грешка при повезивању: {error}"
 }

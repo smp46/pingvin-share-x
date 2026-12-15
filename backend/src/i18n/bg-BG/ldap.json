@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "URL адресът на LDAP сървъра не е дефиниран",
   "bindFailed": "неуспешно свързване с потребителя по подразбиране",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Неуспешно свързване към потребителя по подразбиране: {error}",
+  "emptyPassword": "Неуспешна автентикация за потребителско име {username}. Празна парола.",
+  "invalidUsernamePattern": "Потребителското име {username} не съответства на шаблона за потребителско име. Автентикацията е неуспешна.",
+  "tooManyUsersFound": "Неуспешна автентикация за потребителско име {username}. Намерени са твърде много потребители при заявка {searchQuery}",
+  "noUserFound": "Неуспешна автентикация за потребителско име {username}. Не е намерен потребител при заявка {searchQuery}",
+  "tryingToAuthenticate": "Опит за автентикация на {username} спрямо LDAP потребител {dn}",
+  "invalidCredentials": "Неуспешна автентикация на {username} спрямо {dn}. Невалидни данни за достъп.",
+  "userBindFailure": "Неуспешно свързване на потребителя: {error}",
+  "connectError": "Грешка при свързване: {error}"
 }

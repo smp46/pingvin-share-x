@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "URL-адресу сервера LDAP не визначено",
   "bindFailed": "не вдалося прив'язатися до користувача за замовчуванням",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Не вдалося виконати прив'язку до користувача за замовчуванням: {error}",
+  "emptyPassword": "Не вдалося автентифікувати користувача {username}. Порожній пароль.",
+  "invalidUsernamePattern": "Ім'я користувача {username} не відповідає шаблону. Помилка автентифікації.",
+  "tooManyUsersFound": "Не вдалося автентифікувати користувача {username}. Знайдено забагато користувачів за запитом {searchQuery}",
+  "noUserFound": "Не вдалося автентифікувати користувача {username}. Користувача не знайдено за запитом {searchQuery}",
+  "tryingToAuthenticate": "Спроба автентифікувати {username} через користувача LDAP {dn}",
+  "invalidCredentials": "Не вдалося автентифікувати {username} через {dn}. Невірні облікові дані.",
+  "userBindFailure": "Помилка прив'язки користувача: {error}",
+  "connectError": "Помилка підключення: {error}"
 }

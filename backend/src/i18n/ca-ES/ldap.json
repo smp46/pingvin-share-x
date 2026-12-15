@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "La URL del servidor LDAP no està definida",
   "bindFailed": "s'ha produït un error en vincular l'usuari predeterminat",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "No s'ha pogut enllaçar amb l'usuari predeterminat: {error}",
+  "emptyPassword": "Ha fallat l'autenticació per al nom d'usuari {username}. Contrasenya buida.",
+  "invalidUsernamePattern": "El nom d'usuari {username} no coincideix amb el patró de nom d'usuari. Ha fallat l'autenticació.",
+  "tooManyUsersFound": "Ha fallat l'autenticació per al nom d'usuari {username}. S'han trobat massa usuaris amb la consulta {searchQuery}",
+  "noUserFound": "Ha fallat l'autenticació per al nom d'usuari {username}. No s'ha trobat cap usuari amb la consulta {searchQuery}",
+  "tryingToAuthenticate": "S'està intentant autenticar {username} amb l'usuari LDAP {dn}",
+  "invalidCredentials": "No s'ha pogut autenticar {username} amb {dn}. Credencials no vàlides.",
+  "userBindFailure": "Error en enllaçar l'usuari: {error}",
+  "connectError": "Error de connexió: {error}"
 }

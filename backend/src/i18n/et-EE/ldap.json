@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAP serveri URL pole määratud",
   "bindFailed": "vaikekasutajaga ühendamine ebaõnnestus",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "Vaikekasutajaga sidumine ebaõnnestus: {error}",
+  "emptyPassword": "Kasutajanime {username} autentimine ebaõnnestus. Tühi parool.",
+  "invalidUsernamePattern": "Kasutajanimi {username} ei vasta kasutajanime mustrile. Autentimine ebaõnnestus.",
+  "tooManyUsersFound": "Kasutajanime {username} autentimine ebaõnnestus. Päringuga {searchQuery} leiti liiga palju kasutajaid",
+  "noUserFound": "Kasutajanime {username} autentimine ebaõnnestus. Päringuga {searchQuery} ei leitud ühtegi kasutajat",
+  "tryingToAuthenticate": "Proovitakse autentida kasutajat {username} LDAP-kasutaja {dn} vastu",
+  "invalidCredentials": "Kasutaja {username} autentimine kasutaja {dn} vastu ebaõnnestus. Vigased sisselogimisandmed.",
+  "userBindFailure": "Kasutaja sidumise viga: {error}",
+  "connectError": "Ühenduse viga: {error}"
 }

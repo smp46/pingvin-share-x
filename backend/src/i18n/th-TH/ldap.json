@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "ไม่ได้ระบุ URL ของเซิร์ฟเวอร์ LDAP",
   "bindFailed": "ไม่สามารถเชื่อมต่อกับผู้ใช้เริ่มต้นได้",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "ไม่สามารถเชื่อมต่อกับผู้ใช้เริ่มต้นได้: {error}",
+  "emptyPassword": "การยืนยันตัวตนสำหรับชื่อผู้ใช้ {username} ล้มเหลว รหัสผ่านว่างเปล่า",
+  "invalidUsernamePattern": "ชื่อผู้ใช้ {username} ไม่ตรงกับรูปแบบชื่อผู้ใช้ การยืนยันตัวตนล้มเหลว",
+  "tooManyUsersFound": "การยืนยันตัวตนสำหรับชื่อผู้ใช้ {username} ล้มเหลว พบผู้ใช้มากเกินไปจากคำค้นหา {searchQuery}",
+  "noUserFound": "การยืนยันตัวตนสำหรับชื่อผู้ใช้ {username} ล้มเหลว ไม่พบผู้ใช้จากคำค้นหา {searchQuery}",
+  "tryingToAuthenticate": "กำลังพยายามยืนยันตัวตน {username} กับผู้ใช้ LDAP {dn}",
+  "invalidCredentials": "การยืนยันตัวตน {username} กับ {dn} ล้มเหลว ข้อมูลรับรองไม่ถูกต้อง",
+  "userBindFailure": "การเชื่อมต่อผู้ใช้ล้มเหลว: {error}",
+  "connectError": "ข้อผิดพลาดในการเชื่อมต่อ: {error}"
 }

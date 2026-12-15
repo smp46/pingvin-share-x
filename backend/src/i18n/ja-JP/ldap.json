@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "LDAPサーバーのURLが定義されていません",
   "bindFailed": "デフォルトユーザーへのバインドに失敗しました",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "デフォルトユーザーへのバインドに失敗しました: {error}",
+  "emptyPassword": "ユーザー名 {username} の認証に失敗しました。パスワードが空です。",
+  "invalidUsernamePattern": "ユーザー名 {username} がユーザー名パターンと一致しません。認証に失敗しました。",
+  "tooManyUsersFound": "ユーザー名 {username} の認証に失敗しました。クエリ {searchQuery} で複数のユーザーが見つかりました。",
+  "noUserFound": "ユーザー名 {username} の認証に失敗しました。クエリ {searchQuery} でユーザーが見つかりませんでした。",
+  "tryingToAuthenticate": "LDAPユーザー {dn} に対して {username} の認証を試行しています",
+  "invalidCredentials": "{dn} に対する {username} の認証に失敗しました。認証情報が無効です。",
+  "userBindFailure": "ユーザーのバインドに失敗しました: {error}",
+  "connectError": "接続エラー: {error}"
 }
