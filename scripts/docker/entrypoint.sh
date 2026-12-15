@@ -29,7 +29,8 @@ esac
 
 # Run the backend server. Exit if it fails, for example when the database is
 # not reachable yet, so that the container restart policy can retry
-cd backend && ./node_modules/.bin/prisma migrate deploy --schema "$PRISMA_SCHEMA" && node dist/prisma/seed/config.seed.js && node dist/src/main || exit 1
+# Migrations and the seed skip a connection pooler when DIRECT_DATABASE_URL is set
+cd backend && (if [ -n "$DIRECT_DATABASE_URL" ]; then export DATABASE_URL="$DIRECT_DATABASE_URL"; fi; ./node_modules/.bin/prisma migrate deploy --schema "$PRISMA_SCHEMA" && node dist/prisma/seed/config.seed.js) && node dist/src/main || exit 1
 
 # Wait for all processes to finish
 wait -n
