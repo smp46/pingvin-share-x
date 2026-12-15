@@ -61,6 +61,7 @@ export default {
   "signup.input.email": "อีเมล",
   "signup.input.email.placeholder": "อีเมลของคุณ",
   "signup.button.submit": "เริ่มต้นกัน",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
   // /auth/verify
   "verify.title": "ยืนยันบัญชี",
   "verify.success": "บัญชีของคุณได้รับการยืนยันเรียบร้อยแล้ว! ตอนนี้คุณสามารถเข้าสู่ระบบได้แล้ว",
