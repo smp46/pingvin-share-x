@@ -335,8 +335,8 @@ function App({ Component, pageProps }: AppProps) {
                 <UserContext.Provider
                   value={{
                     user,
-                    refreshUser: async () => {
-                      const user = await userService.getCurrentUser();
+                    refreshUser: async (options) => {
+                      const user = await userService.getCurrentUser(options);
                       setUser(user);
                       return user;
                     },

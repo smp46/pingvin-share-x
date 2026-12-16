@@ -1,3 +1,4 @@
+import { isAxiosError } from "axios";
 import {
   CreateUser,
   CurrentUser,
@@ -31,12 +32,20 @@ const removeCurrentUser = async () => {
   await api.delete("/users/me");
 };
 
-const getCurrentUser = async (): Promise<CurrentUser | null> => {
+const getCurrentUser = async ({
+  throwOnError = false,
+} = {}): Promise<CurrentUser | null> => {
   try {
     await authService.refreshAccessToken();
     return (await api.get("users/me")).data;
-  } catch {
-    return null;
+  } catch (error) {
+    if (
+      !throwOnError ||
+      (isAxiosError(error) && error.response?.status === 401)
+    ) {
+      return null;
+    }
+    throw error;
   }
 };
 

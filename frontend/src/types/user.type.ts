@@ -54,7 +54,9 @@ export type CurrentUser = User & {};
 
 export type UserHook = {
   user: CurrentUser | null;
-  refreshUser: () => Promise<CurrentUser | null>;
+  refreshUser: (options?: {
+    throwOnError?: boolean;
+  }) => Promise<CurrentUser | null>;
 };
 
 export default User;

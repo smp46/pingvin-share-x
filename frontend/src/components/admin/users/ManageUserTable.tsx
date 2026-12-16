@@ -110,10 +110,10 @@ const ManageUserTable = ({
                                 modals,
                                 user,
                                 async () => {
-                                  if (user.id === currentUser?.id) {
-                                    await refreshUser();
-                                  }
                                   getUsers();
+                                  if (user.id === currentUser?.id) {
+                                    await refreshUser({ throwOnError: true });
+                                  }
                                 },
                                 customPasswordPolicy,
                               )
