@@ -35,11 +35,18 @@ import CustomUrlInput from "../../share/CustomUrlInput";
 import PasswordFieldWithGenerateButton from "../../field/PasswordFieldWithGenerateButton";
 import { PasswordGeneratorConfig } from "../../../types/password.type";
 import { generatePassword } from "../../../utils/crypto.util";
+import recentRecipients from "../../../utils/recentRecipients.util";
+
+// Email addresses are matched case-insensitively, so "Person@Example.com"
+// and "person@example.com" are treated as the same recipient.
+const hasRecipient = (recipients: string[], email: string) =>
+  recipients.some((r) => r.toLowerCase() === email.toLowerCase());
 
 const showCreateUploadModal = (
   modals: ModalsContextProps,
   options: {
     isUserSignedIn: boolean;
+    userId?: string;
     isReverseShare: boolean;
     appUrl: string;
     defaultAppUrl: string;
@@ -107,6 +114,7 @@ const CreateUploadModalBody = ({
   uploadCallback: (createShare: CreateShare, files: FileUpload[]) => void;
   options: {
     isUserSignedIn: boolean;
+    userId?: string;
     isReverseShare: boolean;
     appUrl: string;
     defaultAppUrl: string;
@@ -127,6 +135,9 @@ const CreateUploadModalBody = ({
 
   const [showNotSignedInAlert, setShowNotSignedInAlert] = useState(true);
   const [emailSearch, setEmailSearch] = useState("");
+  const [savedRecipients] = useState(() =>
+    recentRecipients.get(options.userId),
+  );
   const [accordionValue, setAccordionValue] = useState<string | null>(
     options.preFillPasswordEnabled ? "security" : null,
   );
@@ -227,6 +238,8 @@ const CreateUploadModalBody = ({
         );
         return;
       }
+
+      recentRecipients.add(options.userId, values.recipients);
 
       uploadCallback(
         {
@@ -391,7 +404,12 @@ const CreateUploadModalBody = ({
                 </Accordion.Control>
                 <Accordion.Panel>
                   <MultiSelect
-                    data={form.values.recipients}
+                    data={[
+                      ...form.values.recipients,
+                      ...savedRecipients.filter(
+                        (r) => !hasRecipient(form.values.recipients, r),
+                      ),
+                    ]}
                     placeholder={t("upload.modal.accordion.email.placeholder")}
                     searchable
                     creatable
@@ -400,6 +418,15 @@ const CreateUploadModalBody = ({
                     searchValue={emailSearch}
                     onSearchChange={setEmailSearch}
                     getCreateLabel={(query) => `+ ${query}`}
+                    // Don't offer "+ address" for an address that is already
+                    // selected or suggested with different capitalisation.
+                    shouldCreate={(query) =>
+                      !!query.trim() &&
+                      !hasRecipient(
+                        [...form.values.recipients, ...savedRecipients],
+                        query.trim(),
+                      )
+                    }
                     onCreate={(query) => {
                       if (!query.match(/^\S+@\S+\.\S+$/)) {
                         form.setFieldError(
@@ -409,12 +436,16 @@ const CreateUploadModalBody = ({
                         return undefined;
                       }
                       form.setFieldError("recipients", null);
-                      const newRecipients = form.values.recipients.includes(
+                      // Already added with different capitalisation: don't
+                      // add it again (returning nothing stops MultiSelect too).
+                      if (hasRecipient(form.values.recipients, query)) {
+                        setEmailSearch("");
+                        return undefined;
+                      }
+                      form.setFieldValue("recipients", [
+                        ...form.values.recipients,
                         query,
-                      )
-                        ? form.values.recipients
-                        : [...form.values.recipients, query];
-                      form.setFieldValue("recipients", newRecipients);
+                      ]);
                       return query;
                     }}
                     {...form.getInputProps("recipients")}
@@ -427,11 +458,16 @@ const CreateUploadModalBody = ({
                         const inputValue = emailSearch.trim();
                         if (
                           inputValue.match(/^\S+@\S+\.\S+$/) &&
-                          !form.values.recipients.includes(inputValue)
+                          !hasRecipient(form.values.recipients, inputValue)
                         ) {
+                          // Use the saved spelling if the typed address is
+                          // already in the suggestions (case-insensitively).
+                          const saved = savedRecipients.find(
+                            (r) => r.toLowerCase() === inputValue.toLowerCase(),
+                          );
                           const newRecipients = [
                             ...form.values.recipients,
-                            inputValue,
+                            saved ?? inputValue,
                           ];
                           form.setFieldValue("recipients", newRecipients);
                         }
@@ -513,6 +549,7 @@ const SimplifiedCreateUploadModalModal = ({
   uploadCallback: (createShare: CreateShare, files: FileUpload[]) => void;
   options: {
     isUserSignedIn: boolean;
+    userId?: string;
     isReverseShare: boolean;
     allowUnauthenticatedShares: boolean;
     enableEmailRecepients: boolean;
