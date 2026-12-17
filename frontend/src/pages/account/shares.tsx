@@ -36,6 +36,7 @@ import useUser from "../../hooks/user.hook";
 import useTranslate from "../../hooks/useTranslate.hook";
 import shareService from "../../services/share.service";
 import { MyShare } from "../../types/share.type";
+import { byteToHumanSizeString } from "../../utils/fileSize.util";
 import toast from "../../utils/toast.util";
 import usePasswordGeneratorConfig from "../../hooks/usePasswordGeneratorConfig.hook";
 
@@ -91,6 +92,9 @@ const MyShares = () => {
                 </th>
                 <th>
                   <FormattedMessage id="account.shares.table.name" />
+                </th>
+                <th>
+                  <FormattedMessage id="account.shares.table.size" />
                 </th>
 
                 <th>
@@ -148,6 +152,9 @@ const MyShares = () => {
                       </Group>
                     </td>
                     <td>{share.name}</td>
+                    <td style={{ whiteSpace: "nowrap" }}>
+                      {byteToHumanSizeString(share.size)}
+                    </td>
                     <td>
                       {share.security?.maxViews ? (
                         <FormattedMessage
