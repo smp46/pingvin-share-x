@@ -1,6 +1,6 @@
 export function byteToHumanSizeString(bytes: number) {
   const sizes = ["B", "KB", "MB", "GB", "TB"];
-  if (bytes == 0) return "0 Byte";
+  if (bytes == 0) return "0 B";
   const i = parseInt(Math.floor(Math.log(bytes) / Math.log(1000)).toString());
   const size = parseFloat((bytes / Math.pow(1000, i)).toFixed(1));
   return `${size} ${sizes[i]}`;
