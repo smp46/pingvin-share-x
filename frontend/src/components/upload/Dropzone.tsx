@@ -2,11 +2,13 @@ import {
   Button,
   Center,
   createStyles,
+  getDefaultZIndex,
   Group,
   Text,
   useMantineColorScheme,
 } from "@mantine/core";
 import { Dropzone as MantineDropzone } from "@mantine/dropzone";
+import { useModals } from "@mantine/modals";
 import React, { ForwardedRef, useEffect, useRef, useState } from "react";
 import { TbCloudUpload, TbFolder } from "react-icons/tb";
 import { FormattedMessage } from "react-intl";
@@ -25,6 +27,17 @@ const useStyles = createStyles((theme) => ({
   dropzone: {
     borderWidth: 1,
     paddingBottom: 50,
+  },
+
+  fullScreen: {
+    position: "fixed",
+    inset: 0,
+    zIndex: getDefaultZIndex("modal") - 1,
+    display: "grid",
+    placeItems: "center",
+    padding: theme.spacing.xl,
+    borderWidth: 3,
+    borderRadius: 0,
   },
 
   icon: {
@@ -59,15 +72,76 @@ const Dropzone = ({
   isUploading,
   maxShareSize,
   currentFilesSize = 0,
+  fullScreenOnDrag = false,
   onFilesChanged,
 }: {
   title?: string;
   isUploading: boolean;
   maxShareSize: number;
   currentFilesSize?: number;
+  fullScreenOnDrag?: boolean;
   onFilesChanged: (files: FileUpload[]) => void;
 }) => {
-  const { classes } = useStyles();
+  const { classes, cx } = useStyles();
+  const { modals } = useModals();
+  const fullScreenEnabled =
+    fullScreenOnDrag && !isUploading && modals.length === 0;
+  const [isDraggingFiles, setIsDraggingFiles] = useState(false);
+  const showFullScreen = fullScreenEnabled && isDraggingFiles;
+
+  useEffect(() => {
+    if (!fullScreenEnabled) {
+      setIsDraggingFiles(false);
+      return;
+    }
+
+    let dragDepth = 0;
+    let dragTimeout: ReturnType<typeof setTimeout>;
+    const resetDrag = () => {
+      clearTimeout(dragTimeout);
+      dragDepth = 0;
+      setIsDraggingFiles(false);
+    };
+    const refreshDrag = () => {
+      setIsDraggingFiles(true);
+      clearTimeout(dragTimeout);
+      // Some canceled external drags do not emit a final dragleave event.
+      dragTimeout = setTimeout(resetDrag, 1000);
+    };
+    const handleDragEnter = (event: DragEvent) => {
+      if (!event.dataTransfer?.types.includes("Files")) return;
+      dragDepth++;
+      refreshDrag();
+    };
+    const handleDragOver = (event: DragEvent) => {
+      if (!event.dataTransfer?.types.includes("Files")) return;
+      if (dragDepth === 0) dragDepth = 1;
+      refreshDrag();
+    };
+    const handleDragLeave = () => {
+      if (dragDepth === 0) return;
+      dragDepth--;
+      if (dragDepth === 0) resetDrag();
+    };
+
+    // Entering a child element also triggers dragenter/dragleave events.
+    window.addEventListener("dragenter", handleDragEnter, true);
+    window.addEventListener("dragover", handleDragOver, true);
+    window.addEventListener("dragleave", handleDragLeave, true);
+    window.addEventListener("drop", resetDrag, true);
+    window.addEventListener("dragend", resetDrag, true);
+    window.addEventListener("blur", resetDrag);
+
+    return () => {
+      clearTimeout(dragTimeout);
+      window.removeEventListener("dragenter", handleDragEnter, true);
+      window.removeEventListener("dragover", handleDragOver, true);
+      window.removeEventListener("dragleave", handleDragLeave, true);
+      window.removeEventListener("drop", resetDrag, true);
+      window.removeEventListener("dragend", resetDrag, true);
+      window.removeEventListener("blur", resetDrag);
+    };
+  }, [fullScreenEnabled]);
 
   useClipboardPaste({
     onFiles: onFilesChanged,
@@ -148,7 +222,9 @@ const Dropzone = ({
           });
           onFilesChanged(files);
         }}
-        className={classes.dropzone}
+        className={cx(classes.dropzone, {
+          [classes.fullScreen]: showFullScreen,
+        })}
         radius="md"
       >
         <div style={{ pointerEvents: "none" }}>
@@ -158,7 +234,13 @@ const Dropzone = ({
           <Text align="center" weight={700} size="lg" mt="xl">
             {title || <FormattedMessage id="upload.dropzone.title" />}
           </Text>
-          <Text align="center" size="sm" mt="xs" color="dimmed">
+          <Text
+            align="center"
+            size="sm"
+            mt="xs"
+            color="dimmed"
+            display={showFullScreen ? "none" : undefined}
+          >
             <span className={classes.mobileDescription}>
               <FormattedMessage
                 id={
