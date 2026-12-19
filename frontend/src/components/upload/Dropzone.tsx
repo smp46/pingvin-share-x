@@ -86,24 +86,32 @@ const Dropzone = ({
   const { modals } = useModals();
   const fullScreenEnabled =
     fullScreenOnDrag && !isUploading && modals.length === 0;
-  const [isDraggingFiles, setIsDraggingFiles] = useState(false);
-  const showFullScreen = fullScreenEnabled && isDraggingFiles;
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [dragWrapperHeight, setDragWrapperHeight] = useState<number>();
+  const wrapperMinHeight = fullScreenEnabled ? dragWrapperHeight : undefined;
+  const showFullScreen = wrapperMinHeight !== undefined;
 
   useEffect(() => {
     if (!fullScreenEnabled) {
-      setIsDraggingFiles(false);
+      setDragWrapperHeight(undefined);
       return;
     }
 
     let dragDepth = 0;
-    let dragTimeout: ReturnType<typeof setTimeout>;
+    let dragTimeout: ReturnType<typeof setTimeout> | undefined;
     const resetDrag = () => {
       clearTimeout(dragTimeout);
+      dragTimeout = undefined;
       dragDepth = 0;
-      setIsDraggingFiles(false);
+      setDragWrapperHeight(undefined);
     };
     const refreshDrag = () => {
-      setIsDraggingFiles(true);
+      if (dragTimeout === undefined) {
+        // Keep the wrapper in the document flow when the dropzone becomes fixed.
+        setDragWrapperHeight(
+          wrapperRef.current?.getBoundingClientRect().height,
+        );
+      }
       clearTimeout(dragTimeout);
       // Some canceled external drags do not emit a final dragleave event.
       dragTimeout = setTimeout(resetDrag, 1000);
@@ -196,7 +204,11 @@ const Dropzone = ({
   }
 
   return (
-    <div className={classes.wrapper}>
+    <div
+      className={classes.wrapper}
+      ref={wrapperRef}
+      style={{ minHeight: wrapperMinHeight }}
+    >
       <input
         type="file"
         ref={folderInputRef}
