@@ -12,6 +12,7 @@ import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { TbAlertTriangle, TbExternalLink } from "react-icons/tb";
 import analyticsService from "../../services/analytics.service";
+import toast from "../../utils/toast.util";
 import AnalyticsConsentCard from "./AnalyticsConsentCard";
 
 export interface AdminNotice {
@@ -31,21 +32,28 @@ export default function AdminNoticeModal({ notice, onDismiss }: Props) {
   const intl = useIntl();
   const [confirmed, setConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [closing, setClosing] = useState(false);
 
   if (!notice) return null;
 
   if (notice.component === "analytics-consent") {
+    const locked = saving || closing;
     // Closing = "No thanks", except in YAML mode where consent is not editable.
     const handleClose = async () => {
+      if (locked) return;
+      setClosing(true);
       try {
         const status = await analyticsService.getStatus();
         if (status.configSource !== "yaml" && !status.disabledByEnv) {
           await analyticsService.setConsent(false);
         }
-      } catch {
-        // dismiss anyway
+        await onDismiss(notice.id);
+      } catch (e) {
+        toast.axiosError(e);
+      } finally {
+        setClosing(false);
       }
-      await onDismiss(notice.id);
     };
 
     return (
@@ -54,6 +62,7 @@ export default function AdminNoticeModal({ notice, onDismiss }: Props) {
         onClose={handleClose}
         closeOnClickOutside={false}
         closeOnEscape={false}
+        withCloseButton={!locked}
         centered
         size="lg"
         title={
@@ -62,7 +71,10 @@ export default function AdminNoticeModal({ notice, onDismiss }: Props) {
           </Text>
         }
       >
-        <AnalyticsConsentCard onDecided={() => onDismiss(notice.id)} />
+        <AnalyticsConsentCard
+          onDecided={() => onDismiss(notice.id)}
+          onSavingChange={setSaving}
+        />
       </Modal>
     );
   }

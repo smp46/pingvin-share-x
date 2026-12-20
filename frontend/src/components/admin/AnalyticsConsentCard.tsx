@@ -73,22 +73,34 @@ export function AnalyticsPreviewButton({
 
 export default function AnalyticsConsentCard({
   onDecided,
+  onSavingChange,
 }: {
   onDecided?: () => void | Promise<void>;
+  onSavingChange?: (saving: boolean) => void;
 }) {
   const t = useTranslate();
   const [status, setStatus] = useState<AnalyticsStatus | null>(null);
   const [submitting, setSubmitting] = useState<boolean | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadingStatus, setLoadingStatus] = useState(true);
 
-  useEffect(() => {
+  const loadStatus = () => {
+    setLoadingStatus(true);
+    setLoadFailed(false);
     analyticsService
       .getStatus()
       .then(setStatus)
-      .catch(() => {});
+      .catch(() => setLoadFailed(true))
+      .finally(() => setLoadingStatus(false));
+  };
+
+  useEffect(() => {
+    loadStatus();
   }, []);
 
   const choose = async (enabled: boolean) => {
     setSubmitting(enabled);
+    onSavingChange?.(true);
     try {
       await analyticsService.setConsent(enabled);
       await onDecided?.();
@@ -96,6 +108,7 @@ export default function AnalyticsConsentCard({
       toast.error(t("admin.analytics.card.error"));
     } finally {
       setSubmitting(null);
+      onSavingChange?.(false);
     }
   };
 
@@ -135,6 +148,21 @@ export default function AnalyticsConsentCard({
         <Alert variant="light" icon={<TbInfoCircle />}>
           <FormattedMessage id="admin.analytics.card.yaml" />
         </Alert>
+      )}
+      {loadFailed && (
+        <Group spacing="sm">
+          <Text size="sm" color="red">
+            <FormattedMessage id="admin.analytics.card.loadError" />
+          </Text>
+          <Button
+            variant="default"
+            size="xs"
+            loading={loadingStatus}
+            onClick={loadStatus}
+          >
+            <FormattedMessage id="admin.analytics.card.retry" />
+          </Button>
+        </Group>
       )}
       <Group mt="xs" spacing="sm">
         {showButtons && (

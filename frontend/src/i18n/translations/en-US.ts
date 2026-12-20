@@ -970,6 +970,8 @@ export default {
     "Config file mode is active. To opt in, set analytics.enabled: true in config.yaml.",
   "admin.analytics.card.disabledByEnv": "Disabled by environment",
   "admin.analytics.card.error": "Could not save your choice.",
+  "admin.analytics.card.loadError": "Could not load your analytics settings.",
+  "admin.analytics.card.retry": "Retry",
   "admin.analytics.preview.title": "Analytics report preview",
   "admin.analytics.preview.description":
     "This is the exact data the next report would contain.",
