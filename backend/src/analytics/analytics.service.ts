@@ -200,8 +200,19 @@ export class AnalyticsService implements OnModuleInit {
     if (!shouldSendNow(state, now, this.disabledByEnv)) return;
     if (!state.instanceId) return;
 
-    const payload = await this.buildPayload(state.instanceId);
+    const instanceId = state.instanceId;
+    const payload = await this.buildPayload(instanceId);
     const body = JSON.stringify(payload);
+
+    // Opt-out may have happened while the payload was being built.
+    const fresh = await this.getState();
+    if (
+      !fresh.enabled ||
+      fresh.instanceId !== instanceId ||
+      !this.isConfigEnabled()
+    ) {
+      return;
+    }
 
     if (this.logOnly) {
       this.logger.log(`Analytics (log-only, not sent): ${body}`);
@@ -222,9 +233,15 @@ export class AnalyticsService implements OnModuleInit {
       }
     }
 
-    await this.prisma.analyticsState.update({
-      where: { id: 1 },
+    // Conditional write: never resurrects data after an opt-out.
+    await this.prisma.analyticsState.updateMany({
+      where: { id: 1, enabled: true, instanceId },
       data: { lastSentAt: now, lastPayload: body },
     });
+  }
+
+  private isConfigEnabled(): boolean {
+    const v = this.config.get("analytics.enabled");
+    return v === true || v === "true";
   }
 }

@@ -47,13 +47,37 @@ function makeConfig(rows: ConfigRow[], yaml?: Record<string, any>) {
   emitter.getAnalyticsConfigRows = () =>
     emitter.rows.map((r: ConfigRow) => ({ ...r }));
   emitter.getYamlValue = (c: string, n: string) => emitter.yaml?.[c]?.[n];
+  emitter.values = { "analytics.enabled": true } as Record<string, any>;
+  emitter.get = (key: string) => emitter.values[key];
   emitter.update = async (key: string, value: any) => {
+    emitter.values[key] = value;
     emitter.emit("update", key, value);
   };
   return emitter;
 }
 
-function makePrisma(opts: { shares?: any[] } = {}) {
+// Minimal Prisma where evaluator: OR, equality (Date/number/bool/null), gt.
+function matches(row: any, where: any): boolean {
+  if (!where) return true;
+  return Object.entries(where).every(([k, cond]: [string, any]) => {
+    if (k === "OR") return cond.some((c: any) => matches(row, c));
+    const v = row[k];
+    if (cond instanceof Date) {
+      return v instanceof Date && v.getTime() === cond.getTime();
+    }
+    if (cond !== null && typeof cond === "object") {
+      if ("gt" in cond) {
+        const g = cond.gt instanceof Date ? cond.gt.getTime() : cond.gt;
+        const x = v instanceof Date ? v.getTime() : v;
+        return x > g;
+      }
+      throw new Error("unsupported where operator");
+    }
+    return v === cond;
+  });
+}
+
+function makePrisma(opts: { shares?: any[]; reverseShares?: any[] } = {}) {
   let state: any = {
     id: 1,
     enabled: false,
@@ -66,6 +90,7 @@ function makePrisma(opts: { shares?: any[] } = {}) {
   };
   const calls: any = { shareWhere: null, reverseWhere: null };
   const shares = opts.shares ?? [];
+  const reverseShares = opts.reverseShares ?? [];
   const prisma: any = {
     get state() {
       return state;
@@ -77,23 +102,23 @@ function makePrisma(opts: { shares?: any[] } = {}) {
         state = { ...state, ...data };
         return state;
       },
+      updateMany: async ({ where, data }: any) => {
+        if (!matches(state, where)) return { count: 0 };
+        state = { ...state, ...data };
+        return { count: 1 };
+      },
     },
     user: { count: async ({ where }: any = {}) => (where ? 2 : 7) },
     share: {
       count: async ({ where }: any) => {
         calls.shareWhere = where;
-        const now = new Date();
-        return shares.filter(
-          (s) =>
-            s.expiration.getTime() > now.getTime() ||
-            s.expiration.getTime() === new Date(0).getTime(),
-        ).length;
+        return shares.filter((s) => matches(s, where)).length;
       },
     },
     reverseShare: {
       count: async ({ where }: any) => {
         calls.reverseWhere = where;
-        return 3;
+        return reverseShares.filter((r) => matches(r, where)).length;
       },
     },
     file: {
@@ -265,17 +290,29 @@ test("YAML true/false drives setConsent", async () => {
   assert.notStrictEqual(b.prisma.state.decidedAt, null);
 });
 
-test("permanent share (expiration epoch 0) counted active", async () => {
+test("active shares / reverse shares counted per where predicate", async () => {
+  const past = new Date(Date.now() - 100000);
+  const future = new Date(Date.now() + 100000);
   const { svc } = makeService(baseRows, undefined, {
+    // correct 2 ("2-5"); dropping epoch -> 1 ("1"); dropping expiry -> 6 ("6-10")
     shares: [
       { expiration: new Date(0) },
-      { expiration: new Date(Date.now() - 1000) },
-      { expiration: new Date(Date.now() + 100000) },
+      { expiration: future },
+      { expiration: past },
+      { expiration: past },
+      { expiration: past },
+      { expiration: past },
+    ],
+    // correct 1 ("1"); dropping expiry or uses check -> 2 ("2-5")
+    reverseShares: [
+      { shareExpiration: future, remainingUses: 1 },
+      { shareExpiration: past, remainingUses: 1 },
+      { shareExpiration: future, remainingUses: 0 },
     ],
   });
   const p = await svc.buildPayload("u");
   assert.strictEqual(p.active_shares, "2-5");
-  // 2 active shares -> bucket "2-5"; expired one excluded would give 1 only if epoch0 dropped
+  assert.strictEqual(p.active_reverse_shares, "1");
 });
 
 test("every sendOffsetMinutes value reachable by a */15 tick", () => {
@@ -324,12 +361,77 @@ test("fetch throws -> attempt recorded, no retry on next tick", async () => {
     throw new Error("network down");
   }) as any;
   try {
+    await prisma.analyticsState.update({ data: { sendOffsetMinutes: 0 } });
     await svc.maybeSend(new Date("2030-01-01T23:00:00Z"));
     assert.strictEqual(called, 1);
     assert.notStrictEqual(prisma.state.lastSentAt, null);
     assert.notStrictEqual(prisma.state.lastPayload, null);
     await svc.maybeSend(new Date("2030-01-01T23:15:00Z"));
     assert.strictEqual(called, 1);
+  } finally {
+    globalThis.fetch = orig;
+  }
+});
+
+test("opt-out during in-flight buildPayload -> no fetch, no lastPayload", async () => {
+  const { svc, prisma } = makeService();
+  await svc.setConsent(true, "ui");
+  await prisma.analyticsState.update({ data: { sendOffsetMinutes: 0 } });
+  const origBuild = svc.buildPayload.bind(svc);
+  svc.buildPayload = async (id: string) => {
+    const p = await origBuild(id);
+    await svc.setConsent(false, "ui");
+    return p;
+  };
+  let called = 0;
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    called++;
+    return { ok: true } as any;
+  }) as any;
+  try {
+    await svc.maybeSend(new Date("2030-01-01T23:59:00Z"));
+    assert.strictEqual(called, 0);
+    assert.strictEqual(prisma.state.lastPayload, null);
+    assert.strictEqual(prisma.state.lastSentAt, null);
+  } finally {
+    globalThis.fetch = orig;
+  }
+});
+
+test("opt-out during in-flight fetch -> final write does not resurrect data", async () => {
+  const { svc, prisma } = makeService();
+  await svc.setConsent(true, "ui");
+  await prisma.analyticsState.update({ data: { sendOffsetMinutes: 0 } });
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    await svc.setConsent(false, "ui");
+    return { ok: true } as any;
+  }) as any;
+  try {
+    await svc.maybeSend(new Date("2030-01-01T23:59:00Z"));
+    assert.strictEqual(prisma.state.lastPayload, null);
+    assert.strictEqual(prisma.state.lastSentAt, null);
+  } finally {
+    globalThis.fetch = orig;
+  }
+});
+
+test("config mirror false while state enabled -> no fetch", async () => {
+  const { svc, prisma, config } = makeService();
+  await svc.setConsent(true, "ui");
+  await prisma.analyticsState.update({ data: { sendOffsetMinutes: 0 } });
+  config.values["analytics.enabled"] = false;
+  let called = 0;
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    called++;
+    return { ok: true } as any;
+  }) as any;
+  try {
+    await svc.maybeSend(new Date("2030-01-01T23:59:00Z"));
+    assert.strictEqual(called, 0);
+    assert.strictEqual(prisma.state.lastPayload, null);
   } finally {
     globalThis.fetch = orig;
   }
