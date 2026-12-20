@@ -957,12 +957,12 @@ export default {
     "Link to an existing privacy policy instead of using the text field.",
   "admin.analytics.card.title": "Help improve Pingvin Share X",
   "admin.analytics.card.line1":
-    "Send an anonymous daily report so we can see how many instances are active and which features are used.",
+    "Pingvin Share X can send one usage report per day. Nothing is sent until you choose Enable.",
   "admin.analytics.card.line2":
-    "It only contains version info, on/off flags and rough counts. No personal data, hostnames, file names or config values.",
+    "The report contains the version, the platform, which settings differ from their defaults (never their values) and rounded counts. A random ID identifies the instance.",
   "admin.analytics.card.line3":
-    "It is off by default and you can change your mind at any time in the admin configuration.",
-  "admin.analytics.card.docs": "See the full list of fields",
+    "It never contains personal data, hostnames, file names or config values. Closing this window counts as No thanks. You can change your choice later on the config page.",
+  "admin.analytics.card.docs": "Full list of fields",
   "admin.analytics.card.preview": "Show exactly what is sent",
   "admin.analytics.card.enable": "Enable",
   "admin.analytics.card.decline": "No thanks",
@@ -972,7 +972,7 @@ export default {
   "admin.analytics.card.error": "Could not save your choice.",
   "admin.analytics.preview.title": "Analytics report preview",
   "admin.analytics.preview.description":
-    "This is the exact data that would be sent in the next report.",
+    "This is the exact data the next report would contain.",
   "admin.analytics.config.lastSent": "Last report sent: {date}",
   "admin.analytics.config.neverSent": "No report sent yet.",
   "admin.analytics.config.yamlHint":

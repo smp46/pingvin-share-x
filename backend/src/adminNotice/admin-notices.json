@@ -9,7 +9,7 @@
   {
     "id": "analytics-consent-v1",
     "title": "Help improve Pingvin Share X",
-    "message": "Share anonymous usage statistics? It is off until you choose. No personal data, no file names, no config values are ever sent.",
+    "message": "Pingvin Share X can send one usage report per day. Nothing is sent until you choose Enable. The report never contains personal data, hostnames, file names or config values.",
     "conditionKey": "REQUIRE_ANALYTICS_UNDECIDED",
     "component": "analytics-consent"
   }

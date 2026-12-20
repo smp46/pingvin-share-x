@@ -6,7 +6,6 @@ import {
   Code,
   Group,
   Modal,
-  Paper,
   Stack,
   Text,
   Title,
@@ -52,6 +51,7 @@ export function AnalyticsPreviewButton({
         opened={opened}
         onClose={() => setOpened(false)}
         title={<Title order={4}>{t("admin.analytics.preview.title")}</Title>}
+        zIndex={1000}
         size="lg"
         centered
       >
@@ -103,67 +103,64 @@ export default function AnalyticsConsentCard({
   const showButtons = !!status && !isYaml && !status.disabledByEnv;
 
   return (
-    <Paper withBorder p="md" radius="md">
-      <Stack spacing="xs">
-        <Group position="apart">
-          <Title order={4}>{t("admin.analytics.card.title")}</Title>
-          {status?.disabledByEnv && (
-            <Badge color="gray">
-              <FormattedMessage id="admin.analytics.card.disabledByEnv" />
-            </Badge>
-          )}
+    <Stack spacing="xs">
+      {status?.disabledByEnv && (
+        <Group>
+          <Badge color="gray">
+            <FormattedMessage id="admin.analytics.card.disabledByEnv" />
+          </Badge>
         </Group>
-        <Text size="sm">
-          <FormattedMessage id="admin.analytics.card.line1" />
-        </Text>
-        <Text size="sm">
-          <FormattedMessage id="admin.analytics.card.line2" />
-        </Text>
-        <Text size="sm">
-          <FormattedMessage id="admin.analytics.card.line3" />
-        </Text>
-        <Anchor
-          href={ANALYTICS_DOCS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          size="sm"
-        >
-          <Group spacing={4}>
-            <FormattedMessage id="admin.analytics.card.docs" />
-            <TbExternalLink size={14} />
-          </Group>
-        </Anchor>
-        {isYaml && (
-          <Alert variant="light" icon={<TbInfoCircle />}>
-            <FormattedMessage id="admin.analytics.card.yaml" />
-          </Alert>
+      )}
+      <Text size="sm">
+        <FormattedMessage id="admin.analytics.card.line1" />
+      </Text>
+      <Text size="sm">
+        <FormattedMessage id="admin.analytics.card.line2" />
+      </Text>
+      <Text size="sm">
+        <FormattedMessage id="admin.analytics.card.line3" />
+      </Text>
+      <Anchor
+        href={ANALYTICS_DOCS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        size="sm"
+      >
+        <Group spacing={4}>
+          <FormattedMessage id="admin.analytics.card.docs" />
+          <TbExternalLink size={14} />
+        </Group>
+      </Anchor>
+      {isYaml && (
+        <Alert variant="light" icon={<TbInfoCircle />}>
+          <FormattedMessage id="admin.analytics.card.yaml" />
+        </Alert>
+      )}
+      <Group mt="xs" spacing="sm">
+        {showButtons && (
+          <>
+            <Button
+              variant="default"
+              w={120}
+              loading={submitting === true}
+              disabled={submitting === false}
+              onClick={() => choose(true)}
+            >
+              <FormattedMessage id="admin.analytics.card.enable" />
+            </Button>
+            <Button
+              variant="default"
+              w={120}
+              loading={submitting === false}
+              disabled={submitting === true}
+              onClick={() => choose(false)}
+            >
+              <FormattedMessage id="admin.analytics.card.decline" />
+            </Button>
+          </>
         )}
-        <Group mt="xs" spacing="sm">
-          {showButtons && (
-            <>
-              <Button
-                variant="default"
-                w={120}
-                loading={submitting === true}
-                disabled={submitting === false}
-                onClick={() => choose(true)}
-              >
-                <FormattedMessage id="admin.analytics.card.enable" />
-              </Button>
-              <Button
-                variant="default"
-                w={120}
-                loading={submitting === false}
-                disabled={submitting === true}
-                onClick={() => choose(false)}
-              >
-                <FormattedMessage id="admin.analytics.card.decline" />
-              </Button>
-            </>
-          )}
-          <AnalyticsPreviewButton />
-        </Group>
-      </Stack>
-    </Paper>
+        <AnalyticsPreviewButton />
+      </Group>
+    </Stack>
   );
 }
