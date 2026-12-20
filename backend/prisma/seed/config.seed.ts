@@ -555,6 +555,13 @@ export const configVariables = {
       secret: false,
     },
   },
+  analytics: {
+    enabled: {
+      type: "boolean",
+      defaultValue: "false",
+      secret: false,
+    },
+  },
 } satisfies ConfigVariables;
 
 export type YamlConfig = {

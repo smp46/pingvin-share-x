@@ -955,6 +955,10 @@ export default {
   "admin.config.legal.privacy-policy-url": "Privacy policy URL",
   "admin.config.legal.privacy-policy-url.description":
     "Link to an existing privacy policy instead of using the text field.",
+  "admin.config.category.analytics": "Analytics",
+  "admin.config.analytics.enabled": "Share anonymous usage analytics",
+  "admin.config.analytics.enabled.description":
+    "Send an anonymous daily report (version, enabled features, bucketed counts) to help development. No personal data, hostnames or config values are sent.",
 
   // 404
   "404.description": "Oops, this page doesn’t exist.",
