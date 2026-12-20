@@ -955,6 +955,28 @@ export default {
   "admin.config.legal.privacy-policy-url": "Privacy policy URL",
   "admin.config.legal.privacy-policy-url.description":
     "Link to an existing privacy policy instead of using the text field.",
+  "admin.analytics.card.title": "Help improve Pingvin Share X",
+  "admin.analytics.card.line1":
+    "Send an anonymous daily report so we can see how many instances are active and which features are used.",
+  "admin.analytics.card.line2":
+    "It only contains version info, on/off flags and rough counts. No personal data, hostnames, file names or config values.",
+  "admin.analytics.card.line3":
+    "It is off by default and you can change your mind at any time in the admin configuration.",
+  "admin.analytics.card.docs": "See the full list of fields",
+  "admin.analytics.card.preview": "Show exactly what is sent",
+  "admin.analytics.card.enable": "Enable",
+  "admin.analytics.card.decline": "No thanks",
+  "admin.analytics.card.yaml":
+    "Config file mode is active. To opt in, set analytics.enabled: true in config.yaml.",
+  "admin.analytics.card.disabledByEnv": "Disabled by environment",
+  "admin.analytics.card.error": "Could not save your choice.",
+  "admin.analytics.preview.title": "Analytics report preview",
+  "admin.analytics.preview.description":
+    "This is the exact data that would be sent in the next report.",
+  "admin.analytics.config.lastSent": "Last report sent: {date}",
+  "admin.analytics.config.neverSent": "No report sent yet.",
+  "admin.analytics.config.yamlHint":
+    "Set analytics.enabled in config.yaml to change this.",
   "admin.config.category.analytics": "Analytics",
   "admin.config.analytics.enabled": "Share anonymous usage analytics",
   "admin.config.analytics.enabled.description":
