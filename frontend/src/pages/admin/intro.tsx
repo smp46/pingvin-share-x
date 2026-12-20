@@ -8,12 +8,15 @@ import {
   Title,
 } from "@mantine/core";
 import Link from "next/link";
+import { useState } from "react";
+import AnalyticsConsentCard from "../../components/admin/AnalyticsConsentCard";
 import Logo from "../../components/Logo";
 import Meta from "../../components/Meta";
 import useHomeHref from "../../hooks/homeHref.hook";
 
 const Intro = () => {
   const homeRef = useHomeHref();
+  const [analyticsDecided, setAnalyticsDecided] = useState(false);
 
   return (
     <>
@@ -42,6 +45,9 @@ const Intro = () => {
             </Anchor>{" "}
           </Text>
           <Text>Enough talked, have fun with Pingvin Share X!</Text>
+          {!analyticsDecided && (
+            <AnalyticsConsentCard onDecided={() => setAnalyticsDecided(true)} />
+          )}
           <Text mt="lg">How to you want to continue?</Text>
           <Stack>
             <Button href="/admin/config/general" component={Link}>

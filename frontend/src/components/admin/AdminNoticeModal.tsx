@@ -11,12 +11,15 @@ import {
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { TbAlertTriangle, TbExternalLink } from "react-icons/tb";
+import analyticsService from "../../services/analytics.service";
+import AnalyticsConsentCard from "./AnalyticsConsentCard";
 
 export interface AdminNotice {
   id: string;
   title: string;
   message: string;
   actionLink?: string;
+  component?: string;
 }
 
 interface Props {
@@ -30,6 +33,39 @@ export default function AdminNoticeModal({ notice, onDismiss }: Props) {
   const [submitting, setSubmitting] = useState(false);
 
   if (!notice) return null;
+
+  if (notice.component === "analytics-consent") {
+    // Closing = "No thanks", except in YAML mode where consent is not editable.
+    const handleClose = async () => {
+      try {
+        const status = await analyticsService.getStatus();
+        if (status.configSource !== "yaml" && !status.disabledByEnv) {
+          await analyticsService.setConsent(false);
+        }
+      } catch {
+        // dismiss anyway
+      }
+      await onDismiss(notice.id);
+    };
+
+    return (
+      <Modal
+        opened
+        onClose={handleClose}
+        closeOnClickOutside={false}
+        closeOnEscape={false}
+        centered
+        size="lg"
+        title={
+          <Text weight={700}>
+            {intl.formatMessage({ id: "admin.analytics.card.title" })}
+          </Text>
+        }
+      >
+        <AnalyticsConsentCard onDecided={() => onDismiss(notice.id)} />
+      </Modal>
+    );
+  }
 
   const handleConfirm = async () => {
     setSubmitting(true);
