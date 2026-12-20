@@ -19,6 +19,9 @@ export class ReverseShareTokenWithShares extends OmitType(ReverseShareDTO, [
   @Expose()
   remainingUses: number;
 
+  @Expose()
+  description?: string;
+
   fromList(partial: Partial<ReverseShareTokenWithShares>[]) {
     return partial.map((part) =>
       plainToClass(ReverseShareTokenWithShares, part, {

@@ -97,6 +97,7 @@ export class ReverseShareService {
           sendEmailNotification: data.sendEmailNotification,
           simplified: data.simplified,
           publicAccess: data.publicAccess,
+          description: data.description?.trim() || null,
           creatorId,
         },
       });
