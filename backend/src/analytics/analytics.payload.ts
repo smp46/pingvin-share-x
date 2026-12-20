@@ -19,7 +19,12 @@ export type CountBucket =
   | "201-1000"
   | "1000+";
 
-export type StorageBucket = "<1GB" | "1-10GB" | "10-100GB" | "100GB-1TB" | ">1TB";
+export type StorageBucket =
+  | "<1GB"
+  | "1-10GB"
+  | "10-100GB"
+  | "100GB-1TB"
+  | ">1TB";
 
 export type AnalyticsPayloadV1 = {
   uuid: string;
@@ -81,6 +86,57 @@ export const CONFIG_MAP_EXCLUDED_CATEGORIES = [
   "analytics",
 ];
 
+// Categories whose only reported key is the `enabled` toggle. Children of an
+// enable toggle are never sent, so new children are excluded automatically.
+export const CONFIG_MAP_TOGGLE_ONLY_CATEGORIES = [
+  "s3",
+  "smtp",
+  "ldap",
+  "legal",
+];
+// Every email.* key is a template for the SMTP feature, except the two
+// behaviour toggles, which are kept.
+export const CONFIG_MAP_FULLY_EXCLUDED_CATEGORIES = ["email"];
+export const CONFIG_MAP_ALLOWED_KEYS = [
+  "email.sendHtmlEmails",
+  "email.shareRecipientsReplyToCreator",
+];
+export const CONFIG_MAP_OAUTH_PROVIDERS = [
+  "github",
+  "google",
+  "microsoft",
+  "discord",
+  "oidc",
+];
+export const CONFIG_MAP_EXCLUDED_KEYS = [
+  "cache.redis-url",
+  "oauth.allowRegistration",
+  "oauth.ignoreTotp",
+  "oauth.disablePassword",
+  "oauth.allowedHosts",
+  "security.minLength",
+  "security.requireUppercase",
+  "security.requireLowercase",
+  "security.requireNumber",
+  "security.requireSpecialCharacter",
+];
+
+/** True when the key is a child setting of an enable toggle (never sent). */
+export function isGatedConfigKey(category: string, name: string): boolean {
+  if (CONFIG_MAP_ALLOWED_KEYS.includes(`${category}.${name}`)) return false;
+  if (CONFIG_MAP_FULLY_EXCLUDED_CATEGORIES.includes(category)) return true;
+  if (
+    CONFIG_MAP_TOGGLE_ONLY_CATEGORIES.includes(category) &&
+    name !== "enabled"
+  )
+    return true;
+  if (category === "oauth") {
+    for (const p of CONFIG_MAP_OAUTH_PROVIDERS)
+      if (name.startsWith(`${p}-`) && name !== `${p}-enabled`) return true;
+  }
+  return CONFIG_MAP_EXCLUDED_KEYS.includes(`${category}.${name}`);
+}
+
 export function bucket(n: number): CountBucket {
   if (n <= 0) return "0";
   if (n === 1) return "1";
@@ -130,6 +186,7 @@ export function buildConfigMap(rows: ConfigRow[]): Record<string, boolean> {
   const map: Record<string, boolean> = {};
   for (const row of rows) {
     if (CONFIG_MAP_EXCLUDED_CATEGORIES.includes(row.category)) continue;
+    if (isGatedConfigKey(row.category, row.name)) continue;
     map[`${row.category}.${row.name}`] =
       row.value !== null &&
       row.value !== undefined &&
@@ -138,7 +195,9 @@ export function buildConfigMap(rows: ConfigRow[]): Record<string, boolean> {
   return map;
 }
 
-export function resolveInstall(nodeEnv: string | undefined): "docker" | "other" {
+export function resolveInstall(
+  nodeEnv: string | undefined,
+): "docker" | "other" {
   return nodeEnv === "docker" ? "docker" : "other";
 }
 

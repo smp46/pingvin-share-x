@@ -54,11 +54,11 @@ The report contains no hostnames, URLs, email addresses, usernames, file names, 
 
 ### Config map
 
-`config` holds one entry for every setting on the configuration page. The value is `true` when the setting differs from its default and `false` when it doesn't. The value you set is never sent, only the fact that you changed it.
+`config` holds one entry for each setting on the configuration page, except the child settings described below. The value is `true` when the setting differs from its default and `false` when it doesn't. The value you set is never sent, only the fact that you changed it.
 
-So `smtp.host: true` tells the collector that someone entered an SMTP host, not which host. Secret settings such as `smtp.password` or `oauth.github-clientSecret` work the same way: the report shows that they are set, not what they are.
+Child settings of a feature are never sent, only whether the feature is turned on. This covers S3, SMTP, LDAP, each OAuth provider, legal, Redis and the custom password policy. Email templates are never sent either, but two behaviour toggles are kept: `email.sendHtmlEmails` and `email.shareRecipientsReplyToCreator`. So `smtp.enabled: true` shows that SMTP is on, and the host, port, username and password are not in the report. `cache.redis-url`, the password rules such as `security.minLength` and the `oauth.*` options outside the provider toggles are left out the same way.
 
-Toggles like `s3.enabled`, `smtp.enabled` and `oauth.github-enabled` also show which features are in use. `appearance.customCss` is a plain true or false, and the CSS is never sent.
+Toggles like `s3.enabled`, `smtp.enabled`, `ldap.enabled`, `legal.enabled` and `oauth.github-enabled` show which features are in use. `appearance.customCss` is a plain true or false, and the CSS is never sent.
 
 Three categories are left out of the map: `internal` (it holds a random signing secret), `initUser` (the first admin account) and `analytics`.
 
@@ -85,7 +85,6 @@ This is a shortened example. The real `config` object lists every setting.
     "security.allowRegistration": false,
     "appearance.customCss": false,
     "smtp.enabled": true,
-    "smtp.password": true,
     "s3.enabled": false,
     "oauth.github-enabled": false
   },

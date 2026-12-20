@@ -10,6 +10,7 @@ import {
   VERSION_REGEX,
   ConfigRow,
   buildConfigMap,
+  isGatedConfigKey,
   shouldSendNow,
 } from "./analytics.payload";
 import { EventEmitter } from "events";
@@ -33,9 +34,9 @@ const baseRows: ConfigRow[] = [
   row("appearance", "customCss", "body{color:red}", ""),
   row("general", "appName", "Pingvin Share", "Pingvin Share"),
   row("general", "defaultLanguage", "de-DE", "en-US"),
-  row("smtp", "password", "hunter2", ""),
+  row("smtp", "enabled", "true", "false"),
   row("s3", "enabled", null, "false"),
-  row("legal", "imprintText", "", "something"),
+  row("legal", "enabled", "true", "false"),
 ];
 
 // ---- fakes ----
@@ -122,10 +123,7 @@ function makePrisma(opts: { shares?: any[]; reverseShares?: any[] } = {}) {
       },
     },
     file: {
-      findMany: async () => [
-        { size: "1073741824" },
-        { size: "5368709120" },
-      ],
+      findMany: async () => [{ size: "1073741824" }, { size: "5368709120" }],
     },
   };
   return prisma;
@@ -153,10 +151,7 @@ function makeService(
 test("fixed key set equals schema list; fixed fields within enum/regex", async () => {
   const { svc } = makeService();
   const p = await svc.buildPayload("11111111-1111-4111-8111-111111111111");
-  assert.deepStrictEqual(
-    Object.keys(p).sort(),
-    [...FIXED_PAYLOAD_KEYS].sort(),
-  );
+  assert.deepStrictEqual(Object.keys(p).sort(), [...FIXED_PAYLOAD_KEYS].sort());
   assert.match(p.uuid, UUID_RE);
   assert.strictEqual(p.schema, 1);
   assert.strictEqual(p.consent, 1);
@@ -197,8 +192,52 @@ test("config map: changed-vs-default", () => {
   assert.strictEqual(map["s3.enabled"], false, "unset (null)");
   assert.strictEqual(map["general.appName"], false, "equal to default");
   assert.strictEqual(map["general.defaultLanguage"], true, "differs");
-  assert.strictEqual(map["legal.imprintText"], true, "empty vs non-empty default");
-  assert.strictEqual(map["smtp.password"], true, "secret as bool");
+});
+
+test("config map: child settings of toggles are dropped", () => {
+  const gated: [string, string][] = [
+    ["s3", "bucketName"],
+    ["smtp", "password"],
+    ["smtp", "host"],
+    ["email", "inviteMessage"],
+    ["email", "inviteSubject"],
+    ["ldap", "bindPassword"],
+    ["legal", "imprintText"],
+    ["cache", "redis-url"],
+    ["oauth", "github-clientSecret"],
+    ["oauth", "oidc-discoveryUri"],
+    ["oauth", "discord-limitedGuild"],
+    ["oauth", "microsoft-tenant"],
+    ["oauth", "allowedHosts"],
+    ["oauth", "allowRegistration"],
+    ["oauth", "ignoreTotp"],
+    ["oauth", "disablePassword"],
+    ["security", "minLength"],
+    ["security", "requireSpecialCharacter"],
+  ];
+  const keep: [string, string][] = [
+    ["email", "sendHtmlEmails"],
+    ["email", "shareRecipientsReplyToCreator"],
+    ["s3", "enabled"],
+    ["smtp", "enabled"],
+    ["ldap", "enabled"],
+    ["legal", "enabled"],
+    ["oauth", "github-enabled"],
+    ["oauth", "oidc-enabled"],
+    ["cache", "redis-enabled"],
+    ["cache", "ttl"],
+    ["share", "maxSize"],
+    ["security", "customPasswordPolicy"],
+    ["security", "allowRegistration"],
+  ];
+  const rows = [...gated, ...keep].map(([c, n]) => row(c, n, "x", "y"));
+  const map = buildConfigMap(rows);
+  for (const [c, n] of gated) {
+    assert.ok(!(`${c}.${n}` in map), `${c}.${n}`);
+    assert.ok(isGatedConfigKey(c, n), `${c}.${n}`);
+  }
+  for (const [c, n] of keep)
+    assert.strictEqual(map[`${c}.${n}`], true, `${c}.${n}`);
 });
 
 test("disabled env: fetch never called, incl. first send", async () => {
@@ -326,7 +365,11 @@ test("every sendOffsetMinutes value reachable by a */15 tick", () => {
       lastSentAt: null,
       sendOffsetMinutes: offset,
     };
-    assert.strictEqual(shouldSendNow(state, tick, false), true, `offset ${offset}`);
+    assert.strictEqual(
+      shouldSendNow(state, tick, false),
+      true,
+      `offset ${offset}`,
+    );
     if (offset > 0) {
       const before = new Date(tick.getTime() - 15 * 60 * 1000);
       assert.strictEqual(shouldSendNow(state, before, false), false);
@@ -344,11 +387,21 @@ test("send gates: recent send, consent version, env", () => {
   };
   assert.strictEqual(shouldSendNow(s, now, false), false);
   assert.strictEqual(
-    shouldSendNow({ ...s, lastSentAt: new Date(now.getTime() - 24 * 3600 * 1000) }, now, false),
+    shouldSendNow(
+      { ...s, lastSentAt: new Date(now.getTime() - 24 * 3600 * 1000) },
+      now,
+      false,
+    ),
     true,
   );
-  assert.strictEqual(shouldSendNow({ ...s, lastSentAt: null, consentVersion: 0 }, now, false), false);
-  assert.strictEqual(shouldSendNow({ ...s, lastSentAt: null }, now, true), false);
+  assert.strictEqual(
+    shouldSendNow({ ...s, lastSentAt: null, consentVersion: 0 }, now, false),
+    false,
+  );
+  assert.strictEqual(
+    shouldSendNow({ ...s, lastSentAt: null }, now, true),
+    false,
+  );
 });
 
 test("fetch throws -> attempt recorded, no retry on next tick", async () => {
