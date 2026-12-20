@@ -123,9 +123,7 @@ See [Environment variables](configuration.md#environment-variables).
 
 ## What the collector stores
 
-<!-- TODO: collector domain -->
-
-Reports go to `https://analytics.<domain>/v1/report`, which is a small Cloudflare Worker.
+Reports go to `https://analytics.pingvinsharex.org/v1/report`, which is a small Cloudflare Worker.
 
 - It doesn't store your IP address and doesn't log requests.
 - It records the country of the request, as reported by Cloudflare.
@@ -133,8 +131,6 @@ Reports go to `https://analytics.<domain>/v1/report`, which is a small Cloudflar
 - It deletes an instance's entry 60 days after its last report.
 - Only aggregates are public. Any group with fewer than 5 instances is shown as `<5`.
 
-The public dashboard is at `https://analytics.<domain>`. <!-- TODO: collector domain -->
-
-The collector source is at <!-- TODO: collector repo -->. It is derived from the [Home Assistant analytics collector](https://github.com/home-assistant/analytics.home-assistant.io) (Apache-2.0).
+The public dashboard is at `https://analytics.pingvinsharex.org`. The collector source is at <!-- TODO: collector repo -->. It is derived from the [Home Assistant analytics collector](https://github.com/home-assistant/analytics.home-assistant.io) (Apache-2.0).
 
 The numbers only cover instances that opted in, so read them as "of the instances that report".

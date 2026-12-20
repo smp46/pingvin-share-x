@@ -15,9 +15,8 @@ export const CLAMAV_PORT = parseInt(process.env.CLAMAV_PORT) || 3310;
 export const LOG_LEVEL_AVAILABLE: LogLevel[] = ['verbose', 'debug', 'log', 'warn', 'error', 'fatal'];
 export const LOG_LEVEL_DEFAULT: LogLevel = process.env.NODE_ENV === 'development' ? "verbose" : "log";
 export const LOG_LEVEL_ENV = `${process.env.PV_LOG_LEVEL || ""}`;
-// Placeholder until collector domain decided (D8).
 export const ANALYTICS_URL =
-  process.env.PV_ANALYTICS_URL || "https://analytics.<domain>/v1/report";
+  process.env.PV_ANALYTICS_URL || "https://analytics.pingvinsharex.org/v1/report";
 export const ANALYTICS_DISABLED =
   process.env.PV_DISABLE_ANALYTICS === "true" ||
   process.env.DO_NOT_TRACK === "1";
