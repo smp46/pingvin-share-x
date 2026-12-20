@@ -4,4 +4,5 @@ export class AdminNoticeDto {
   message: string;
   conditionKey?: string;
   actionLink?: string;
+  component?: string;
 }

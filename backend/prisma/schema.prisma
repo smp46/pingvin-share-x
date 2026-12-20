@@ -202,7 +202,6 @@ model AdminNoticeDismissal {
   dismissedByUser     User?    @relation(fields: [dismissedByUserId], references: [id], onDelete: SetNull)
 }
 
-
 model AnalyticsState {
   id                Int       @id @default(1)
   enabled           Boolean   @default(false)

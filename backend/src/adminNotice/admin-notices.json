@@ -5,5 +5,12 @@
     "message": "This version introduces direct S3 uploads and downloads. You must update your S3 bucket's CORS configuration to support this.",
     "conditionKey": "REQUIRE_S3_ENABLED",
     "actionLink": "https://smp46.github.io/pingvin-share-x/v2/setup/s3#cors-configuration"
+  },
+  {
+    "id": "analytics-consent-v1",
+    "title": "Help improve Pingvin Share X",
+    "message": "Share anonymous usage statistics? It is off until you choose. No personal data, no file names, no config values are ever sent.",
+    "conditionKey": "REQUIRE_ANALYTICS_UNDECIDED",
+    "component": "analytics-consent"
   }
 ]
