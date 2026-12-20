@@ -13,6 +13,7 @@ import Link from "next/link";
 import { Dispatch, SetStateAction } from "react";
 import {
   TbAt,
+  TbChartBar,
   TbBinaryTree,
   TbBucket,
   TbLock,
@@ -38,6 +39,7 @@ export const categories = [
   { name: "S3", icon: <TbBucket /> },
   { name: "Cache", icon: <TbServerBolt /> },
   { name: "Legal", icon: <TbScale /> },
+  { name: "Analytics", icon: <TbChartBar /> },
 ];
 
 const useStyles = createStyles((theme) => ({
