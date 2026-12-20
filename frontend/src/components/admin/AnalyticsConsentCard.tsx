@@ -21,7 +21,7 @@ import analyticsService, {
 import toast from "../../utils/toast.util";
 
 export const ANALYTICS_DOCS_URL =
-  "https://smp46.github.io/pingvin-share-x/v2/setup/analytics";
+  "https://smp46.github.io/pingvin-share-x/setup/analytics";
 
 export function AnalyticsPreviewButton({
   variant = "subtle",
