@@ -378,6 +378,7 @@ const createReverseShare = async (
   simplified: boolean,
   publicAccess: boolean,
   token?: string,
+  description?: string,
 ) => {
   return (
     await api.post("reverseShares", {
@@ -388,6 +389,7 @@ const createReverseShare = async (
       simplified,
       publicAccess,
       token,
+      description: description || undefined,
     })
   ).data;
 };

@@ -258,6 +258,11 @@ export default {
   "account.reverseShares.modal.max-use.label": "Max uses",
   "account.reverseShares.modal.max-use.description":
     "The maximum number of times this URL can be used.",
+  "account.reverseShares.modal.description.label": "Description",
+  "account.reverseShares.modal.description.description":
+    "Optional. Only visible to you, to help you identify this reverse share.",
+  "account.reverseShares.modal.description.placeholder":
+    "e.g. Invoices from company A",
   "account.reverseShare.never-expires": "This reverse share will never expire.",
   "account.reverseShare.expires-on":
     "This reverse share will expire on {expiration}.",
@@ -266,6 +271,7 @@ export default {
   "account.reverseShares.table.count.singular": "share",
   "account.reverseShares.table.count.plural": "shares",
   "account.reverseShares.table.shares": "Shares",
+  "account.reverseShares.table.description": "Description",
   "account.reverseShares.table.remaining": "Remaining uses",
   "account.reverseShares.table.max-size": "Max share size",
   "account.reverseShares.table.expires": "Expires at",

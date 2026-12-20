@@ -127,6 +127,9 @@ const MyShares = () => {
                   <FormattedMessage id="account.reverseShares.table.shares" />
                 </th>
                 <th>
+                  <FormattedMessage id="account.reverseShares.table.description" />
+                </th>
+                <th>
                   <FormattedMessage id="account.reverseShares.table.remaining" />
                 </th>
                 <th>
@@ -205,6 +208,19 @@ const MyShares = () => {
                           </Accordion.Panel>
                         </Accordion.Item>
                       </Accordion>
+                    )}
+                  </td>
+                  <td>
+                    {reverseShare.description ? (
+                      <HoverTip label={reverseShare.description} multiline>
+                        <Text size="sm" maw={200} truncate>
+                          {reverseShare.description}
+                        </Text>
+                      </HoverTip>
+                    ) : (
+                      <Text color="dimmed" size="sm">
+                        -
+                      </Text>
                     )}
                   </td>
                   <td>{reverseShare.remainingUses}</td>

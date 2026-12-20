@@ -6,6 +6,7 @@ type HoverTipProps = {
   children: ReactNode;
   disabled?: boolean;
   touch?: boolean;
+  multiline?: boolean;
 };
 
 export const HoverTip = ({
@@ -13,6 +14,7 @@ export const HoverTip = ({
   children,
   disabled,
   touch = true,
+  multiline = false,
 }: HoverTipProps) => {
   return (
     <Tooltip
@@ -21,6 +23,9 @@ export const HoverTip = ({
       events={{ hover: true, focus: false, touch }}
       label={label}
       disabled={disabled}
+      multiline={multiline}
+      width={multiline ? 300 : undefined}
+      style={multiline ? { whiteSpace: "pre-wrap" } : undefined}
     >
       {children}
     </Tooltip>
