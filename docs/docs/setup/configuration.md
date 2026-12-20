@@ -36,6 +36,10 @@ For installation specific configuration, you can use environment variables. The 
 | `CONFIG_FILE`    | `../config.yaml`                                   | Path to the configuration file                                                                           |
 | `CLAMAV_HOST`    | `127.0.0.1` or `clamav` when running with Docker   | The IP address of the ClamAV server. See the [ClamAV docs](integrations.md#clamav) for more information. |
 | `CLAMAV_PORT`    | `3310`                                             | The port number of the ClamAV server.                                                                    |
+| `PV_DISABLE_ANALYTICS` | `false`                                      | Set to `true` to stop all usage analytics reports. See [Usage analytics](analytics.md).                  |
+| `DO_NOT_TRACK`   | unset                                              | Set to `1` to stop all usage analytics reports, same as `PV_DISABLE_ANALYTICS`.                          |
+| `PV_ANALYTICS_LOG_ONLY` | `false`                                     | Set to `true` to write the analytics report to the backend log instead of sending it.                    |
+| `PV_ANALYTICS_URL` | `https://analytics.<domain>/v1/report` <!-- TODO: collector domain --> | Overrides the URL analytics reports are sent to.                       |
 
 #### Frontend
 

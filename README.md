@@ -64,6 +64,8 @@ Pingvin Share X can also be deployed through other platforms. For more informati
 
 For more installation options and advanced configurations, please refer to the [documentation](https://smp46.github.io/pingvin-share-x/).
 
+Pingvin Share X has optional, off-by-default usage analytics. See [what is sent](https://smp46.github.io/pingvin-share-x/setup/analytics).
+
 ## Sponsors
 
 If you find Pingvin Share X useful and would like to support its ongoing development and maintenance please consider becoming a sponsor! 
