@@ -25,7 +25,7 @@ export const HoverTip = ({
       disabled={disabled}
       multiline={multiline}
       width={multiline ? 300 : undefined}
-      style={multiline ? { whiteSpace: "pre-wrap" } : undefined}
+      style={multiline ? { overflowWrap: "anywhere" } : undefined}
     >
       {children}
     </Tooltip>
