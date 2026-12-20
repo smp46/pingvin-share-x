@@ -313,6 +313,26 @@ export class ConfigService extends EventEmitter {
     }
   }
 
+  /** Read-only copies of in-memory config rows (reflects YAML overrides). */
+  getAnalyticsConfigRows(): {
+    category: string;
+    name: string;
+    value: string | null;
+    defaultValue: string | null;
+  }[] {
+    return this.configVariables.map((v) => ({
+      category: v.category,
+      name: v.name,
+      value: v.value,
+      defaultValue: v.defaultValue,
+    }));
+  }
+
+  /** Raw value from parsed config.yaml, undefined if absent or not in YAML mode. */
+  getYamlValue(category: string, name: string): unknown {
+    return (this.yamlConfig as any)?.[category]?.[name];
+  }
+
   isEditAllowed(): boolean {
     return this.yamlConfig === undefined || this.yamlConfig === null;
   }
