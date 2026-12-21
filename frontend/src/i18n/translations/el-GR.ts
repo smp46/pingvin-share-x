@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Επεξεργασία χρήστη: {username}",
   "admin.users.edit.update.admin-privileges": "Δικαιώματα διαχειριστή",
   "admin.users.edit.update.email-verified": "Το email επαληθεύτηκε",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Να επιτρέπεται η δημιουργία κοινοποιήσεων",
   "admin.users.edit.permissions.allow-share.description": "Εάν επιτρέπεται σε αυτόν τον χρήστη να μεταφορτώνει και να δημιουργεί νέες κοινοποιήσεις",
   "admin.users.edit.permissions.allow-reverse-share": "Να επιτρέπεται η δημιουργία αντίστροφων κοινοποιήσεων",
