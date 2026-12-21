@@ -11,12 +11,16 @@ import {
 import { useState } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import { TbAlertTriangle, TbExternalLink } from "react-icons/tb";
+import analyticsService from "../../services/analytics.service";
+import toast from "../../utils/toast.util";
+import AnalyticsConsentCard from "./AnalyticsConsentCard";
 
 export interface AdminNotice {
   id: string;
   title: string;
   message: string;
   actionLink?: string;
+  component?: string;
 }
 
 interface Props {
@@ -28,8 +32,52 @@ export default function AdminNoticeModal({ notice, onDismiss }: Props) {
   const intl = useIntl();
   const [confirmed, setConfirmed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [closing, setClosing] = useState(false);
 
   if (!notice) return null;
+
+  if (notice.component === "analytics-consent") {
+    const locked = saving || closing;
+    // Closing = "No thanks", except in YAML mode where consent is not editable.
+    const handleClose = async () => {
+      if (locked) return;
+      setClosing(true);
+      try {
+        const status = await analyticsService.getStatus();
+        if (status.configSource !== "yaml" && !status.disabledByEnv) {
+          await analyticsService.setConsent(false);
+        }
+        await onDismiss(notice.id);
+      } catch (e) {
+        toast.axiosError(e);
+      } finally {
+        setClosing(false);
+      }
+    };
+
+    return (
+      <Modal
+        opened
+        onClose={handleClose}
+        closeOnClickOutside={false}
+        closeOnEscape={false}
+        withCloseButton={!locked}
+        centered
+        size="lg"
+        title={
+          <Text weight={700}>
+            {intl.formatMessage({ id: "admin.analytics.card.title" })}
+          </Text>
+        }
+      >
+        <AnalyticsConsentCard
+          onDecided={() => onDismiss(notice.id)}
+          onSavingChange={setSaving}
+        />
+      </Modal>
+    );
+  }
 
   const handleConfirm = async () => {
     setSubmitting(true);

@@ -41,6 +41,26 @@ export class ClamScanService {
     }
   }
 
+  private clamAvailability: { value: boolean; at: number } | null = null;
+
+  /** Cached availability. Probes at most once per 24h, failures logged at debug. */
+  async isAvailable(): Promise<boolean> {
+    if (this.clamScanInstance) return true;
+    const cached = this.clamAvailability;
+    if (cached && Date.now() - cached.at < 24 * 60 * 60 * 1000)
+      return cached.value;
+
+    let value = false;
+    try {
+      this.clamScanInstance = await new NodeClam().init(clamscanConfig);
+      value = true;
+    } catch (e: any) {
+      this.logger.debug(`ClamAV probe failed: ${e?.message || "unknown"}`);
+    }
+    this.clamAvailability = { value, at: Date.now() };
+    return value;
+  }
+
   async check(shareId: string) {
     const clamScan = await this.getClamScan();
 

@@ -6,6 +6,7 @@ import { FileService } from "src/file/file.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { ReverseShareService } from "src/reverseShare/reverseShare.service";
 import { ConfigService } from "src/config/config.service";
+import { AnalyticsService } from "src/analytics/analytics.service";
 import { SHARE_DIRECTORY } from "../constants";
 
 @Injectable()
@@ -17,7 +18,17 @@ export class JobsService {
     private reverseShareService: ReverseShareService,
     private fileService: FileService,
     private configServer: ConfigService,
+    private analyticsService: AnalyticsService,
   ) {}
+
+  @Cron("*/15 * * * *")
+  async sendAnalytics() {
+    try {
+      await this.analyticsService.maybeSend();
+    } catch (e) {
+      this.logger.debug(`Analytics tick failed: ${e?.message}`);
+    }
+  }
 
   @Cron("* * * * *")
   async deleteExpiredShares() {

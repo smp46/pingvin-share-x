@@ -308,6 +308,9 @@ legal:
   privacyPolicyText: ""
   #If you already have a privacy policy page you can link it here instead of using the text field.
   privacyPolicyUrl: ""
+analytics:
+  #Send an anonymous daily report (version, enabled features, bucketed counts) to help development. No personal data, hostnames or config values are sent.
+  enabled: "false"
 #This configuration is used to create the initial user when the application is started for the first time.
 #Make sure to change at least the password as soon as you log in!
 initUser:

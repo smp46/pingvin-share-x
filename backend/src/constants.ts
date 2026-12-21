@@ -15,3 +15,10 @@ export const CLAMAV_PORT = parseInt(process.env.CLAMAV_PORT) || 3310;
 export const LOG_LEVEL_AVAILABLE: LogLevel[] = ['verbose', 'debug', 'log', 'warn', 'error', 'fatal'];
 export const LOG_LEVEL_DEFAULT: LogLevel = process.env.NODE_ENV === 'development' ? "verbose" : "log";
 export const LOG_LEVEL_ENV = `${process.env.PV_LOG_LEVEL || ""}`;
+export const ANALYTICS_URL =
+  process.env.PV_ANALYTICS_URL || "https://analytics.pingvinsharex.org/v1/report";
+export const ANALYTICS_DISABLED =
+  process.env.PV_DISABLE_ANALYTICS === "true" ||
+  process.env.DO_NOT_TRACK === "1";
+export const ANALYTICS_LOG_ONLY =
+  process.env.PV_ANALYTICS_LOG_ONLY === "true";

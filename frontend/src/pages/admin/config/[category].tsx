@@ -2,6 +2,7 @@ import {
   Alert,
   Anchor,
   AppShell,
+  Badge,
   Box,
   Button,
   Container,
@@ -27,6 +28,10 @@ import TestRedisButton from "../../../components/admin/configuration/TestRedisBu
 import CenterLoader from "../../../components/core/CenterLoader";
 import useConfig from "../../../hooks/config.hook";
 import useTranslate from "../../../hooks/useTranslate.hook";
+import { AnalyticsPreviewButton } from "../../../components/admin/AnalyticsConsentCard";
+import analyticsService, {
+  AnalyticsStatus,
+} from "../../../services/analytics.service";
 import configService from "../../../services/config.service";
 import { AdminConfig, UpdateConfig } from "../../../types/config.type";
 import { camelToKebab } from "../../../utils/string.util";
@@ -69,6 +74,9 @@ export default function AppShellDemo() {
   >([]);
   const [optionalConfigVariables, setOptionalConfigVariables] =
     useState<AdminConfig[]>();
+
+  const [analyticsStatus, setAnalyticsStatus] =
+    useState<AnalyticsStatus | null>(null);
 
   const [logo, setLogo] = useState<File | null>(null);
   const [darkLogo, setDarkLogo] = useState<File | null>(null);
@@ -144,6 +152,13 @@ export default function AppShellDemo() {
   };
 
   useEffect(() => {
+    if (categoryId === "analytics") {
+      analyticsService
+        .getStatus()
+        .then(setAnalyticsStatus)
+        .catch(() => {});
+    }
+
     configService.getByCategory(categoryId).then((configVariables) => {
       setConfigVariables(configVariables);
     });
@@ -320,9 +335,20 @@ export default function AppShellDemo() {
                             </Stack>
                             <Stack></Stack>
                             <Box style={{ width: isMobile ? "100%" : "50%" }}>
+                              {configVariable.key === "analytics.enabled" &&
+                                analyticsStatus?.disabledByEnv && (
+                                  <Badge color="gray" mb="xs">
+                                    <FormattedMessage id="admin.analytics.card.disabledByEnv" />
+                                  </Badge>
+                                )}
                               <AdminConfigInput
                                 key={configVariable.key}
-                                configVariable={configVariable}
+                                configVariable={
+                                  configVariable.key === "analytics.enabled" &&
+                                  analyticsStatus?.disabledByEnv
+                                    ? { ...configVariable, allowEdit: false }
+                                    : configVariable
+                                }
                                 updateConfigVariable={updateConfigVariable}
                                 allConfigVariables={configVariables}
                                 updatedConfigVariables={updatedConfigVariables}
@@ -334,6 +360,30 @@ export default function AppShellDemo() {
                           </Group>
                         );
                       })}
+                      {categoryId == "analytics" && analyticsStatus && (
+                        <Stack spacing="xs" align="flex-start">
+                          {!isEditingAllowed() && (
+                            <Text size="sm" color="dimmed">
+                              <FormattedMessage id="admin.analytics.config.yamlHint" />
+                            </Text>
+                          )}
+                          <Text size="sm" color="dimmed">
+                            {analyticsStatus.lastSentAt ? (
+                              <FormattedMessage
+                                id="admin.analytics.config.lastSent"
+                                values={{
+                                  date: new Date(
+                                    analyticsStatus.lastSentAt,
+                                  ).toLocaleString(),
+                                }}
+                              />
+                            ) : (
+                              <FormattedMessage id="admin.analytics.config.neverSent" />
+                            )}
+                          </Text>
+                          <AnalyticsPreviewButton variant="default" />
+                        </Stack>
+                      )}
                       {categoryId == "appearance" && (
                         <LogoConfigInput
                           logo={logo}

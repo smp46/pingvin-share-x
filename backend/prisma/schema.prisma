@@ -202,3 +202,13 @@ model AdminNoticeDismissal {
   dismissedByUser     User?    @relation(fields: [dismissedByUserId], references: [id], onDelete: SetNull)
 }
 
+model AnalyticsState {
+  id                Int       @id @default(1)
+  enabled           Boolean   @default(false)
+  instanceId        String?
+  consentVersion    Int       @default(0)
+  decidedAt         DateTime?
+  sendOffsetMinutes Int?
+  lastSentAt        DateTime?
+  lastPayload       String?
+}

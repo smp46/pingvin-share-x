@@ -956,6 +956,34 @@ export default {
   "admin.config.legal.privacy-policy-url": "Privacy policy URL",
   "admin.config.legal.privacy-policy-url.description":
     "Link to an existing privacy policy instead of using the text field.",
+  "admin.analytics.card.title": "Help improve Pingvin Share X",
+  "admin.analytics.card.line1":
+    "Pingvin Share X can send one usage report per day. Nothing is sent until you choose Enable.",
+  "admin.analytics.card.line2":
+    "The report contains the version, the platform, which settings differ from their defaults (never their values) and rounded counts. A random ID identifies the instance.",
+  "admin.analytics.card.line3":
+    "It never contains personal data, hostnames, file names or config values. Closing this window counts as No thanks. You can change your choice later on the config page.",
+  "admin.analytics.card.docs": "Full list of fields",
+  "admin.analytics.card.preview": "Show exactly what is sent",
+  "admin.analytics.card.enable": "Enable",
+  "admin.analytics.card.decline": "No thanks",
+  "admin.analytics.card.yaml":
+    "Config file mode is active. To opt in, set analytics.enabled: true in config.yaml.",
+  "admin.analytics.card.disabledByEnv": "Disabled by environment",
+  "admin.analytics.card.error": "Could not save your choice.",
+  "admin.analytics.card.loadError": "Could not load your analytics settings.",
+  "admin.analytics.card.retry": "Retry",
+  "admin.analytics.preview.title": "Analytics report preview",
+  "admin.analytics.preview.description":
+    "This is the exact data the next report would contain.",
+  "admin.analytics.config.lastSent": "Last report sent: {date}",
+  "admin.analytics.config.neverSent": "No report sent yet.",
+  "admin.analytics.config.yamlHint":
+    "Set analytics.enabled in config.yaml to change this.",
+  "admin.config.category.analytics": "Analytics",
+  "admin.config.analytics.enabled": "Share anonymous usage analytics",
+  "admin.config.analytics.enabled.description":
+    "Send an anonymous daily report (version, enabled features, bucketed counts) to help development. No personal data, hostnames or config values are sent.",
 
   // 404
   "404.description": "Oops, this page doesn’t exist.",

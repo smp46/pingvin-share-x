@@ -2,6 +2,7 @@ import { Injectable, OnModuleInit } from "@nestjs/common";
 import * as fs from "fs";
 import * as path from "path";
 import { ConfigService } from "src/config/config.service";
+import { ANALYTICS_DISABLED } from "src/constants";
 import { PrismaService } from "src/prisma/prisma.service";
 import { AdminNoticeDto } from "./dto/adminNotice.dto";
 
@@ -63,6 +64,15 @@ export class AdminNoticeService implements OnModuleInit {
     for (const notice of allNotices) {
       if (dismissedNoticeIds.has(notice.id)) {
         continue;
+      }
+      if (notice.conditionKey === "REQUIRE_ANALYTICS_UNDECIDED") {
+        const state = await this.prisma.analyticsState.findUnique({
+          where: { id: 1 },
+        });
+        if (ANALYTICS_DISABLED || state?.decidedAt) {
+          await this.dismissNotice(notice.id);
+          continue;
+        }
       }
       if (notice.conditionKey === "REQUIRE_S3_ENABLED" && !isS3Enabled) {
         await this.dismissNotice(notice.id);

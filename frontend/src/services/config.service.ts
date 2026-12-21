@@ -14,6 +14,7 @@ const categories = [
   "ldap",
   "s3",
   "legal",
+  "analytics",
   "cache",
 ];
 
