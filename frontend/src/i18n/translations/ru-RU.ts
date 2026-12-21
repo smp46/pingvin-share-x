@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Редактировать пользователя: {username}",
   "admin.users.edit.update.admin-privileges": "Права администратора",
   "admin.users.edit.update.email-verified": "Почта подтверждена",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Разрешить создание раздач",
   "admin.users.edit.permissions.allow-share.description": "Разрешено ли этому пользователю загружать файлы и создавать новые раздачи",
   "admin.users.edit.permissions.allow-reverse-share": "Разрешить создание обратных раздач",
