@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Benutzer bearbeiten: {username}",
   "admin.users.edit.update.admin-privileges": "Administratorrechte",
   "admin.users.edit.update.email-verified": "E-Mail-Adresse verifiziert",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Erstellen von Freigaben erlauben",
   "admin.users.edit.permissions.allow-share.description": "Ob dieser Benutzer Dateien hochladen und neue Freigaben erstellen darf",
   "admin.users.edit.permissions.allow-reverse-share": "Erstellen von Datei-Anfragen erlauben",
