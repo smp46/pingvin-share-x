@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Muuda kasutajat: {username}",
   "admin.users.edit.update.admin-privileges": "Administraatori õigused",
   "admin.users.edit.update.email-verified": "E-post kinnitatud",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Luba jagamiste loomine",
   "admin.users.edit.permissions.allow-share.description": "Kas sellel kasutajal on lubatud faile üles laadida ja uusi jagamisi luua",
   "admin.users.edit.permissions.allow-reverse-share": "Luba pööratud jagamiste loomine",
