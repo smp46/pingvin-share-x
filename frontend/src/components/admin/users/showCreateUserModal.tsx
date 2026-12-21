@@ -14,6 +14,7 @@ import { TbLock, TbUser } from "react-icons/tb";
 import { useState } from "react";
 import * as yup from "yup";
 import useTranslate from "../../../hooks/useTranslate.hook";
+import { usernameSchema } from "../../../utils/username.util";
 import userService from "../../../services/user.service";
 import toast from "../../../utils/toast.util";
 import FileSizeInput from "../../core/FileSizeInput";
@@ -97,9 +98,7 @@ const Body = ({
           .string()
           .matches(/^[\p{L} ,.'-]*$/u, t("common.error.name.invalid-chars")),
         email: yup.string().email(t("common.error.invalid-email")),
-        username: yup
-          .string()
-          .min(3, t("common.error.too-short", { length: 3 })),
+        username: usernameSchema(t).required(t("common.error.field-required")),
         password: yup
           .string()
           .min(
@@ -173,7 +172,7 @@ const Body = ({
             userService
               .create({
                 displayName: values.displayName,
-                username: values.username,
+                username: values.username.trim(),
                 email: values.email,
                 password: values.password,
                 isAdmin: values.isAdmin,

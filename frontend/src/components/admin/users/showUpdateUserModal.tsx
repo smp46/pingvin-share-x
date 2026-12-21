@@ -17,6 +17,7 @@ import * as yup from "yup";
 import useTranslate, {
   translateOutsideContext,
 } from "../../../hooks/useTranslate.hook";
+import { editUsernameSchema } from "../../../utils/username.util";
 import userService from "../../../services/user.service";
 import User from "../../../types/user.type";
 import toast from "../../../utils/toast.util";
@@ -56,6 +57,7 @@ const Body = ({
   customPasswordPolicy: CustomPasswordPolicy;
 }) => {
   const t = useTranslate();
+  const isLdap = !!user.isLdap;
   const [activeTab, setActiveTab] = useState<string | null>("general");
 
   const accountForm = useForm({
@@ -87,9 +89,7 @@ const Body = ({
           .string()
           .matches(/^[\p{L} ,.'-]*$/u, t("common.error.name.invalid-chars")),
         email: yup.string().email(t("common.error.invalid-email")),
-        username: yup
-          .string()
-          .min(3, t("common.error.too-short", { length: 3 })),
+        username: editUsernameSchema(t, user.username),
         maxShares: yup
           .number()
           .transform((value) => value || 0)
@@ -169,26 +169,33 @@ const Body = ({
         id="accountForm"
         onSubmit={accountForm.onSubmit(
           async (values) => {
-            userService
-              .update(user.id, {
-                displayName: values.displayName,
-                username: values.username,
-                email: values.email,
-                isAdmin: values.isAdmin,
-                isActivated: values.isActivated,
-                allowShare: values.allowShare,
-                allowCreateReverseShares: values.allowCreateReverseShares,
-                maxShares: values.hasCustomMaxShares ? values.maxShares : null,
-                maxReverseShares: values.hasCustomMaxReverseShares
-                  ? values.maxReverseShares
-                  : null,
-                shareSizeLimit: values.hasCustomShareSizeLimit
-                  ? values.shareSizeLimit.toString()
-                  : null,
-                storageQuotaLimit: values.hasCustomStorageQuotaLimit
-                  ? values.storageQuotaLimit.toString()
-                  : null,
-              })
+            (isLdap
+              ? userService.update(user.id, { email: values.email })
+              : userService.update(user.id, {
+                  displayName: values.displayName,
+                  username:
+                    values.username.trim() !== user.username
+                      ? values.username.trim()
+                      : undefined,
+                  email: values.email,
+                  isAdmin: values.isAdmin,
+                  isActivated: values.isActivated,
+                  allowShare: values.allowShare,
+                  allowCreateReverseShares: values.allowCreateReverseShares,
+                  maxShares: values.hasCustomMaxShares
+                    ? values.maxShares
+                    : null,
+                  maxReverseShares: values.hasCustomMaxReverseShares
+                    ? values.maxReverseShares
+                    : null,
+                  shareSizeLimit: values.hasCustomShareSizeLimit
+                    ? values.shareSizeLimit.toString()
+                    : null,
+                  storageQuotaLimit: values.hasCustomStorageQuotaLimit
+                    ? values.storageQuotaLimit.toString()
+                    : null,
+                })
+            )
               .then(() => {
                 getUsers();
                 modals.closeAll();
@@ -209,9 +216,11 @@ const Body = ({
             <Tabs.Tab value="general" icon={<TbUser size={16} />}>
               <FormattedMessage id="admin.users.edit.tabs.general" />
             </Tabs.Tab>
-            <Tabs.Tab value="permissions" icon={<TbLock size={16} />}>
-              <FormattedMessage id="admin.users.edit.tabs.permissions" />
-            </Tabs.Tab>
+            {!isLdap && (
+              <Tabs.Tab value="permissions" icon={<TbLock size={16} />}>
+                <FormattedMessage id="admin.users.edit.tabs.permissions" />
+              </Tabs.Tab>
+            )}
           </Tabs.List>
 
           <Tabs.Panel value="general">
@@ -219,20 +228,28 @@ const Body = ({
               <TextInput
                 label={t("admin.users.table.displayName")}
                 {...accountForm.getInputProps("displayName")}
+                disabled={isLdap}
               />
               <TextInput
                 label={t("admin.users.table.username")}
                 {...accountForm.getInputProps("username")}
+                disabled={isLdap}
               />
               <TextInput
                 label={t("admin.users.table.email")}
                 {...accountForm.getInputProps("email")}
+                description={
+                  isLdap
+                    ? t("admin.users.edit.update.ldap-email-hint")
+                    : undefined
+                }
               />
               <Switch
                 mt="xs"
                 labelPosition="left"
                 label={t("admin.users.edit.update.admin-privileges")}
                 {...accountForm.getInputProps("isAdmin", { type: "checkbox" })}
+                disabled={isLdap}
               />
               <Switch
                 mt="xs"
@@ -241,211 +258,217 @@ const Body = ({
                 {...accountForm.getInputProps("isActivated", {
                   type: "checkbox",
                 })}
-                disabled={user.isActivated}
+                disabled={user.isActivated || isLdap}
               />
-              <Accordion mt="md">
-                <Accordion.Item
-                  sx={{ borderBottom: "none" }}
-                  value="changePassword"
-                >
-                  <Accordion.Control px={0}>
-                    <FormattedMessage id="admin.users.edit.update.change-password.title" />
-                  </Accordion.Control>
-                  <Accordion.Panel>
-                    <Stack>
-                      <PasswordFieldWithGenerateButton
-                        label={t(
-                          "admin.users.edit.update.change-password.field",
-                        )}
-                        {...passwordForm.getInputProps("password")}
-                        handlePasswordGenerate={(password) => {
-                          passwordForm.setFieldValue("password", password);
-                        }}
-                        generatorConfig={{
-                          length: customPasswordPolicy.minLength,
-                          includeLowercase:
-                            customPasswordPolicy.requireLowercase,
-                          includeNumbers: customPasswordPolicy.requireNumber,
-                          includeSymbols:
-                            customPasswordPolicy.requireSpecialCharacter,
-                          includeUppercase:
-                            customPasswordPolicy.requireUppercase,
-                        }}
-                      />
-                      <Button
-                        variant="light"
-                        type="button"
-                        onClick={() => {
-                          passwordForm.onSubmit(async (values) => {
-                            userService
-                              .update(user.id, {
-                                password: values.password,
-                              })
-                              .then(() =>
-                                toast.success(
-                                  t(
-                                    "admin.users.edit.update.notify.password.success",
+              {!isLdap && (
+                <Accordion mt="md">
+                  <Accordion.Item
+                    sx={{ borderBottom: "none" }}
+                    value="changePassword"
+                  >
+                    <Accordion.Control px={0}>
+                      <FormattedMessage id="admin.users.edit.update.change-password.title" />
+                    </Accordion.Control>
+                    <Accordion.Panel>
+                      <Stack>
+                        <PasswordFieldWithGenerateButton
+                          label={t(
+                            "admin.users.edit.update.change-password.field",
+                          )}
+                          {...passwordForm.getInputProps("password")}
+                          handlePasswordGenerate={(password) => {
+                            passwordForm.setFieldValue("password", password);
+                          }}
+                          generatorConfig={{
+                            length: customPasswordPolicy.minLength,
+                            includeLowercase:
+                              customPasswordPolicy.requireLowercase,
+                            includeNumbers: customPasswordPolicy.requireNumber,
+                            includeSymbols:
+                              customPasswordPolicy.requireSpecialCharacter,
+                            includeUppercase:
+                              customPasswordPolicy.requireUppercase,
+                          }}
+                        />
+                        <Button
+                          variant="light"
+                          type="button"
+                          onClick={() => {
+                            passwordForm.onSubmit(async (values) => {
+                              userService
+                                .update(user.id, {
+                                  password: values.password,
+                                })
+                                .then(() =>
+                                  toast.success(
+                                    t(
+                                      "admin.users.edit.update.notify.password.success",
+                                    ),
                                   ),
-                                ),
-                              )
-                              .catch(toast.axiosError);
-                          })();
-                        }}
-                      >
-                        <FormattedMessage id="admin.users.edit.update.change-password.button" />
-                      </Button>
-                    </Stack>
-                  </Accordion.Panel>
-                </Accordion.Item>
-              </Accordion>
+                                )
+                                .catch(toast.axiosError);
+                            })();
+                          }}
+                        >
+                          <FormattedMessage id="admin.users.edit.update.change-password.button" />
+                        </Button>
+                      </Stack>
+                    </Accordion.Panel>
+                  </Accordion.Item>
+                </Accordion>
+              )}
             </Stack>
           </Tabs.Panel>
 
-          <Tabs.Panel value="permissions">
-            <Stack>
-              <Switch
-                styles={{
-                  body: {
-                    display: "flex",
-                    justifyContent: "space-between",
-                  },
-                }}
-                labelPosition="left"
-                label={t("admin.users.edit.permissions.allow-share")}
-                description={t(
-                  "admin.users.edit.permissions.allow-share.description",
-                )}
-                {...accountForm.getInputProps("allowShare", {
-                  type: "checkbox",
-                })}
-              />
-              <Switch
-                styles={{
-                  body: {
-                    display: "flex",
-                    justifyContent: "space-between",
-                  },
-                }}
-                mt="xs"
-                labelPosition="left"
-                label={t("admin.users.edit.permissions.allow-reverse-share")}
-                description={t(
-                  "admin.users.edit.permissions.allow-reverse-share.description",
-                )}
-                {...accountForm.getInputProps("allowCreateReverseShares", {
-                  type: "checkbox",
-                })}
-              />
-              <Switch
-                styles={{
-                  body: {
-                    display: "flex",
-                    justifyContent: "space-between",
-                  },
-                }}
-                mt="xs"
-                labelPosition="left"
-                label={t("admin.users.edit.permissions.custom-max-shares")}
-                description={t(
-                  "admin.users.edit.permissions.custom-max-shares.description",
-                )}
-                {...accountForm.getInputProps("hasCustomMaxShares", {
-                  type: "checkbox",
-                })}
-              />
-              {accountForm.values.hasCustomMaxShares && (
-                <NumberInput
-                  label={t("admin.users.edit.permissions.custom-max-shares")}
-                  min={1}
-                  step={1}
-                  {...accountForm.getInputProps("maxShares")}
+          {!isLdap && (
+            <Tabs.Panel value="permissions">
+              <Stack>
+                <Switch
+                  styles={{
+                    body: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                    },
+                  }}
+                  labelPosition="left"
+                  label={t("admin.users.edit.permissions.allow-share")}
+                  description={t(
+                    "admin.users.edit.permissions.allow-share.description",
+                  )}
+                  {...accountForm.getInputProps("allowShare", {
+                    type: "checkbox",
+                  })}
                 />
-              )}
-              <Switch
-                styles={{
-                  body: {
-                    display: "flex",
-                    justifyContent: "space-between",
-                  },
-                }}
-                mt="xs"
-                labelPosition="left"
-                label={t(
-                  "admin.users.edit.permissions.custom-max-reverse-shares",
+                <Switch
+                  styles={{
+                    body: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                    },
+                  }}
+                  mt="xs"
+                  labelPosition="left"
+                  label={t("admin.users.edit.permissions.allow-reverse-share")}
+                  description={t(
+                    "admin.users.edit.permissions.allow-reverse-share.description",
+                  )}
+                  {...accountForm.getInputProps("allowCreateReverseShares", {
+                    type: "checkbox",
+                  })}
+                />
+                <Switch
+                  styles={{
+                    body: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                    },
+                  }}
+                  mt="xs"
+                  labelPosition="left"
+                  label={t("admin.users.edit.permissions.custom-max-shares")}
+                  description={t(
+                    "admin.users.edit.permissions.custom-max-shares.description",
+                  )}
+                  {...accountForm.getInputProps("hasCustomMaxShares", {
+                    type: "checkbox",
+                  })}
+                />
+                {accountForm.values.hasCustomMaxShares && (
+                  <NumberInput
+                    label={t("admin.users.edit.permissions.custom-max-shares")}
+                    min={1}
+                    step={1}
+                    {...accountForm.getInputProps("maxShares")}
+                  />
                 )}
-                description={t(
-                  "admin.users.edit.permissions.custom-max-reverse-shares.description",
-                )}
-                {...accountForm.getInputProps("hasCustomMaxReverseShares", {
-                  type: "checkbox",
-                })}
-              />
-              {accountForm.values.hasCustomMaxReverseShares && (
-                <NumberInput
+                <Switch
+                  styles={{
+                    body: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                    },
+                  }}
+                  mt="xs"
+                  labelPosition="left"
                   label={t(
                     "admin.users.edit.permissions.custom-max-reverse-shares",
                   )}
-                  min={1}
-                  step={1}
-                  {...accountForm.getInputProps("maxReverseShares")}
+                  description={t(
+                    "admin.users.edit.permissions.custom-max-reverse-shares.description",
+                  )}
+                  {...accountForm.getInputProps("hasCustomMaxReverseShares", {
+                    type: "checkbox",
+                  })}
                 />
-              )}
-              <Switch
-                styles={{
-                  body: {
-                    display: "flex",
-                    justifyContent: "space-between",
-                  },
-                }}
-                mt="xs"
-                labelPosition="left"
-                label={t("admin.users.edit.update.custom-share-size-limit")}
-                description={t(
-                  "admin.users.edit.update.custom-share-size-limit.description",
+                {accountForm.values.hasCustomMaxReverseShares && (
+                  <NumberInput
+                    label={t(
+                      "admin.users.edit.permissions.custom-max-reverse-shares",
+                    )}
+                    min={1}
+                    step={1}
+                    {...accountForm.getInputProps("maxReverseShares")}
+                  />
                 )}
-                {...accountForm.getInputProps("hasCustomShareSizeLimit", {
-                  type: "checkbox",
-                })}
-              />
-              {accountForm.values.hasCustomShareSizeLimit && (
-                <FileSizeInput
+                <Switch
+                  styles={{
+                    body: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                    },
+                  }}
+                  mt="xs"
+                  labelPosition="left"
                   label={t("admin.users.edit.update.custom-share-size-limit")}
-                  value={accountForm.values.shareSizeLimit}
-                  onChange={(val) =>
-                    accountForm.setFieldValue("shareSizeLimit", val)
-                  }
+                  description={t(
+                    "admin.users.edit.update.custom-share-size-limit.description",
+                  )}
+                  {...accountForm.getInputProps("hasCustomShareSizeLimit", {
+                    type: "checkbox",
+                  })}
                 />
-              )}
-              <Switch
-                styles={{
-                  body: {
-                    display: "flex",
-                    justifyContent: "space-between",
-                  },
-                }}
-                mt="xs"
-                labelPosition="left"
-                label={t("admin.users.edit.update.custom-storage-quota-limit")}
-                description={t(
-                  "admin.users.edit.update.custom-storage-quota-limit.description",
+                {accountForm.values.hasCustomShareSizeLimit && (
+                  <FileSizeInput
+                    label={t("admin.users.edit.update.custom-share-size-limit")}
+                    value={accountForm.values.shareSizeLimit}
+                    onChange={(val) =>
+                      accountForm.setFieldValue("shareSizeLimit", val)
+                    }
+                  />
                 )}
-                {...accountForm.getInputProps("hasCustomStorageQuotaLimit", {
-                  type: "checkbox",
-                })}
-              />
-              {accountForm.values.hasCustomStorageQuotaLimit && (
-                <FileSizeInput
+                <Switch
+                  styles={{
+                    body: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                    },
+                  }}
+                  mt="xs"
+                  labelPosition="left"
                   label={t(
                     "admin.users.edit.update.custom-storage-quota-limit",
                   )}
-                  value={accountForm.values.storageQuotaLimit}
-                  onChange={(val) =>
-                    accountForm.setFieldValue("storageQuotaLimit", val)
-                  }
+                  description={t(
+                    "admin.users.edit.update.custom-storage-quota-limit.description",
+                  )}
+                  {...accountForm.getInputProps("hasCustomStorageQuotaLimit", {
+                    type: "checkbox",
+                  })}
                 />
-              )}
-            </Stack>
-          </Tabs.Panel>
+                {accountForm.values.hasCustomStorageQuotaLimit && (
+                  <FileSizeInput
+                    label={t(
+                      "admin.users.edit.update.custom-storage-quota-limit",
+                    )}
+                    value={accountForm.values.storageQuotaLimit}
+                    onChange={(val) =>
+                      accountForm.setFieldValue("storageQuotaLimit", val)
+                    }
+                  />
+                )}
+              </Stack>
+            </Tabs.Panel>
+          )}
         </Tabs>
       </form>
       <Group position="right">

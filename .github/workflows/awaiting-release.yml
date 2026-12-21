@@ -1,20 +1,23 @@
 name: Label Awaiting Release
 
 on:
-  pull_request_target:
-    types: [closed]
+  push:
+    branches: [main]
 
 jobs:
   label:
     runs-on: ubuntu-latest
     permissions:
-      issues: write
+      contents: read
       pull-requests: write
-    if: github.event.pull_request.merged == true
     steps:
-      - name: Add awaiting release label
-        uses: actions-ecosystem/action-add-labels@v1
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          labels: 'awaiting release'
-
+      - name: Add awaiting release label to merged PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          prs=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '.[] | select(.merged_at != null) | .number')
+          for pr in $prs; do
+            gh pr edit "$pr" --repo "$REPO" --add-label "awaiting release"
+          done

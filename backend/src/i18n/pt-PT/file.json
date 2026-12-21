@@ -1,0 +1,18 @@
+{
+  "invalidIdFormat": "Formato de ID inválido",
+  "notFound": "Ficheiro não encontrado",
+  "passwordProtected": "Esta partilha está protegida por palavra-passe",
+  "alreadyCompleted": "A partilha já foi concluída",
+  "notEnoughSpace": "Espaço insuficiente no servidor",
+  "unexpectedChunk": "Fragmento inesperado recebido",
+  "maxSizeExceeded": "Tamanho máximo da partilha excedido",
+  "storageQuotaExceeded": "A sua quota de armazenamento foi excedida em {exceededSize}",
+  "reverseShareQuotaExceeded": "A quota de armazenamento do proprietário da partilha inversa foi excedida em {exceededSize}",
+  "zipError": "Erro ao criar o ficheiro ZIP",
+  "s3DeleteError": "Não foi possível eliminar o ficheiro do S3",
+  "s3UploadInitError": "Falha ao inicializar o carregamento em várias partes.",
+  "s3SessionNotFound": "Sessão de carregamento em várias partes não encontrada.",
+  "s3UploadFailed": "O carregamento em várias partes falhou. O carregamento foi abortado.",
+  "s3SizeError": "Não foi possível obter o tamanho do ficheiro",
+  "s3NotSupported": "As operações pré-assinadas só são suportadas para armazenamento S3."
+}

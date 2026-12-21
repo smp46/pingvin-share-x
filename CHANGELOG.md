@@ -1,3 +1,35 @@
+## [2.4.0-beta.0](https://github.com/smp46/pingvin-share-x/compare/v2.3.0...v2.4.0-beta.0) (2026-12-15)
+
+### Features
+
+* **frontend:** add gallery on share page ([#299](https://github.com/smp46/pingvin-share-x/issues/299)) ([4bac7f5](https://github.com/smp46/pingvin-share-x/commit/4bac7f52ac25835a31ef70ca35f39c633787f083))
+* **navbar:** add dedicated admin menu ([#301](https://github.com/smp46/pingvin-share-x/issues/301)) ([c555c37](https://github.com/smp46/pingvin-share-x/commit/c555c378327b1b404fb1f18eca83c1fa68b8ca36))
+
+### Bug Fixes
+
+* **auth:** show an inline error for spaces in usernames ([#319](https://github.com/smp46/pingvin-share-x/issues/319)) ([dbfbfe2](https://github.com/smp46/pingvin-share-x/commit/dbfbfe2e0e41158a82f70dd79506c7cde1c79505))
+* **create-user script:** No password assignment on adduser ([#316](https://github.com/smp46/pingvin-share-x/issues/316)) ([3b8d722](https://github.com/smp46/pingvin-share-x/commit/3b8d722b167ddcecda579e805c0de4456e44949d))
+* **file:** add file size to zip download ([#308](https://github.com/smp46/pingvin-share-x/issues/308)) ([60b9124](https://github.com/smp46/pingvin-share-x/commit/60b912451d4ad3b453973c539d35987d4d9e8b5d))
+* **file:** Send download notification after download is finished ([#312](https://github.com/smp46/pingvin-share-x/issues/312)) ([470619d](https://github.com/smp46/pingvin-share-x/commit/470619dce2191509078c66a91a3ce70dafe8aca3))
+* **s3:** enforce share size and storage quota limits on S3 uploads ([dbed336](https://github.com/smp46/pingvin-share-x/commit/dbed336534b945ebc5019ff225a6a5c1ac2fc509))
+* **share:** keep recipient restriction when editing a share ([#322](https://github.com/smp46/pingvin-share-x/issues/322)) ([37cc29e](https://github.com/smp46/pingvin-share-x/commit/37cc29e99ef5e4de86cd2f03311ac29c7c8ccaeb))
+
+## [2.3.0](https://github.com/smp46/pingvin-share-x/compare/v2.2.0...v2.3.0) (2026-12-15)
+
+### Features
+
+* add password generator & pre-fill ([#280](https://github.com/smp46/pingvin-share-x/issues/280)) ([48842ca](https://github.com/smp46/pingvin-share-x/commit/48842caff66e7c22ffe7fd956b81f985e03cbf72))
+* **pwa:** share files to the installed web app & customise install appearance([#252](https://github.com/smp46/pingvin-share-x/issues/252)) ([bf754fa](https://github.com/smp46/pingvin-share-x/commit/bf754fa2afb6b06891aa566db14892e1d4011885))
+
+### Bug Fixes
+
+* **file.service:** assert upload is unlocked before file removal ([20537bd](https://github.com/smp46/pingvin-share-x/commit/20537bd89ffe2ced189e0c01e89f6b9bd60efecc))
+* **guards:** dedicated revert share completion guard ([75fd977](https://github.com/smp46/pingvin-share-x/commit/75fd97718a29b2f5f99cde08713de4b6ae534e7e))
+* **middleware:** prevent non-admin users accessing /admin navigation ([#303](https://github.com/smp46/pingvin-share-x/issues/303)) ([8a7dd41](https://github.com/smp46/pingvin-share-x/commit/8a7dd41f3efc52b5b1f0ef6441194662b61e892e))
+* **s3:** always assert upload unlocked before uploading ([acc8a71](https://github.com/smp46/pingvin-share-x/commit/acc8a718c96548440366704a924b800c8543ab07))
+* **s3:** key files by ids instead of names ([8259720](https://github.com/smp46/pingvin-share-x/commit/825972051dd5356255dc049209d606bf131d9a8f))
+* **shares:** only reverse-share owned anon shares can be edited ([42c83c9](https://github.com/smp46/pingvin-share-x/commit/42c83c9f43916cddc247a75d0db8002cc503c689))
+
 ## [2.3.0-beta.0](https://github.com/smp46/pingvin-share-x/compare/v2.2.0...v2.3.0-beta.0) (2026-12-06)
 
 ### Features

@@ -25,6 +25,7 @@ import showEnableTotpModal from "../../components/account/showEnableTotpModal";
 import { HoverTip } from "../../components/core/HoverTip";
 import useConfig from "../../hooks/config.hook";
 import useTranslate from "../../hooks/useTranslate.hook";
+import { editUsernameSchema } from "../../utils/username.util";
 import useUser from "../../hooks/user.hook";
 import authService from "../../services/auth.service";
 import userService from "../../services/user.service";
@@ -70,9 +71,7 @@ const Account = () => {
         displayName: yup
           .string()
           .matches(/^[\p{L} ,.'-]*$/u, t("common.error.name.invalid-chars")),
-        username: yup
-          .string()
-          .min(3, t("common.error.too-short", { length: 3 })),
+        username: editUsernameSchema(t, user?.username),
       }),
     ),
   });
@@ -184,9 +183,15 @@ const Account = () => {
               userService
                 .updateCurrentUser({
                   displayName: values.displayName,
-                  username: values.username,
+                  username:
+                    values.username?.trim() !== user?.username
+                      ? values.username?.trim()
+                      : undefined,
                 })
-                .then(() => toast.success(t("account.notify.info.success")))
+                .then(async () => {
+                  await refreshUser();
+                  toast.success(t("account.notify.info.success"));
+                })
                 .catch(toast.axiosError),
             )}
           >

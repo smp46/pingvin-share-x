@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "未定义 LDAP 服务器 URL",
   "bindFailed": "无法绑定到默认用户",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "绑定默认用户失败：{error}",
+  "emptyPassword": "用户名 {username} 的身份验证失败。密码为空。",
+  "invalidUsernamePattern": "用户名 {username} 不符合用户名格式。身份验证失败。",
+  "tooManyUsersFound": "用户名 {username} 的身份验证失败。使用查询 {searchQuery} 找到过多用户",
+  "noUserFound": "用户名 {username} 的身份验证失败。使用查询 {searchQuery} 未找到用户",
+  "tryingToAuthenticate": "正在尝试通过 LDAP 用户 {dn} 验证 {username} 的身份",
+  "invalidCredentials": "无法通过 {dn} 验证 {username} 的身份。凭据无效。",
+  "userBindFailure": "用户绑定失败：{error}",
+  "connectError": "连接错误：{error}"
 }

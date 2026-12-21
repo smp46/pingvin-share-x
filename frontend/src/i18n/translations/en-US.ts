@@ -70,6 +70,7 @@ export default {
   "signup.input.email": "Email",
   "signup.input.email.placeholder": "Your email",
   "signup.button.submit": "Let's get started",
+  "signup.error.username-invalid": "Username can only contain letters, numbers, dots and underscores",
 
   // /auth/verify
   "verify.title": "Verify Account",
@@ -300,6 +301,7 @@ export default {
   "admin.users.edit.update.title": "Edit user: {username}",
   "admin.users.edit.update.admin-privileges": "Admin privileges",
   "admin.users.edit.update.email-verified": "Email verified",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Allow creating shares",
   "admin.users.edit.permissions.allow-share.description":
     "Whether this user is allowed to upload and create new shares",

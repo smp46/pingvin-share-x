@@ -234,6 +234,7 @@ const EditShareBody = ({
   const security = share.security ?? {
     passwordProtected: false,
     maxViews: undefined,
+    restrictToRecipients: false,
   };
 
   const validationSchema = yup.object().shape({
@@ -304,7 +305,9 @@ const EditShareBody = ({
       description: values.description || null,
       expiration: values.never_expires ? "never" : expirationDate.toISOString(),
       security: {
-        password: values.password || undefined,
+        password: security.restrictToRecipients
+          ? undefined
+          : values.password || undefined,
         removePassword: values.removePassword,
         maxViews: values.maxViews || null,
       },
@@ -355,27 +358,31 @@ const EditShareBody = ({
           />
         )}
         <Divider />
-        <PasswordFieldWithGenerateButton
-          variant="filled"
-          label={t("upload.modal.accordion.security.password.label")}
-          placeholder={
-            security.passwordProtected
-              ? t("account.shares.modal.edit.password.keep")
-              : t("upload.modal.accordion.security.password.placeholder")
-          }
-          autoComplete="new-password"
-          disabled={form.values.removePassword}
-          {...form.getInputProps("password")}
-          handlePasswordGenerate={(password) => {
-            form.setFieldValue("password", password);
-          }}
-          generatorConfig={password}
-        />
-        {security.passwordProtected && (
-          <Checkbox
-            label={t("account.shares.modal.edit.password.remove")}
-            {...form.getInputProps("removePassword", { type: "checkbox" })}
-          />
+        {!security.restrictToRecipients && (
+          <>
+            <PasswordFieldWithGenerateButton
+              variant="filled"
+              label={t("upload.modal.accordion.security.password.label")}
+              placeholder={
+                security.passwordProtected
+                  ? t("account.shares.modal.edit.password.keep")
+                  : t("upload.modal.accordion.security.password.placeholder")
+              }
+              autoComplete="new-password"
+              disabled={form.values.removePassword}
+              {...form.getInputProps("password")}
+              handlePasswordGenerate={(password) => {
+                form.setFieldValue("password", password);
+              }}
+              generatorConfig={password}
+            />
+            {security.passwordProtected && (
+              <Checkbox
+                label={t("account.shares.modal.edit.password.remove")}
+                {...form.getInputProps("removePassword", { type: "checkbox" })}
+              />
+            )}
+          </>
         )}
         <NumberInput
           min={1}

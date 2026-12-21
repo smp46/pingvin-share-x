@@ -1,13 +1,13 @@
 {
   "urlNotDefined": "未定義 LDAP 伺服器 URL",
   "bindFailed": "無法綁定到默認用戶",
-  "defaultUserBindFailed": "Failed to bind to default user: {error}",
-  "emptyPassword": "Authentication for username {username} failed. Empty password.",
-  "invalidUsernamePattern": "Username {username} does not match username pattern. Authentication failed.",
-  "tooManyUsersFound": "Authentication for username {username} failed. Too many users found with query {searchQuery}",
-  "noUserFound": "Authentication for username {username} failed. No user found with query {searchQuery}",
-  "tryingToAuthenticate": "Trying to authenticate {username} against LDAP user {dn}",
-  "invalidCredentials": "Failed to authenticate {username} against {dn}. Invalid credentials.",
-  "userBindFailure": "User bind failure: {error}",
-  "connectError": "Connect error: {error}"
+  "defaultUserBindFailed": "無法繫結至預設使用者：{error}",
+  "emptyPassword": "使用者名稱 {username} 驗證失敗：密碼為空。",
+  "invalidUsernamePattern": "使用者名稱 {username} 不符合使用者名稱格式，驗證失敗。",
+  "tooManyUsersFound": "使用者名稱 {username} 驗證失敗：使用查詢 {searchQuery} 找到過多使用者",
+  "noUserFound": "使用者名稱 {username} 驗證失敗：使用查詢 {searchQuery} 找不到使用者",
+  "tryingToAuthenticate": "正在嘗試對 LDAP 使用者 {dn} 驗證 {username}",
+  "invalidCredentials": "無法對 {dn} 驗證 {username}：憑證無效。",
+  "userBindFailure": "使用者繫結失敗：{error}",
+  "connectError": "連線錯誤：{error}"
 }

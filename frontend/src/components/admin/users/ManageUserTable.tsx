@@ -97,25 +97,23 @@ const ManageUserTable = ({
                   )}
                   <td>
                     <Group position="right">
-                      {user.isLdap ? null : (
-                        <HoverTip label={t("common.button.edit")}>
-                          <ActionIcon
-                            variant="light"
-                            color="blue"
-                            size={25}
-                            onClick={() =>
-                              showUpdateUserModal(
-                                modals,
-                                user,
-                                getUsers,
-                                customPasswordPolicy,
-                              )
-                            }
-                          >
-                            <TbEdit />
-                          </ActionIcon>
-                        </HoverTip>
-                      )}
+                      <HoverTip label={t("common.button.edit")}>
+                        <ActionIcon
+                          variant="light"
+                          color="blue"
+                          size={25}
+                          onClick={() =>
+                            showUpdateUserModal(
+                              modals,
+                              user,
+                              getUsers,
+                              customPasswordPolicy,
+                            )
+                          }
+                        >
+                          <TbEdit />
+                        </ActionIcon>
+                      </HoverTip>
                       <HoverTip label={t("common.button.delete")}>
                         <ActionIcon
                           variant="light"

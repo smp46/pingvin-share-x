@@ -10,6 +10,7 @@ export default {
   "navbar.avatar.account": "Mon compte",
   "navbar.avatar.admin": "Administration",
   "navbar.avatar.signout": "Se déconnecter",
+  "navbar.toggle-menu": "Afficher/masquer le menu",
   // END navbar
 
   // Footer
@@ -60,6 +61,7 @@ export default {
   "signup.input.email": "Adresse email",
   "signup.input.email.placeholder": "Votre courriel",
   "signup.button.submit": "Commençons",
+  "signup.error.username-invalid": "Le nom d'utilisateur ne peut contenir que des lettres, des chiffres, des points et des tirets bas",
   // /auth/verify
   "verify.title": "Vérifier le compte",
   "verify.success": "Votre compte a été vérifié avec succès ! Vous pouvez désormais vous connecter.",
@@ -222,6 +224,7 @@ export default {
   "admin.button.users": "Gestion des utilisateurs",
   "admin.button.shares": "Gestion des partages",
   "admin.button.config": "Paramètres",
+  "admin.button.update": "Mettre à jour",
   "admin.version": "Version",
   // END /admin
 
@@ -290,6 +293,10 @@ export default {
   "upload.notify.generic-error": "Une erreur est survenue durant le traitement de votre partage.",
   "upload.notify.count-failed": "{count} fichier(s) n’a(ont) pas pu être envoyé(s). Veuillez réessayer.",
   "upload.notify.duplicate-skipped": "Fichier dupliqué ignoré : {name}",
+  "upload.shared.title": "Ajouter les fichiers partagés ?",
+  "upload.shared.description": "{count, plural, =1 {Ce fichier a été} other {Ces # fichiers ont été}} partagé(s) avec l'application. N'ajoutez que les fichiers que vous avez partagés vous-même.",
+  "upload.shared.add": "Ajouter",
+  "upload.shared.notify.failed": "Les fichiers partagés n'ont pas pu être reçus.",
   "upload.reverse-share.error.invalid.title": "Lien de partage inversé invalide",
   "upload.reverse-share.error.invalid.description": "Ce partage inversé a expiré ou n'est pas valide.",
   "upload.error.not-allowed.title": "Création de partage non autorisée",
@@ -318,6 +325,8 @@ export default {
   "filelist.collapse-folder": "Replier le dossier",
   "filelist.sort-ascending": "Trier par ordre croissant",
   "filelist.sort-descending": "Trier par ordre décroissant",
+  // PasswordFieldWithGenerateButton.tsx
+  "password-generator.copy.message": "Le mot de passe a été copié dans le presse-papiers",
   // showCreateUploadModal.tsx
   "upload.modal.title": "Créer un partage",
   "upload.modal.link.error.invalid": "Ne peut contenir que des lettres, des chiffres, des tirets bas et des traits d'union",
@@ -444,6 +453,8 @@ export default {
   "admin.config.appearance.upload-progress-style.circle": "Indicateur circulaire",
   "admin.config.appearance.upload-progress-style.circle-percentage": "Cercle avec des pourcentages",
   "admin.config.appearance.upload-progress-style.percentage-time": "Pourcentage et temps restant",
+  "admin.config.appearance.enable-gallery-view-toggle": "Activer le bouton de vue galerie",
+  "admin.config.appearance.enable-gallery-view-toggle.description": "Afficher un bouton sur la page de partage permettant aux visiteurs de basculer entre la vue liste et la vue galerie.",
   "admin.config.general.app-url": "URL de l’appli",
   "admin.config.general.app-url.description": "Depuis quel URL le partage Pingvin est disponible",
   "admin.config.security.secure-cookies": "Cookies sécurisés",
@@ -457,6 +468,8 @@ export default {
   "admin.config.appearance.logo-dark": "Logo du mode sombre",
   "admin.config.appearance.logo-dark.description": "Veuillez téléverser un logo distinct pour le mode sombre. L'image doit être au format PNG et avoir les proportions 1:1.",
   "admin.config.appearance.logo.placeholder": "Sélectionner une image",
+  "admin.config.security.prefill-generated-password": "Pré-remplir le mot de passe généré",
+  "admin.config.security.prefill-generated-password.description": "Pré-remplir un mot de passe généré pour les partages. Si une politique de mot de passe personnalisée est configurée, elle sera utilisée pour la génération.",
   "admin.config.security.custom-password-policy": "Politique de mot de passe personnalisée",
   "admin.config.security.custom-password-policy.description": "Activer ou non la personnalisation de la politique de mot de passe. Si désactivé, la politique par défaut d'un minimum de 8 caractères est utilisée.",
   "admin.config.security.min-length": "Longueur minimale",
@@ -722,6 +735,8 @@ export default {
   "common.button.disable": "Désactiver",
   "common.button.share": "Partager",
   "common.button.generate": "Générer",
+  "common.button.show-password": "Afficher le mot de passe",
+  "common.button.hide-password": "Masquer le mot de passe",
   "common.button.done": "Terminer",
   "common.text.link": "Lien",
   "common.text.navigate-to-link": "Visiter le lien",
@@ -729,6 +744,8 @@ export default {
   "common.text.redirecting": "Redirection...",
   "common.button.go-back": "Précédent",
   "common.button.go-home": "Accueil",
+  "common.button.list-view": "Vue liste",
+  "common.button.gallery-view": "Vue galerie",
   "common.notify.copied": "Votre lien a été copié dans le presse-papiers",
   "common.notify.copied-link": "Votre lien a été copié dans le presse-papiers",
   "common.success": "Opération réussie",
