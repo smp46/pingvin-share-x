@@ -4,6 +4,7 @@ import { TbCheck, TbEdit, TbTrash } from "react-icons/tb";
 import User from "../../../types/user.type";
 import showUpdateUserModal from "./showUpdateUserModal";
 import { FormattedMessage } from "react-intl";
+import useUser from "../../../hooks/user.hook";
 import useTranslate from "../../../hooks/useTranslate.hook";
 import { HoverTip } from "../../core/HoverTip";
 import { byteToHumanSizeString } from "../../../utils/fileSize.util";
@@ -24,6 +25,7 @@ const ManageUserTable = ({
 }) => {
   const modals = useModals();
   const t = useTranslate();
+  const { user: currentUser, refreshUser } = useUser();
 
   const showDisplayName = users.some((user) => !!user.displayName);
   const showStorageQuota = users.some((user) => !!user.storageQuotaLimit);
@@ -106,7 +108,12 @@ const ManageUserTable = ({
                             showUpdateUserModal(
                               modals,
                               user,
-                              getUsers,
+                              async () => {
+                                getUsers();
+                                if (user.id === currentUser?.id) {
+                                  await refreshUser({ throwOnError: true });
+                                }
+                              },
                               customPasswordPolicy,
                             )
                           }

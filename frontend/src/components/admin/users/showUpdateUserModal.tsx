@@ -28,7 +28,7 @@ import PasswordFieldWithGenerateButton from "../../field/PasswordFieldWithGenera
 const showUpdateUserModal = (
   modals: ModalsContextProps,
   user: User,
-  getUsers: () => void,
+  getUsers: () => Promise<void>,
   customPasswordPolicy: CustomPasswordPolicy,
 ) => {
   const t = translateOutsideContext();
@@ -53,7 +53,7 @@ const Body = ({
 }: {
   modals: ModalsContextProps;
   user: User;
-  getUsers: () => void;
+  getUsers: () => Promise<void>;
   customPasswordPolicy: CustomPasswordPolicy;
 }) => {
   const t = useTranslate();
@@ -196,10 +196,8 @@ const Body = ({
                     : null,
                 })
             )
-              .then(() => {
-                getUsers();
-                modals.closeAll();
-              })
+              .then(getUsers)
+              .then(() => modals.closeAll())
               .catch(toast.axiosError);
           },
           (errors) => {
