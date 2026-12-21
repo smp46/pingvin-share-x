@@ -6,6 +6,7 @@ import { Entry } from "ldapts";
 import { I18nService } from "nestjs-i18n";
 import { AuthSignInDTO } from "src/auth/dto/authSignIn.dto";
 import { EmailService } from "src/email/email.service";
+import { LdapService } from "src/auth/ldap.service";
 import { PrismaService } from "src/prisma/prisma.service";
 import { inspect } from "util";
 import { ConfigService } from "../config/config.service";
@@ -23,6 +24,7 @@ export class UserSevice {
     private fileService: FileService,
     private configService: ConfigService,
     private readonly i18n: I18nService,
+    private readonly ldapService: LdapService,
   ) {}
 
   async list() {
@@ -87,6 +89,29 @@ export class UserSevice {
   }
 
   async update(id: string, user: UpdateUserDto) {
+    if (
+      typeof user.email === "string" &&
+      this.configService.get("ldap.enabled")
+    ) {
+      const target = await this.prisma.user.findUnique({
+        where: { id },
+        select: { email: true, ldapDN: true },
+      });
+      if (target?.ldapDN && user.email !== target.email) {
+        let entry: Entry | null;
+        try {
+          entry = await this.ldapService.getEntryByDn(target.ldapDN);
+        } catch {
+          throw new BadRequestException(
+            this.i18n.t("auth.ldapEmailLookupFailed"),
+          );
+        }
+        if (entry && this.getLdapEntryEmail(entry)) {
+          throw new BadRequestException(this.i18n.t("auth.ldapEmailManaged"));
+        }
+      }
+    }
+
     try {
       if (
         typeof user.password === "string" &&
@@ -159,12 +184,28 @@ export class UserSevice {
     return await this.prisma.user.delete({ where: { id } });
   }
 
+  private getLdapEntryEmail(entry: Entry): string | null {
+    const fieldNameEmail = this.configService.get("ldap.fieldNameEmail");
+    if (fieldNameEmail in entry) {
+      const value = Array.isArray(entry[fieldNameEmail])
+        ? entry[fieldNameEmail][0]
+        : entry[fieldNameEmail];
+      if (value) {
+        return value.toString();
+      }
+    } else {
+      this.logger.warn(
+        `Trying to create/update a ldap user but the email field ${fieldNameEmail} is not present.`,
+      );
+    }
+    return null;
+  }
+
   async findOrCreateFromLDAP(
     providedCredentials: AuthSignInDTO,
     ldapEntry: Entry,
   ) {
     const fieldNameMemberOf = this.configService.get("ldap.fieldNameMemberOf");
-    const fieldNameEmail = this.configService.get("ldap.fieldNameEmail");
     const fieldNameDisplayName = this.configService.get(
       "ldap.fieldNameDisplayName",
     );
@@ -182,19 +223,7 @@ export class UserSevice {
       );
     }
 
-    let userEmail: string | null = null;
-    if (fieldNameEmail in ldapEntry) {
-      const value = Array.isArray(ldapEntry[fieldNameEmail])
-        ? ldapEntry[fieldNameEmail][0]
-        : ldapEntry[fieldNameEmail];
-      if (value) {
-        userEmail = value.toString();
-      }
-    } else {
-      this.logger.warn(
-        `Trying to create/update a ldap user but the email field ${fieldNameEmail} is not present.`,
-      );
-    }
+    const userEmail = this.getLdapEntryEmail(ldapEntry);
 
     let userDisplayName: string | null = null;
     if (fieldNameDisplayName in ldapEntry) {
@@ -204,11 +233,6 @@ export class UserSevice {
       if (value && value.toString().match(/^[\p{L} ,.'-]*$/u)) {
         userDisplayName = value.toString();
       }
-    }
-
-    if (providedCredentials.email) {
-      /* if LDAP does not provides an users email address, take the user provided email address instead */
-      userEmail = providedCredentials.email;
     }
 
     const randomId = crypto.randomUUID();
