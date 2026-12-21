@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Редагувати користувача: {username}",
   "admin.users.edit.update.admin-privileges": "Права адміністратора",
   "admin.users.edit.update.email-verified": "Електронну пошту підтверджено",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Дозволити створення завантажень",
   "admin.users.edit.permissions.allow-share.description": "Чи дозволено цьому користувачеві завантажувати файли та створювати нові завантаження",
   "admin.users.edit.permissions.allow-reverse-share": "Дозволити створення зворотних завантажень",

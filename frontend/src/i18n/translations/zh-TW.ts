@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "編輯使用者： {username}",
   "admin.users.edit.update.admin-privileges": "管理員",
   "admin.users.edit.update.email-verified": "Email 已驗證",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "允許建立分享",
   "admin.users.edit.permissions.allow-share.description": "是否允許此使用者上傳並建立新分享",
   "admin.users.edit.permissions.allow-reverse-share": "允許建立回傳分享",

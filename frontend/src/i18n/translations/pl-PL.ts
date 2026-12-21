@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Edytuj użytkownika: {username}",
   "admin.users.edit.update.admin-privileges": "Uprawnienia administratora",
   "admin.users.edit.update.email-verified": "Adres e-mail zweryfikowany",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Zezwalaj na tworzenie udziałów",
   "admin.users.edit.permissions.allow-share.description": "Czy ten użytkownik może przesyłać pliki i tworzyć nowe udziały",
   "admin.users.edit.permissions.allow-reverse-share": "Zezwalaj na tworzenie udziałów odwrotnych",

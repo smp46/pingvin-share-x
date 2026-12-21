@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "แก้ไขผู้ใช้: {username}",
   "admin.users.edit.update.admin-privileges": "สิทธิ์ของผู้ดูแลระบบ",
   "admin.users.edit.update.email-verified": "ยืนยันอีเมลแล้ว",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "อนุญาตให้สร้างการแชร์",
   "admin.users.edit.permissions.allow-share.description": "กำหนดว่าผู้ใช้นี้ได้รับอนุญาตให้อัปโหลดและสร้างการแชร์ใหม่หรือไม่",
   "admin.users.edit.permissions.allow-reverse-share": "อนุญาตให้สร้างรีเวิร์สแชร์",

@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Chỉnh sửa người dùng: {username}",
   "admin.users.edit.update.admin-privileges": "Quyền quản trị viên",
   "admin.users.edit.update.email-verified": "Email đã xác minh",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Cho phép tạo chia sẻ",
   "admin.users.edit.permissions.allow-share.description": "Có cho phép người dùng này tải lên và tạo chia sẻ mới hay không",
   "admin.users.edit.permissions.allow-reverse-share": "Cho phép tạo chia sẻ ngược",

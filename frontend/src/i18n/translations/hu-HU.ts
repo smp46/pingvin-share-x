@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "{username} felhasználó szerkesztése",
   "admin.users.edit.update.admin-privileges": "Adminisztrátori jogosultságok",
   "admin.users.edit.update.email-verified": "Ellenőrzött e-mail cím",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Megosztások létrehozásának engedélyezése",
   "admin.users.edit.permissions.allow-share.description": "Meghatározza, hogy a felhasználó feltölthet-e és létrehozhat-e új megosztásokat.",
   "admin.users.edit.permissions.allow-reverse-share": "Fordított megosztások létrehozásának engedélyezése",

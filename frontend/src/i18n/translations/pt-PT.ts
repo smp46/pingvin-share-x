@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Editar utilizador: {username}",
   "admin.users.edit.update.admin-privileges": "Privilégios de administrador",
   "admin.users.edit.update.email-verified": "E-mail verificado",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Permitir criar partilhas",
   "admin.users.edit.permissions.allow-share.description": "Se este utilizador tem permissão para carregar e criar novas partilhas",
   "admin.users.edit.permissions.allow-reverse-share": "Permitir criar partilhas inversas",

@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Редактиране на потребител: {username}",
   "admin.users.edit.update.admin-privileges": "Администраторски права",
   "admin.users.edit.update.email-verified": "Имейлът е потвърден",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Разрешаване на създаване на споделяния",
   "admin.users.edit.permissions.allow-share.description": "Дали този потребител има разрешение да качва и създава нови споделяния",
   "admin.users.edit.permissions.allow-reverse-share": "Разрешаване на създаване на реверсивни споделяния",

@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Gebruiker bewerken: {username}",
   "admin.users.edit.update.admin-privileges": "Beheerdersrechten",
   "admin.users.edit.update.email-verified": "E-mailadres geverifieerd",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Aanmaken van shares toestaan",
   "admin.users.edit.permissions.allow-share.description": "Of deze gebruiker bestanden mag uploaden en nieuwe shares mag aanmaken",
   "admin.users.edit.permissions.allow-reverse-share": "Aanmaken van omgekeerde shares toestaan",

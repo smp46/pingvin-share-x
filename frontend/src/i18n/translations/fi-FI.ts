@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Muokkaa käyttäjää: {username}",
   "admin.users.edit.update.admin-privileges": "Ylläpitäjän oikeudet",
   "admin.users.edit.update.email-verified": "Sähköposti vahvistettu",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Salli jakojen luominen",
   "admin.users.edit.permissions.allow-share.description": "Saako tämä käyttäjä ladata tiedostoja ja luoda uusia jakoja",
   "admin.users.edit.permissions.allow-reverse-share": "Salli käänteisten jakojen luominen",
