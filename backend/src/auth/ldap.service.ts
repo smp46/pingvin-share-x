@@ -1,7 +1,12 @@
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { inspect } from "node:util";
 import { ConfigService } from "../config/config.service";
-import { Client, Entry, InvalidCredentialsError } from "ldapts";
+import {
+  Client,
+  Entry,
+  InvalidCredentialsError,
+  NoSuchObjectError,
+} from "ldapts";
 import { I18nService } from "nestjs-i18n";
 
 @Injectable()
@@ -43,6 +48,35 @@ export class LdapService {
     }
 
     return ldapClient;
+  }
+
+  public async getEntryByDn(dn: string): Promise<Entry | null> {
+    const ldapClient = await this.createLdapConnection();
+    try {
+      const { searchEntries } = await ldapClient.search(dn, {
+        scope: "base",
+        filter: "(objectClass=*)",
+        attributes: ["*"],
+        returnAttributeValues: true,
+      });
+      return searchEntries[0] ?? null;
+    } catch (error) {
+      if (error instanceof NoSuchObjectError) {
+        return null;
+      }
+      this.logger.warn(
+        this.i18n.t("ldap.connectError", {
+          args: { error: inspect(error) },
+        }),
+      );
+      throw error;
+    } finally {
+      try {
+        await ldapClient.unbind();
+      } catch {
+        /* ignore unbind error */
+      }
+    }
   }
 
   public async authenticateUser(
