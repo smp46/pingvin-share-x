@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "ویرایش کاربر: {username}",
   "admin.users.edit.update.admin-privileges": "اختیارات مدیر",
   "admin.users.edit.update.email-verified": "ایمیل تأیید شده",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "اجازه ایجاد اشتراک",
   "admin.users.edit.permissions.allow-share.description": "آیا این کاربر مجاز به بارگذاری و ایجاد اشتراک‌های جدید است یا خیر",
   "admin.users.edit.permissions.allow-reverse-share": "اجازه ایجاد اشتراک معکوس",
