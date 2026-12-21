@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Redigera användare: {username}",
   "admin.users.edit.update.admin-privileges": "Administratörsbehörigheter",
   "admin.users.edit.update.email-verified": "E-post verifierad",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Tillåt att skapa delningar",
   "admin.users.edit.permissions.allow-share.description": "Om denna användare har tillåtelse att ladda upp och skapa nya delningar",
   "admin.users.edit.permissions.allow-reverse-share": "Tillåt att skapa omvända delningar",
