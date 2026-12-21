@@ -59,6 +59,7 @@ export type MyReverseShare = {
   shareExpiration: Date;
   remainingUses: number;
   token: string;
+  description?: string | null;
   shares: MyShare[];
 };
 

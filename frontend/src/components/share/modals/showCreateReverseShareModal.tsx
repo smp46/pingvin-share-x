@@ -8,6 +8,7 @@ import {
   Stack,
   Switch,
   Text,
+  Textarea,
 } from "@mantine/core";
 import { useForm, yupResolver } from "@mantine/form";
 import { useModals } from "@mantine/modals";
@@ -106,6 +107,7 @@ const Body = ({
         ? true
         : getCookie("reverse-share.simplified") === "true",
       publicAccess: getCookie("reverse-share.public-access") !== "false",
+      description: "",
     },
     validate: yupResolver(
       yup.object().shape({
@@ -133,6 +135,9 @@ const Body = ({
             }),
           )
           .required(t("common.error.field-required")),
+        description: yup
+          .string()
+          .max(512, t("common.error.too-long", { length: 512 })),
       }),
     ),
   });
@@ -186,6 +191,7 @@ const Body = ({
         values.simplified,
         values.publicAccess,
         values.token,
+        values.description.trim(),
       )
       .then(({ token }) => {
         modals.closeAll();
@@ -206,6 +212,20 @@ const Body = ({
             appUrl={appUrl}
             defaultAppUrl={defaultAppUrl}
             pathPrefix="/upload/"
+          />
+          <Textarea
+            variant="filled"
+            autosize
+            minRows={2}
+            maxRows={6}
+            label={t("account.reverseShares.modal.description.label")}
+            description={t(
+              "account.reverseShares.modal.description.description",
+            )}
+            placeholder={t(
+              "account.reverseShares.modal.description.placeholder",
+            )}
+            {...form.getInputProps("description")}
           />
           <div>
             <Grid align={form.errors.expiration_num ? "center" : "flex-end"}>
