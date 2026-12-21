@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "编辑用户 {username}",
   "admin.users.edit.update.admin-privileges": "管理员",
   "admin.users.edit.update.email-verified": "邮箱已验证",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "允许创建分享",
   "admin.users.edit.permissions.allow-share.description": "是否允许该用户上传并创建新分享",
   "admin.users.edit.permissions.allow-reverse-share": "允许创建反向分享",
