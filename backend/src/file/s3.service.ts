@@ -438,8 +438,19 @@ export class S3FileService {
       this.logger.error("Archive error", err);
     });
 
+    // When the client aborts, the archive is destroyed. Close the S3 body
+    // that is currently being read so its socket is released, and stop
+    // fetching the remaining files.
+    let aborted = false;
+    let currentBody: Readable | undefined;
+    archive.once("close", () => {
+      aborted = true;
+      currentBody?.destroy();
+    });
+
     const processFiles = async () => {
       for (const file of files) {
+        if (aborted) return;
         const key = this.objectKey(shareId, file, legacy);
         try {
           const response = await s3Instance.send(
@@ -451,18 +462,26 @@ export class S3FileService {
 
           if (response.Body instanceof Readable) {
             const body = response.Body as Readable;
+            if (aborted) {
+              body.destroy();
+              return;
+            }
+            currentBody = body;
             archive.append(body, { name: file.name });
             // Wait for this file to be fully appended before moving to the next one to avoid overwhelming memory/connections
             await new Promise((resolve, reject) => {
               body.on("end", resolve);
               body.on("error", reject);
+              // Destroyed after an abort: "close" fires without "end"
+              body.on("close", resolve);
             });
+            currentBody = undefined;
           }
         } catch (error) {
           this.logger.error(`Error processing file ${file.name}`, error);
         }
       }
-      archive.finalize();
+      if (!aborted) archive.finalize();
     };
 
     processFiles();
