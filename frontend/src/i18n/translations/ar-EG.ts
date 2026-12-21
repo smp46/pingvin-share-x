@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "تعديل المستخدم: {username}",
   "admin.users.edit.update.admin-privileges": "صلاحيات المدير",
   "admin.users.edit.update.email-verified": "تم تأكيد البريد الإلكتروني",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "السماح بإنشاء المشاركات",
   "admin.users.edit.permissions.allow-share.description": "تحديد ما إذا كان يُسمح لهذا المستخدم برفع وإنشاء مشاركات جديدة",
   "admin.users.edit.permissions.allow-reverse-share": "السماح بإنشاء المشاركات العكسية",
