@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Rediger brukar: {username}",
   "admin.users.edit.update.admin-privileges": "Administratorløyve",
   "admin.users.edit.update.email-verified": "E-post verifisert",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Tillat å opprette delingar",
   "admin.users.edit.permissions.allow-share.description": "Om denne brukaren har løyve til å laste opp og opprette nye delingar",
   "admin.users.edit.permissions.allow-reverse-share": "Tillat å opprette omvende delingar",
