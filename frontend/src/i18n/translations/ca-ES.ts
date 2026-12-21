@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Editar usuari: {username}",
   "admin.users.edit.update.admin-privileges": "Privilegis d'administrador",
   "admin.users.edit.update.email-verified": "Correu electrònic verificat",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Permetre crear comparticions",
   "admin.users.edit.permissions.allow-share.description": "Si aquest usuari té permís per pujar i crear noves comparticions",
   "admin.users.edit.permissions.allow-reverse-share": "Permetre crear comparticions inverses",
