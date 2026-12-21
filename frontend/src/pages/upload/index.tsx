@@ -377,6 +377,7 @@ const Upload = ({
         </Button>
       </Group>
       <Dropzone
+        fullScreenOnDrag
         title={
           !autoOpenCreateUploadModal && files.length > 0
             ? t("share.edit.append-upload")
