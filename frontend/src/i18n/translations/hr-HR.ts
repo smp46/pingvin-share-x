@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Uredi korisnika: {username}",
   "admin.users.edit.update.admin-privileges": "Administratorske privilegije",
   "admin.users.edit.update.email-verified": "Email potvrđen",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Dozvoli kreiranje dijeljenja",
   "admin.users.edit.permissions.allow-share.description": "Je li ovom korisniku dozvoljeno otpremati i kreirati nova dijeljenja",
   "admin.users.edit.permissions.allow-reverse-share": "Dozvoli kreiranje obrnutih dijeljenja",
