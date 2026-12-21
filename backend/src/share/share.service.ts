@@ -19,6 +19,7 @@ import { ConfigService } from "src/config/config.service";
 import { EmailService } from "src/email/email.service";
 import { FileService } from "src/file/file.service";
 import { PrismaService } from "src/prisma/prisma.service";
+import { retryOnUniqueConflict } from "src/prisma/unique-conflict";
 import { ReverseShareService } from "src/reverseShare/reverseShare.service";
 import { SystemService } from "src/system/system.service";
 import { parseRelativeDateToAbsolute } from "src/utils/date.util";
@@ -27,6 +28,8 @@ import { getUserActiveStorageUsage } from "src/utils/storageQuota.util";
 import { SHARE_DIRECTORY } from "../constants";
 import { CreateShareDTO } from "./dto/createShare.dto";
 import { UpdateShareDTO } from "./dto/updateShare.dto";
+
+const MAX_INT32 = 2147483647;
 
 @Injectable()
 export class ShareService {
@@ -342,13 +345,15 @@ export class ShareService {
     // Auto-link email recipients who are registered users so the share appears in their dashboard
     if (this.configService.get("share.enableUserRecipients")) {
       for (const matchedUser of matchedUsers) {
-        await this.prisma.shareUserRecipient.upsert({
-          where: {
-            userId_shareId: { userId: matchedUser.id, shareId: share.id },
-          },
-          create: { userId: matchedUser.id, shareId: share.id },
-          update: {},
-        });
+        await retryOnUniqueConflict(() =>
+          this.prisma.shareUserRecipient.upsert({
+            where: {
+              userId_shareId: { userId: matchedUser.id, shareId: share.id },
+            },
+            create: { userId: matchedUser.id, shareId: share.id },
+            update: {},
+          }),
+        );
       }
     }
 
@@ -596,23 +601,25 @@ export class ShareService {
 
     if (!nextPassword && !nextMaxViews && !isRestricted) {
       if (currentSecurity) {
-        await this.prisma.shareSecurity.delete({ where: { shareId } });
+        await this.prisma.shareSecurity.deleteMany({ where: { shareId } });
       }
       return;
     }
 
-    await this.prisma.shareSecurity.upsert({
-      where: { shareId },
-      create: {
-        share: { connect: { id: shareId } },
-        password: nextPassword,
-        maxViews: nextMaxViews,
-      },
-      update: {
-        password: nextPassword,
-        maxViews: nextMaxViews,
-      },
-    });
+    await retryOnUniqueConflict(() =>
+      this.prisma.shareSecurity.upsert({
+        where: { shareId },
+        create: {
+          shareId,
+          password: nextPassword,
+          maxViews: nextMaxViews,
+        },
+        update: {
+          password: nextPassword,
+          maxViews: nextMaxViews,
+        },
+      }),
+    );
   }
 
   async isShareCompleted(id: string) {
@@ -692,28 +699,30 @@ export class ShareService {
   }
 
   async handleViewCount(id: string, maxViews?: number) {
-    await this.prisma.$transaction(async (tx) => {
-      const share = await tx.share.findUnique({
-        where: { id },
-        select: { views: true },
-      });
-
-      if (!share) {
-        throw new NotFoundException(this.i18n.t("share.notFound"));
-      }
-
-      if (maxViews && share.views >= maxViews) {
-        throw new ForbiddenException(
-          this.i18n.t("share.maxViewsExceeded"),
-          "share_max_views_exceeded",
-        );
-      } else {
-        await tx.share.update({
-          where: { id },
-          data: { views: { increment: 1 } },
-        });
-      }
+    // A single conditional update, so the limit holds under concurrent
+    // requests without keeping a transaction open. The counter stops at the
+    // INT max so it never overflows the column.
+    const { count } = await this.prisma.share.updateMany({
+      where: {
+        id,
+        views: { lt: maxViews ? Math.min(maxViews, MAX_INT32) : MAX_INT32 },
+      },
+      data: { views: { increment: 1 } },
     });
+    if (count > 0) return;
+
+    const share = await this.prisma.share.findUnique({
+      where: { id },
+      select: { id: true },
+    });
+    if (!share) {
+      throw new NotFoundException(this.i18n.t("share.notFound"));
+    }
+    if (!maxViews) return;
+    throw new ForbiddenException(
+      this.i18n.t("share.maxViewsExceeded"),
+      "share_max_views_exceeded",
+    );
   }
 
   async isUserRecipient(
@@ -752,11 +761,13 @@ export class ShareService {
     if (share.userRecipients.some((r) => r.userId === user.id)) return;
     if (!(await this.isUserRecipient(share, user))) return;
 
-    await this.prisma.shareUserRecipient.upsert({
-      where: { userId_shareId: { userId: user.id, shareId: share.id } },
-      create: { userId: user.id, shareId: share.id },
-      update: {},
-    });
+    await retryOnUniqueConflict(() =>
+      this.prisma.shareUserRecipient.upsert({
+        where: { userId_shareId: { userId: user.id, shareId: share.id } },
+        create: { userId: user.id, shareId: share.id },
+        update: {},
+      }),
+    );
   }
 
   async getShareToken(shareId: string, password: string, user?: User) {
