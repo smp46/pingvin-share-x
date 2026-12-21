@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "Kullanıcıyı düzenle: {username}",
   "admin.users.edit.update.admin-privileges": "Yönetici yetkileri",
   "admin.users.edit.update.email-verified": "E-posta doğrulandı",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "Paylaşım oluşturmaya izin ver",
   "admin.users.edit.permissions.allow-share.description": "Bu kullanıcının dosya yüklemesine ve yeni paylaşımlar oluşturmasına izin verilip verilmeyeceği",
   "admin.users.edit.permissions.allow-reverse-share": "Karşı paylaşım oluşturmaya izin ver",
