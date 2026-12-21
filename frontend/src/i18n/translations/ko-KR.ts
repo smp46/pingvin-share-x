@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "사용자 수정: {username}",
   "admin.users.edit.update.admin-privileges": "Admin Privilege",
   "admin.users.edit.update.email-verified": "이메일 인증됨",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "공유 생성 허용",
   "admin.users.edit.permissions.allow-share.description": "이 사용자가 새 공유를 업로드하고 생성하도록 허용할지 여부",
   "admin.users.edit.permissions.allow-reverse-share": "역방향 공유 생성 허용",
