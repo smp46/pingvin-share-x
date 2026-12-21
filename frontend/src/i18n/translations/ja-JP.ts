@@ -241,6 +241,7 @@ export default {
   "admin.users.edit.update.title": "ユーザーの編集: {username}",
   "admin.users.edit.update.admin-privileges": "管理者権限",
   "admin.users.edit.update.email-verified": "メール確認済み",
+  "admin.users.edit.update.ldap-email-hint": "Only saved if the LDAP directory has no email for this user. Otherwise the directory email is used.",
   "admin.users.edit.permissions.allow-share": "共有の作成を許可",
   "admin.users.edit.permissions.allow-share.description": "このユーザーにアップロードおよび新しい共有の作成を許可するかどうか",
   "admin.users.edit.permissions.allow-reverse-share": "ファイルリクエストの作成を許可",
