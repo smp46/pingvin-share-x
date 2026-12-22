@@ -20,6 +20,7 @@ const Share = ({ reverseShareToken }: { reverseShareToken: string }) => {
 
   const [maxShareSize, setMaxShareSize] = useState(0);
   const [simplified, setSimplified] = useState(false);
+  const [easyUpload, setEasyUpload] = useState(false);
 
   useEffect(() => {
     shareService
@@ -27,6 +28,7 @@ const Share = ({ reverseShareToken }: { reverseShareToken: string }) => {
       .then((reverseShareTokenData) => {
         setMaxShareSize(parseInt(reverseShareTokenData.maxShareSize));
         setSimplified(reverseShareTokenData.simplified);
+        setEasyUpload(reverseShareTokenData.easyUpload);
         setIsLoading(false);
       })
       .catch(() => {
@@ -47,6 +49,7 @@ const Share = ({ reverseShareToken }: { reverseShareToken: string }) => {
       isReverseShare
       maxShareSize={maxShareSize}
       simplified={simplified}
+      easyUploadToken={easyUpload ? reverseShareToken : undefined}
     />
   );
 };

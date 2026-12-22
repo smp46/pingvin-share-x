@@ -1,5 +1,6 @@
 import {
   Button,
+  Checkbox,
   Col,
   Grid,
   Group,
@@ -28,6 +29,10 @@ import toast from "../../../utils/toast.util";
 import FileSizeInput from "../../core/FileSizeInput";
 import CustomUrlInput from "../CustomUrlInput";
 import showCompletedReverseShareModal from "./showCompletedReverseShareModal";
+
+// Every file selection of an easy upload uses the link once, so one use is
+// rarely enough
+const EASY_UPLOAD_MAX_USE_COUNT = 50;
 
 const showCreateReverseShareModal = (
   modals: ModalsContextProps,
@@ -92,19 +97,23 @@ const Body = ({
     ? defaultExpiration
     : { value: 7, unit: "days" };
 
+  const initialSimplified =
+    reverseShareSimpleOnly || getCookie("reverse-share.simplified") === "true";
+  const initialEasyUpload =
+    initialSimplified && getCookie("reverse-share.easy-upload") === "true";
+
   const form = useForm({
     initialValues: {
       token: generatedToken,
       maxShareSize: userMaxShareSize,
-      maxUseCount: 1,
+      maxUseCount: initialEasyUpload ? EASY_UPLOAD_MAX_USE_COUNT : 1,
       sendEmailNotification:
         showSendEmailNotificationOption &&
         getCookie("reverse-share.send-email-notification") === "true",
       expiration_num: defaultTimespan.value,
       expiration_unit: `-${defaultTimespan.unit}` as string,
-      simplified: reverseShareSimpleOnly
-        ? true
-        : getCookie("reverse-share.simplified") === "true",
+      simplified: initialSimplified,
+      easyUpload: initialEasyUpload,
       publicAccess: getCookie("reverse-share.public-access") !== "false",
     },
     validate: yupResolver(
@@ -137,14 +146,29 @@ const Body = ({
     ),
   });
 
+  const setEasyUpload = (easyUpload: boolean) => {
+    form.setFieldValue("easyUpload", easyUpload);
+
+    // Only adjust the default values, not a number chosen by the user
+    if (easyUpload && form.values.maxUseCount === 1) {
+      form.setFieldValue("maxUseCount", EASY_UPLOAD_MAX_USE_COUNT);
+    } else if (
+      !easyUpload &&
+      form.values.maxUseCount === EASY_UPLOAD_MAX_USE_COUNT
+    ) {
+      form.setFieldValue("maxUseCount", 1);
+    }
+  };
+
   const onSubmit = form.onSubmit(async (values) => {
     if (!(await shareService.isReverseShareTokenAvailable(values.token))) {
       form.setFieldError("token", t("upload.modal.link.error.taken"));
       return;
     }
 
-    // remember simplified, publicAccess and sendEmailNotification in cookies
+    // remember simplified, easyUpload, publicAccess and sendEmailNotification in cookies
     setCookie("reverse-share.simplified", values.simplified);
+    setCookie("reverse-share.easy-upload", values.easyUpload);
     setCookie("reverse-share.public-access", values.publicAccess);
     if (showSendEmailNotificationOption) {
       setCookie(
@@ -185,6 +209,7 @@ const Body = ({
         values.sendEmailNotification,
         values.simplified,
         values.publicAccess,
+        values.easyUpload,
         values.token,
       )
       .then(({ token }) => {
@@ -297,7 +322,11 @@ const Body = ({
             precision={0}
             variant="filled"
             label={t("account.reverseShares.modal.max-use.label")}
-            description={t("account.reverseShares.modal.max-use.description")}
+            description={t(
+              form.values.easyUpload
+                ? "account.reverseShares.modal.max-use.description.easy-upload"
+                : "account.reverseShares.modal.max-use.description",
+            )}
             {...form.getInputProps("maxUseCount")}
           />
           {showSendEmailNotificationOption && (
@@ -324,6 +353,22 @@ const Body = ({
               {...form.getInputProps("simplified", {
                 type: "checkbox",
               })}
+              onChange={(event) => {
+                form.setFieldValue("simplified", event.currentTarget.checked);
+                if (!event.currentTarget.checked && form.values.easyUpload)
+                  setEasyUpload(false);
+              }}
+            />
+          )}
+          {form.values.simplified && (
+            <Checkbox
+              ml={reverseShareSimpleOnly ? undefined : "md"}
+              label={t("account.reverseShares.modal.easy-upload")}
+              description={t(
+                "account.reverseShares.modal.easy-upload.description",
+              )}
+              checked={form.values.easyUpload}
+              onChange={(event) => setEasyUpload(event.currentTarget.checked)}
             />
           )}
           <Switch

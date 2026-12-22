@@ -60,12 +60,14 @@ const Dropzone = ({
   maxShareSize,
   currentFilesSize = 0,
   onFilesChanged,
+  allowFolders = true,
 }: {
   title?: string;
   isUploading: boolean;
   maxShareSize: number;
   currentFilesSize?: number;
   onFilesChanged: (files: FileUpload[]) => void;
+  allowFolders?: boolean;
 }) => {
   const { classes } = useStyles();
 
@@ -87,7 +89,8 @@ const Dropzone = ({
     setIsFirefox(/Firefox/.test(navigator.userAgent));
   }, []);
 
-  const isFolderUploadSupported =
+  const showFolderUpload =
+    allowFolders &&
     isMounted &&
     typeof HTMLInputElement !== "undefined" &&
     "webkitdirectory" in HTMLInputElement.prototype;
@@ -108,15 +111,15 @@ const Dropzone = ({
 
   function dropzoneMessageId(mobile: boolean) {
     if (mobile) {
-      return !isFolderUploadSupported
+      return !showFolderUpload
         ? "upload.dropzone.description.mobile.no-folder"
         : "upload.dropzone.description.mobile";
     } else if (isFirefox) {
-      return !isFolderUploadSupported
+      return !showFolderUpload
         ? "upload.dropzone.description.desktop.firefox.no-folder"
         : "upload.dropzone.description.desktop.firefox";
     }
-    return !isFolderUploadSupported
+    return !showFolderUpload
       ? "upload.dropzone.description.desktop.no-folder"
       : "upload.dropzone.description.desktop";
   }
@@ -188,7 +191,7 @@ const Dropzone = ({
         </div>
       </MantineDropzone>
       <Center>
-        {isFolderUploadSupported && (
+        {showFolderUpload && (
           <Button
             className={classes.control}
             variant={dark ? "filled" : "light"}

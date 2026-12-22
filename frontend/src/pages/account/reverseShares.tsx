@@ -2,6 +2,7 @@ import {
   Accordion,
   ActionIcon,
   Anchor,
+  Badge,
   Box,
   Button,
   Center,
@@ -15,7 +16,13 @@ import { useClipboard } from "@mantine/hooks";
 import { useModals } from "@mantine/modals";
 import moment from "moment";
 import { useEffect, useState } from "react";
-import { TbInfoCircle, TbLink, TbPlus, TbTrash } from "react-icons/tb";
+import {
+  TbDownload,
+  TbInfoCircle,
+  TbLink,
+  TbPlus,
+  TbTrash,
+} from "react-icons/tb";
 import { FormattedMessage } from "react-intl";
 import Meta from "../../components/Meta";
 import showReverseShareLinkModal from "../../components/account/showReverseShareLinkModal";
@@ -142,6 +149,11 @@ const MyShares = () => {
               {reverseShares.map((reverseShare) => (
                 <tr key={reverseShare.id}>
                   <td style={{ width: 220 }}>
+                    {reverseShare.easyUpload && (
+                      <Badge size="sm" mb={4}>
+                        <FormattedMessage id="account.reverseShares.table.easy-upload" />
+                      </Badge>
+                    )}
                     {reverseShare.shares.length == 0 ? (
                       <Text color="dimmed" size="sm">
                         <FormattedMessage id="account.reverseShares.table.no-shares" />
@@ -218,6 +230,28 @@ const MyShares = () => {
                   </td>
                   <td>
                     <Group position="right">
+                      {reverseShare.downloadableShares > 0 && (
+                        <HoverTip
+                          label={t(
+                            reverseShare.downloadableShares <
+                              reverseShare.shares.length
+                              ? "account.reverseShares.button.download-all.skipped"
+                              : "share.button.download-all",
+                          )}
+                        >
+                          <ActionIcon
+                            color="victoria"
+                            variant="light"
+                            size={25}
+                            aria-label={t("share.button.download-all")}
+                            onClick={() =>
+                              shareService.downloadReverseShare(reverseShare.id)
+                            }
+                          >
+                            <TbDownload />
+                          </ActionIcon>
+                        </HoverTip>
+                      )}
                       <HoverTip label={t("common.button.copy-link")}>
                         <ActionIcon
                           color="victoria"

@@ -124,6 +124,7 @@ model ReverseShare {
   sendEmailNotification Boolean
   remainingUses         Int
   simplified            Boolean  @default(false)
+  easyUpload            Boolean  @default(false)
   publicAccess          Boolean  @default(true)
 
   creatorId String

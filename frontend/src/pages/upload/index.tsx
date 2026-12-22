@@ -10,6 +10,7 @@ import {
 import { useModals } from "@mantine/modals";
 import { hideNotification } from "@mantine/notifications";
 import { AxiosError } from "axios";
+import moment from "moment";
 import pLimit from "p-limit";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
@@ -17,6 +18,7 @@ import { TbShieldLock } from "react-icons/tb";
 import { FormattedMessage } from "react-intl";
 import Meta from "../../components/Meta";
 import Dropzone from "../../components/upload/Dropzone";
+import EasyUploadStatus from "../../components/upload/EasyUploadStatus";
 import FileList from "../../components/upload/FileList";
 import showCompletedUploadModal from "../../components/upload/modals/showCompletedUploadModal";
 import showCreateUploadModal from "../../components/upload/modals/showCreateUploadModal";
@@ -35,6 +37,7 @@ import {
 } from "../../utils/file.util";
 import { consumeSharedFiles } from "../../utils/shareTarget.util";
 import { byteToHumanSizeString } from "../../utils/fileSize.util";
+import { generateAvailableLink } from "../../utils/share.util";
 import usePasswordGeneratorConfig from "../../hooks/usePasswordGeneratorConfig.hook";
 
 const promiseLimit = pLimit(3);
@@ -45,11 +48,15 @@ const Upload = ({
   maxShareSize,
   isReverseShare = false,
   simplified,
+  easyUploadToken,
 }: {
   maxShareSize?: number;
   isReverseShare: boolean;
   simplified: boolean;
+  /** Token of the reverse share if it uses the easy upload */
+  easyUploadToken?: string;
 }) => {
+  const isEasyUpload = !!easyUploadToken;
   const modals = useModals();
   const router = useRouter();
   const t = useTranslate();
@@ -59,6 +66,8 @@ const Upload = ({
   const passwordGeneratorConfig = usePasswordGeneratorConfig();
   const [files, setFiles] = useState<FileUpload[]>([]);
   const [isUploading, setisUploading] = useState(false);
+  const [sentFilesCount, setSentFilesCount] = useState(0);
+  const [canUploadMore, setCanUploadMore] = useState(true);
 
   const filesRef = useRef<FileUpload[]>(files);
   const completingRef = useRef(false);
@@ -97,6 +106,8 @@ const Upload = ({
     } catch (e) {
       toast.axiosError(e);
       setisUploading(false);
+      // There is no share button to try again with the same files
+      if (isEasyUpload) setFiles([]);
       return;
     }
 
@@ -169,6 +180,16 @@ const Upload = ({
               // Retry with the expected chunk index
               chunkIndex = e.response!.data!.expectedChunkIndex - 1;
               continue;
+            } else if (
+              isEasyUpload &&
+              e instanceof AxiosError &&
+              e.response?.status === 413
+            ) {
+              // The file exceeds the size limit or the quota, so retrying would
+              // never succeed. Continue without it.
+              toast.axiosError(e);
+              dropRejectedFile(file);
+              return;
             } else {
               setFileProgress(-1);
               // Retry after 5 seconds
@@ -183,6 +204,57 @@ const Upload = ({
     );
 
     Promise.all(fileUploadPromises);
+  };
+
+  const dropRejectedFile = (file: FileUpload) => {
+    filesRef.current = filesRef.current.filter((f) => f !== file);
+    setFiles(filesRef.current);
+
+    // If other files are left, the share gets completed with them. Guests can't
+    // delete shares, theirs get removed by the cleanup of unfinished shares.
+    if (filesRef.current.length === 0) {
+      shareService.remove(createdShare.id).catch(() => {});
+      setisUploading(false);
+    }
+  };
+
+  const startEasyUpload = async (files: FileUpload[]) => {
+    setisUploading(true);
+
+    let id: string;
+    try {
+      id = await generateAvailableLink(config.get("share.shareIdLength"));
+    } catch (e) {
+      toast.axiosError(e);
+      setisUploading(false);
+      setFiles([]);
+      return;
+    }
+
+    await uploadFiles(
+      {
+        id,
+        name: moment().locale("en").format("YYYY-MM-DD HH:mm"),
+        expiration: "never",
+        recipients: [],
+        security: {},
+      },
+      files,
+    );
+  };
+
+  const finishEasyUpload = async (token: string, filesCount: number) => {
+    // Completing a share removes the reverse share token. Set it again for the
+    // next files, which fails if the link has no uses left.
+    const canUploadMore = await shareService
+      .setReverseShare(token)
+      .then(() => true)
+      .catch(() => false);
+
+    setCanUploadMore(canUploadMore);
+    setSentFilesCount((count) => count + filesCount);
+    setFiles([]);
+    setisUploading(false);
   };
 
   const showCreateUploadModalCallback = (files: FileUpload[]) => {
@@ -214,7 +286,11 @@ const Upload = ({
 
   const handleDropzoneFilesChanged = useCallback(
     (newFiles: FileUpload[]) => {
-      const baseFiles = autoOpenCreateUploadModal ? [] : filesRef.current;
+      // The previous files of an easy upload are still being sent
+      if (isEasyUpload && filesRef.current.length > 0) return;
+
+      const uploadsDirectly = isEasyUpload || autoOpenCreateUploadModal;
+      const baseFiles = uploadsDirectly ? [] : filesRef.current;
 
       const filtered = validateAndFilterFiles(
         newFiles,
@@ -233,17 +309,25 @@ const Upload = ({
       );
       if (filtered.length === 0) return;
 
-      if (autoOpenCreateUploadModal) {
+      if (uploadsDirectly) {
         filesRef.current = filtered;
         setFiles(filtered);
-        showCreateUploadModalCallback(filtered);
+        if (isEasyUpload) void startEasyUpload(filtered);
+        else showCreateUploadModalCallback(filtered);
       } else {
         const nextFiles = [...filesRef.current, ...filtered];
         filesRef.current = nextFiles;
         setFiles(nextFiles);
       }
     },
-    [maxShareSize, autoOpenCreateUploadModal, t, showCreateUploadModalCallback],
+    [
+      maxShareSize,
+      autoOpenCreateUploadModal,
+      isEasyUpload,
+      t,
+      showCreateUploadModalCallback,
+      startEasyUpload,
+    ],
   );
 
   useEffect(() => {
@@ -325,6 +409,9 @@ const Upload = ({
       shareService
         .completeShare(createdShare.id)
         .then((share) => {
+          if (easyUploadToken)
+            return finishEasyUpload(easyUploadToken, files.length);
+
           setisUploading(false);
           showCompletedUploadModal(
             modals,
@@ -334,7 +421,13 @@ const Upload = ({
           );
           setFiles([]);
         })
-        .catch(() => toast.error(t("upload.notify.generic-error")))
+        .catch(() => {
+          toast.error(t("upload.notify.generic-error"));
+          if (isEasyUpload) {
+            setFiles([]);
+            setisUploading(false);
+          }
+        })
         .finally(() => {
           completingRef.current = false;
         });
@@ -360,6 +453,39 @@ const Upload = ({
             </Button>
           </Stack>
         </Center>
+      </>
+    );
+  }
+
+  if (isEasyUpload) {
+    return (
+      <>
+        <Meta title={t("upload.title")} />
+        <EasyUploadStatus
+          isUploading={isUploading}
+          sentFilesCount={sentFilesCount}
+          canUploadMore={canUploadMore}
+        />
+        {!isUploading && canUploadMore && (
+          <Dropzone
+            title={t(
+              sentFilesCount > 0
+                ? "upload.easy.dropzone.title.more"
+                : "upload.easy.dropzone.title",
+            )}
+            maxShareSize={maxShareSize}
+            onFilesChanged={handleDropzoneFilesChanged}
+            isUploading={isUploading}
+            allowFolders={false}
+          />
+        )}
+        {files.length > 0 && (
+          <FileList<FileUpload>
+            files={files}
+            setFiles={setFiles}
+            uploading={isUploading}
+          />
+        )}
       </>
     );
   }
